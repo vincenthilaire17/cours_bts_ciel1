@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 970" width="100%" height="100%" style="background:#0b1329; border-radius:12px; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <!-- Filtres d'ombre portée et de lueur -->
+    <filter id="fsm-shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="glow-alarm" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Marqueurs de flèches orientées -->
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#10b981" />
+    </marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#22c55e" />
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#ef4444" />
+    </marker>
+    <marker id="arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#a855f7" />
+    </marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#06b6d4" />
+    </marker>
+    <marker id="arr-slate" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#94a3b8" />
+    </marker>
+
+    <!-- Dégradés des Cartes d'État -->
+    <linearGradient id="grad-veille" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="grad-saisie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f3b5c"/><stop offset="100%" stop-color="#082035"/>
+    </linearGradient>
+    <linearGradient id="grad-verif" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="grad-menu" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78350f"/><stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="grad-ouvert" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14532d"/><stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+    <linearGradient id="grad-lockout" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="grad-sabotage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#881337"/><stop offset="100%" stop-color="#4c0519"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ============================================================== -->
+  <!-- BANDEAU D'EN-TÊTE DU GRAPHE D'ÉTATS                            -->
+  <!-- ============================================================== -->
+  <rect x="25" y="16" width="1030" height="48" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+  <text x="540" y="38" font-size="14.5" font-weight="bold" fill="#f8fafc" text-anchor="middle" letter-spacing="1">
+    MACHINE À ÉTATS FINIS (FSM) — PICO-SECURVAULT
+  </text>
+  <text x="540" y="54" font-size="9.5" fill="#94a3b8" text-anchor="middle">
+    Architecture temps réel non-bloquante sous MicroPython (RP2040) — BTS CIEL 1ère Année
+  </text>
+
+  <!-- ============================================================== -->
+  <!-- COULOIRS DE RETOUR (HIGHWAYS) GAUCHE ET DROITE VERS VEILLE     -->
+  <!-- ============================================================== -->
+  <!-- Highway Gauche (Vers Veille) -->
+  <path d="M 50,725 L 50,130 L 360,130" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
+  
+  <!-- Highway Droite (Vers Veille) -->
+  <path d="M 1030,575 L 1030,130 L 720,130" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
+
+  <!-- ============================================================== -->
+  <!-- ÉTAT 0 : ETAT_VEILLE (POINT D'ENTRÉE DU SYSTÈME)               -->
+  <!-- ============================================================== -->
+  <g id="state-0" filter="url(#fsm-shadow)">
+    <rect x="360" y="85" width="360" height="88" rx="10" fill="url(#grad-veille)" stroke="#10b981" stroke-width="2.2"/>
+    <!-- Badge État Initial -->
+    <rect x="375" y="97" width="38" height="22" rx="5" fill="#10b981"/>
+    <text x="394" y="112" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">[0]</text>
+    <text x="545" y="113" font-size="13" font-weight="bold" fill="#f0fdf4" text-anchor="middle">ETAT_VEILLE (Initial)</text>
+    <!-- Ligne de séparation -->
+    <line x1="375" y1="126" x2="705" y2="126" stroke="#047857" stroke-width="1"/>
+    <text x="540" y="142" font-size="9" fill="#a7f3d0" text-anchor="middle">🔒 Matrice : ICONE_CADENAS_FERME</text>
+    <text x="540" y="157" font-size="8.5" fill="#cbd5e1" text-anchor="middle">📟 LCD : "SECURVAULT PRETS" / "APPROCHEZ OU PIN"</text>
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- TRANSITIONS VERS ÉTAT 1 : RÉVEIL OPTIQUE ET TACTILE            -->
+  <!-- ============================================================== -->
+  <!-- Branche Gauche : Approche ToF -->
+  <path d="M 430,173 C 430,205 450,220 480,245" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <rect x="330" y="196" width="135" height="22" rx="4" fill="#0f172a" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="397" y="210" font-size="8" font-weight="bold" fill="#38bdf8" text-anchor="middle">📏 Approche ToF &lt; 300 mm</text>
+
+  <!-- Branche Droite : Touche Clavier -->
+  <path d="M 650,173 C 650,205 630,220 600,245" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <rect x="615" y="196" width="135" height="22" rx="4" fill="#0f172a" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="682" y="210" font-size="8" font-weight="bold" fill="#38bdf8" text-anchor="middle">⌨️ Touche Clavier pressée</text>
+
+  <!-- ============================================================== -->
+  <!-- ÉTAT 1 : ETAT_SAISIE_PIN (CLAVIER UART)                        -->
+  <!-- ============================================================== -->
+  <g id="state-1" filter="url(#fsm-shadow)">
+    <rect x="360" y="245" width="360" height="88" rx="10" fill="url(#grad-saisie)" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="375" y="257" width="38" height="22" rx="5" fill="#0284c7"/>
+    <text x="394" y="272" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">[1]</text>
+    <text x="545" y="273" font-size="13" font-weight="bold" fill="#f0f9ff" text-anchor="middle">ETAT_SAISIE_PIN</text>
+    <line x1="375" y1="286" x2="705" y2="286" stroke="#0369a1" stroke-width="1"/>
+    <text x="540" y="302" font-size="9" fill="#bae6fd" text-anchor="middle">⌨️ UART0 : Lecture caractère par caractère</text>
+    <text x="540" y="317" font-size="8.5" fill="#cbd5e1" text-anchor="middle">📟 LCD : Affichage masqué par étoiles (****)</text>
+  </g>
+
+  <!-- Boucle sur soi-même (Self-loop) : Saisie chiffres ou effacement * -->
+  <path d="M 720,270 C 785,260 785,310 722,305" fill="none" stroke="#06b6d4" stroke-width="2" marker-end="url(#arr-cyan)"/>
+  <rect x="760" y="272" width="165" height="24" rx="4" fill="#0f172a" stroke="#0891b2" stroke-width="1"/>
+  <text x="842" y="287" font-size="8" font-weight="bold" fill="#67e8f9" text-anchor="middle">Chiffre '0'-'9' (concatène) ou '*' (efface)</text>
+
+  <!-- ============================================================== -->
+  <!-- TRANSITION VERS ÉTAT 2 : TOUCHE '#' VALIDATION                 -->
+  <!-- ============================================================== -->
+  <path d="M 540,333 L 540,395" fill="none" stroke="#a855f7" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+  <rect x="465" y="352" width="150" height="22" rx="4" fill="#0f172a" stroke="#9333ea" stroke-width="1.2"/>
+  <text x="540" y="366" font-size="8.5" font-weight="bold" fill="#d8b4fe" text-anchor="middle">Touche '#' (Validation code)</text>
+
+  <!-- ============================================================== -->
+  <!-- ÉTAT 2 : ETAT_VERIF_PIN                                        -->
+  <!-- ============================================================== -->
+  <g id="state-2" filter="url(#fsm-shadow)">
+    <rect x="360" y="395" width="360" height="88" rx="10" fill="url(#grad-verif)" stroke="#818cf8" stroke-width="2"/>
+    <rect x="375" y="407" width="38" height="22" rx="5" fill="#4f46e5"/>
+    <text x="394" y="422" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">[2]</text>
+    <text x="545" y="423" font-size="13" font-weight="bold" fill="#e0e7ff" text-anchor="middle">ETAT_VERIF_PIN</text>
+    <line x1="375" y1="436" x2="705" y2="436" stroke="#4338ca" stroke-width="1"/>
+    <text x="540" y="452" font-size="9" fill="#c7d2fe" text-anchor="middle">🔍 Test logique : code_en_cours == CODE_SECRET_MAITRE</text>
+    <text x="540" y="467" font-size="8.5" fill="#cbd5e1" text-anchor="middle">⭐ Si succès : ETOILE | ❌ Si échec : CROIX (nb_erreurs += 1)</text>
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- BRANCHES DEPUIS ÉTAT 2                                         -->
+  <!-- ============================================================== -->
+  <!-- Branche Succès (Gauche) -> État 3 -->
+  <path d="M 430,483 C 380,515 320,520 260,545" fill="none" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arr-emerald)"/>
+  <rect x="235" y="498" width="160" height="22" rx="4" fill="#0f172a" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="315" y="512" font-size="8.5" font-weight="bold" fill="#4ade80" text-anchor="middle">Code Correct (nb_erreurs = 0)</text>
+
+  <!-- Branche Échec 1 ou 2 (Retour vers Veille via Highway Droite) -->
+  <path d="M 720,430 C 820,430 920,430 1030,430" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="760" y="415" width="220" height="22" rx="4" fill="#0f172a" stroke="#d97706" stroke-width="1.2"/>
+  <text x="870" y="429" font-size="8" font-weight="bold" fill="#fbbf24" text-anchor="middle">Code Faux (&lt; 3 échecs) ➔ Retour Veille</text>
+
+  <!-- Branche 3e Échec consécutif (Droite) -> État 5 -->
+  <path d="M 650,483 C 700,515 760,520 810,545" fill="none" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arr-red)"/>
+  <rect x="690" y="498" width="180" height="22" rx="4" fill="#0f172a" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="780" y="512" font-size="8.5" font-weight="bold" fill="#f87171" text-anchor="middle">3e Échec consécutif (nb_erreurs &gt;= 3)</text>
+
+  <!-- ============================================================== -->
+  <!-- ÉTAT 3 : ETAT_MENU_ACTIF (JOYSTICK ADC)                        -->
+  <!-- ============================================================== -->
+  <g id="state-3" filter="url(#fsm-shadow)">
+    <rect x="85" y="545" width="350" height="88" rx="10" fill="url(#grad-menu)" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="100" y="557" width="38" height="22" rx="5" fill="#d97706"/>
+    <text x="119" y="572" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">[3]</text>
+    <text x="265" y="573" font-size="13" font-weight="bold" fill="#fef3c7" text-anchor="middle">ETAT_MENU_ACTIF</text>
+    <line x1="100" y1="586" x2="420" y2="586" stroke="#b45309" stroke-width="1"/>
+    <text x="260" y="602" font-size="9" fill="#fde68a" text-anchor="middle">🕹️ Lecture ADC : Navigation au Joystick</text>
+    <text x="260" y="617" font-size="8.5" fill="#cbd5e1" text-anchor="middle">📟 LCD : "[&gt;] DROITE: OUVRIR | [&lt;] GAUCHE: FIN"</text>
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- ÉTAT 5 : ETAT_VERROUILLAGE_TEMP (BLOCAGE NON-BLOQUANT 10S)     -->
+  <!-- ============================================================== -->
+  <g id="state-5" filter="url(#fsm-shadow)">
+    <rect x="645" y="545" width="350" height="88" rx="10" fill="url(#grad-lockout)" stroke="#f97316" stroke-width="2"/>
+    <rect x="660" y="557" width="38" height="22" rx="5" fill="#ea580c"/>
+    <text x="679" y="572" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">[5]</text>
+    <text x="825" y="573" font-size="12.5" font-weight="bold" fill="#ffedd5" text-anchor="middle">ETAT_VERROUILLAGE_TEMP</text>
+    <line x1="660" y1="586" x2="980" y2="586" stroke="#c2410c" stroke-width="1"/>
+    <text x="820" y="602" font-size="9" fill="#fed7aa" text-anchor="middle">🚫 Blocage sécurité non-bloquant (10 secondes)</text>
+    <text x="820" y="617" font-size="8.5" fill="#cbd5e1" text-anchor="middle">❌ Clignotement CROIX (300 ms) | Décompte LCD</text>
+  </g>
+
+  <!-- Transition Sortie État 5 -> Highway Droite (Après 10s) -->
+  <path d="M 995,589 L 1030,589" fill="none" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="850" y="640" width="160" height="22" rx="4" fill="#0f172a" stroke="#ea580c" stroke-width="1"/>
+  <text x="930" y="654" font-size="8" font-weight="bold" fill="#fdba74" text-anchor="middle">⏱️ Fin du délai 10s (Reset erreurs)</text>
+
+  <!-- ============================================================== -->
+  <!-- TRANSITIONS DEPUIS ÉTAT 3 (JOYSTICK)                           -->
+  <!-- ============================================================== -->
+  <!-- Joystick DROITE -> État 4 (Ouverture) -->
+  <path d="M 190,633 L 190,700" fill="none" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arr-emerald)"/>
+  <rect x="105" y="655" width="170" height="22" rx="4" fill="#0f172a" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="190" y="669" font-size="8.5" font-weight="bold" fill="#4ade80" text-anchor="middle">👉 Joystick DROITE (Valider)</text>
+
+  <!-- Joystick GAUCHE -> Highway Gauche (Retour Veille immédiat) -->
+  <path d="M 85,589 L 50,589" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+  <rect x="290" y="655" width="165" height="22" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="372" y="669" font-size="8" font-weight="bold" fill="#cbd5e1" text-anchor="middle">👈 Joystick GAUCHE (Annuler)</text>
+  <!-- Raccordement souple vers highway gauche -->
+  <path d="M 372,677 C 372,695 50,695 50,710" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+  <!-- ============================================================== -->
+  <!-- ÉTAT 4 : ETAT_OUVERTURE (SAS DÉVERROUILLÉ 5S)                  -->
+  <!-- ============================================================== -->
+  <g id="state-4" filter="url(#fsm-shadow)">
+    <rect x="85" y="700" width="350" height="88" rx="10" fill="url(#grad-ouvert)" stroke="#22c55e" stroke-width="2"/>
+    <rect x="100" y="712" width="38" height="22" rx="5" fill="#16a34a"/>
+    <text x="119" y="727" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">[4]</text>
+    <text x="265" y="728" font-size="13" font-weight="bold" fill="#dcfce7" text-anchor="middle">ETAT_OUVERTURE</text>
+    <line x1="100" y1="741" x2="420" y2="741" stroke="#15803d" stroke-width="1"/>
+    <text x="260" y="757" font-size="9" fill="#bbf7d0" text-anchor="middle">🔓 Matrice : ICONE_CADENAS_OUVERT</text>
+    <text x="260" y="772" font-size="8.5" fill="#cbd5e1" text-anchor="middle">📟 LCD : "SAS DEVERROUILLE" + Distance porte ToF</text>
+  </g>
+
+  <!-- Transition Sortie État 4 -> Highway Gauche (Après 5s) -->
+  <path d="M 85,744 L 50,744" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+  <rect x="65" y="800" width="155" height="22" rx="4" fill="#0f172a" stroke="#16a34a" stroke-width="1"/>
+  <text x="142" y="814" font-size="8" font-weight="bold" fill="#86efac" text-anchor="middle">⏱️ Fin du délai 5s ➔ Veille</text>
+  <path d="M 142,800 L 142,770 C 142,755 50,755 50,744" fill="none" stroke="#22c55e" stroke-width="1.8"/>
+
+  <!-- ============================================================== -->
+  <!-- SURVEILLANCE GLOBALE : INTERRUPTION SABOTAGE (MMA7660)         -->
+  <!-- ============================================================== -->
+  <g id="global-surveillance">
+    <!-- Cadre englobant en pointillés rouges -->
+    <rect x="475" y="695" width="550" height="245" rx="12" fill="#1e101a" stroke="#f43f5e" stroke-width="2" stroke-dasharray="8,5"/>
+    
+    <!-- En-tête de surveillance globale -->
+    <rect x="490" y="707" width="520" height="26" rx="6" fill="#881337"/>
+    <text x="750" y="724" font-size="10.5" font-weight="bold" fill="#ffe4e6" text-anchor="middle">
+      🚨 SURVEILLANCE GLOBALE MULTI-TÂCHES (Active dans TOUS les états)
+    </text>
+
+    <text x="750" y="750" font-size="9" fill="#fecdd3" text-anchor="middle">
+      Condition matérielle : <tspan font-weight="bold" fill="#ffffff">accel.est_secoue(seuil=0.35) == True</tspan>
+    </text>
+    <text x="750" y="764" font-size="8" fill="#fda4af" text-anchor="middle">
+      Détection de secousse ou tentative d'arrachement ➔ Bascule prioritaire immédiate !
+    </text>
+
+    <!-- Flèche de déclenchement prioritaire -->
+    <path d="M 750,772 L 750,798" fill="none" stroke="#f43f5e" stroke-width="2.5" marker-end="url(#arr-red)"/>
+
+    <!-- ÉTAT 6 : ETAT_ALARME_SABOTAGE -->
+    <g id="state-6" filter="url(#fsm-shadow)">
+      <rect x="525" y="802" width="450" height="88" rx="10" fill="url(#grad-sabotage)" stroke="#f43f5e" stroke-width="2.5" filter="url(#glow-alarm)"/>
+      <rect x="540" y="814" width="38" height="22" rx="5" fill="#be123c"/>
+      <text x="559" y="829" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">[6]</text>
+      <text x="760" y="830" font-size="13" font-weight="bold" fill="#fff1f2" text-anchor="middle">ETAT_ALARME_SABOTAGE</text>
+      <line x1="540" y1="843" x2="960" y2="843" stroke="#9f1239" stroke-width="1"/>
+      <text x="750" y="859" font-size="9" fill="#fecdd3" text-anchor="middle">🚨 Alerte générale intrusion / sabotage physique (MMA7660)</text>
+      <text x="750" y="874" font-size="8.5" fill="#ffffff" text-anchor="middle">Matrice : Clignotement alarme | LCD : "SABOTAGE DETECTE !" (5s)</text>
+    </g>
+
+    <!-- Transition Sortie État 6 -> Highway Gauche (Après 5s) -->
+    <path d="M 525,846 C 470,846 470,920 300,920 L 50,920 L 50,744" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6,4"/>
+    <rect x="240" y="908" width="190" height="22" rx="4" fill="#0f172a" stroke="#be123c" stroke-width="1"/>
+    <text x="335" y="922" font-size="8" font-weight="bold" fill="#fda4af" text-anchor="middle">⏱️ Fin de l'alarme 5s ➔ Retour Veille [0]</text>
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- LÉGENDE PÉDAGOGIQUE EN BAS                                     -->
+  <!-- ============================================================== -->
+  <rect x="25" y="942" width="1030" height="22" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="50" cy="953" r="4.5" fill="#10b981"/>
+  <text x="60" y="956" font-size="7.5" fill="#cbd5e1">État initial / normal</text>
+  
+  <circle cx="170" cy="953" r="4.5" fill="#38bdf8"/>
+  <text x="180" y="956" font-size="7.5" fill="#cbd5e1">Saisie interactive</text>
+
+  <circle cx="280" cy="953" r="4.5" fill="#22c55e"/>
+  <text x="290" y="956" font-size="7.5" fill="#cbd5e1">Validation / Succès</text>
+
+  <circle cx="410" cy="953" r="4.5" fill="#f59e0b"/>
+  <text x="420" y="956" font-size="7.5" fill="#cbd5e1">Menu &amp; Navigation</text>
+
+  <circle cx="530" cy="953" r="4.5" fill="#f97316"/>
+  <text x="540" y="956" font-size="7.5" fill="#cbd5e1">Verrouillage temporisé</text>
+
+  <circle cx="675" cy="953" r="4.5" fill="#f43f5e"/>
+  <text x="685" y="956" font-size="7.5" fill="#cbd5e1">Interruption Sabotage Choc</text>
+
+  <line x1="835" y1="953" x2="865" y2="953" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="872" y="956" font-size="7.5" fill="#94a3b8">Retour automatique vers Veille [0]</text>
+</svg>

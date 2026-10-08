@@ -703,34 +703,9 @@ accel = MMA7660(i2c, address=ADDR_ACCEL)
 </p>
 
 <h3>Graphe des États du Système</h3>
-<pre class="diagram" style="background:#0f172a; color:#38bdf8; padding:12px; border-radius:6px; font-size:8.5pt;"><code>                                  +---------------------------------------------------------+
-                                  |                                                         |
-                                  v                                                         |
-                           [ETAT_VEILLE] (0)                                                |
-                           /               \                                                |
-          (Approche ToF &lt; 300mm)         (Touche Clavier)                                   |
-                         \                 /                                                |
-                          v               v                                                 |
-                        [ETAT_SAISIE_PIN] (1) &lt;---+ (Chiffre '0'-'9' ou '*')                |
-                                  |               |                                         |
-                             (Touche '#')---------+                                         |
-                                  v                                                         |
-                        [ETAT_VERIF_PIN] (2)                                                |
-                         /                \                                                 |
-          (Code Correct)/                  \(Code Faux &lt; 3)                                 |
-                       v                    v                                               |
-               [ETAT_MENU_ACTIF] (3)   (Affichage Erreur) ----------------------------------+
-                  /          \              |
-        (Joystick/            \(Joystick    |(3e Échec consécutif)
-          DROITE)              GAUCHE)      v
-                v                v    [ETAT_VERROUILLAGE_TEMP] (5)
-      [ETAT_OUVERTURE] (4)       |    (Alarme &amp; Blocage 10s non-bloquant)
-                |                |          |
-                | (Délai 5s)     |          | (Délai 10s écoulé)
-                +----------------+----------+
-                
-     ===> SURVEILLANCE GLOBALE :
-          Si accel.est_secoue() == True  ====>  [ETAT_ALARME_SABOTAGE] (6) (Clignotement 5s)</code></pre>
+<div style="text-align: center; margin: 20px 0;">
+  <img src="images/fsm_pico_securvault.svg" alt="Graphe des états du système PICO-SECURVAULT" style="width: 100%; max-width: 980px; height: auto; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.25);" />
+</div>
 
 <h3>Travail Demandé : Compléter le Programme Principal</h3>
 <p>
