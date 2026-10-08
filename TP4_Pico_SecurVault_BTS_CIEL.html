@@ -580,14 +580,33 @@ lcd_afficher_texte(<span class="st">"SECURVAULT OK ! "</span>, ligne=<span class
   </span>
 </div>
 
-<p>Complétez l'adresse <code>ADDR_MATRICE = 0x__</code> et testez l'affichage du cadenas :</p>
+<p>
+  <strong>Consignes :</strong>
+</p>
+<ol>
+  <li>Complétez l'adresse I2C <code>ADDR_MATRICE = 0x__</code> identifiée en Partie 1 (0x70).</li>
+  <li>Sur l'éditeur en ligne <a href="https://xantorohara.github.io/led-matrix-editor/" target="_blank">LED Matrix Editor</a>, créez les motifs pour <strong><code>ICONE_CADENAS_OUVERT</code></strong> (anse ouverte) et <strong><code>ICONE_CROIX</code></strong> (croix d'erreur en 'X') en plus du cadenas fermé fourni.</li>
+  <li>Complétez le script ci-dessous afin de <strong>faire basculer l'affichage d'image en image toutes les 2 secondes</strong> (cadenas fermé &rarr; cadenas ouvert &rarr; croix &rarr; boucle).</li>
+</ol>
 
-<pre><code class="language-python"><span class="co"># TODO : Renseignez l'adresse I2C de la matrice trouvée dans la doc (ex: 0x70)</span>
+<pre><code class="language-python"><span class="im">import</span> time
+
+<span class="co"># TODO 1 : Renseignez l'adresse I2C de la matrice trouvée dans la doc (ex: 0x70)</span>
 ADDR_MATRICE = <span class="bn">0x__</span>
 
-<span class="co"># Motif 8x8 généré sur https://xantorohara.github.io/led-matrix-editor/</span>
+<span class="co"># Motif 1 : Cadenas fermé (exemple généré sur https://xantorohara.github.io/led-matrix-editor/)</span>
 ICONE_CADENAS_FERME = [
     <span class="bn">0x18</span>, <span class="bn">0x24</span>, <span class="bn">0x24</span>, <span class="bn">0x7E</span>, <span class="bn">0x7E</span>, <span class="bn">0x7E</span>, <span class="bn">0x7E</span>, <span class="bn">0x00</span>
+]
+
+<span class="co"># TODO 2 : Dessinez et définissez le motif du cadenas ouvert</span>
+ICONE_CADENAS_OUVERT = [
+    <span class="bn">0x0C</span>, <span class="bn">0x12</span>, <span class="bn">0x02</span>, <span class="bn">0x7E</span>, <span class="bn">0x7E</span>, <span class="bn">0x7E</span>, <span class="bn">0x7E</span>, <span class="bn">0x00</span>  <span class="co"># Exemple ou vos propres octets</span>
+]
+
+<span class="co"># TODO 3 : Dessinez et définissez le motif de la croix d'erreur (X)</span>
+ICONE_CROIX = [
+    <span class="bn">0x81</span>, <span class="bn">0x42</span>, <span class="bn">0x24</span>, <span class="bn">0x18</span>, <span class="bn">0x18</span>, <span class="bn">0x24</span>, <span class="bn">0x42</span>, <span class="bn">0x81</span>  <span class="co"># Exemple ou vos propres octets</span>
 ]
 
 <span class="kw">def</span> <span class="fu">matrice_init</span>():
@@ -603,10 +622,30 @@ ICONE_CADENAS_FERME = [
         tampon[<span class="dv">2</span> + i * <span class="dv">2</span>] = <span class="bn">0x00</span>
     i2c.writeto(ADDR_MATRICE, tampon)
 
+<span class="co"># Initialisation</span>
 matrice_init()
-matrice_afficher(ICONE_CADENAS_FERME)
-<span class="bu">print</span>(<span class="st">"Cadenas affiché sur la matrice 8x8 !"</span>)
+<span class="bu">print</span>(<span class="st">"Matrice 8x8 prête. Lancement du défilement des 3 icônes toutes les 2 secondes..."</span>)
+
+<span class="co"># TODO 4 : Bascule d'image en image toutes les 2 secondes</span>
+<span class="cf">while</span> <span class="va">True</span>:
+    <span class="bu">print</span>(<span class="st">"Affichage : Cadenas fermé"</span>)
+    matrice_afficher(ICONE_CADENAS_FERME)
+    time.sleep(<span class="dv">2</span>)
+
+    <span class="bu">print</span>(<span class="st">"Affichage : Cadenas ouvert"</span>)
+    matrice_afficher(ICONE_CADENAS_OUVERT)
+    time.sleep(<span class="dv">2</span>)
+
+    <span class="bu">print</span>(<span class="st">"Affichage : Croix (Erreur)"</span>)
+    matrice_afficher(ICONE_CROIX)
+    time.sleep(<span class="dv">2</span>)
 </code></pre>
+
+<div class="student-answer">
+  <strong>Relevé des motifs conçus :</strong> Notez les octets hexadécimaux obtenus pour vos icônes :<br>
+  <code>ICONE_CADENAS_OUVERT</code> = [ ____________________________________________________________________ ]<br>
+  <code>ICONE_CROIX</code> = [ ____________________________________________________________________ ]
+</div>
 
 <h3>2.5 Composant 5 : Télémètre Laser ToF avec la Bibliothèque <code>vl53l0x.py</code> (Port I2C0)</h3>
 <p>
