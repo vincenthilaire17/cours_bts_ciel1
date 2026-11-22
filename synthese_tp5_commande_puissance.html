@@ -896,12 +896,13 @@
 
   <h3>B. Dimensionnement d'un Transistor NPN en saturation</h3>
   <div class="formula-box">
-    <strong>Condition de saturation :</strong>
+    <strong>Condition théorique de saturation :</strong>
     <i>I<sub>B</sub></i> &gt;
     <span class="frac"><span class="num"><i>I<sub>C</sub></i></span><span class="den"><i>&beta;</i></span></span>
-    &nbsp;&nbsp;(en pratique avec un facteur de sursaturation <i>k</i> = 2 à 5 :
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    <strong>Condition pratique de sursaturation (facteur <i>k</i> = 2 à 5) :</strong>
     <strong><i>I<sub>B</sub></i> &ge; <i>k</i> &middot;
-    <span class="frac"><span class="num"><i>I<sub>C</sub></i></span><span class="den"><i>&beta;<sub>min</sub></i></span></span></strong>)
+    <span class="frac"><span class="num"><i>I<sub>C</sub></i></span><span class="den"><i>&beta;<sub>min</sub></i></span></span></strong>
     <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
       <strong>Maille de Commande (Base) :</strong>
       <i>U<sub>GPIO</sub></i> &minus; <i>R<sub>B</sub></i> &middot; <i>I<sub>B</sub></i> &minus; <i>V<sub>BE,sat</sub></i> = 0
@@ -913,21 +914,138 @@
       <span class="frac"><span class="num"><i>U<sub>GPIO</sub></i> &minus; <i>V<sub>BE,sat</sub></i></span><span class="den"><i>R<sub>B</sub></i></span></span>
     </div>
     <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
-      <strong>Maille de Puissance (Collecteur) :</strong>
+      <strong>Maille de Commutation de la Charge (Collecteur) :</strong>
       <i>U<sub>alim</sub></i> &minus; <i>U<sub>charge</sub></i> &minus; <i>V<sub>CE,sat</sub></i> = 0
       &nbsp;&rArr;&nbsp;
       <strong><i>U<sub>charge</sub></i> = <i>U<sub>alim</sub></i> &minus; <i>V<sub>CE,sat</sub></i></strong>
-      &nbsp;&nbsp;(si charge résistive <i>R<sub>ch</sub></i> :
+      &nbsp;&nbsp;(si charge de résistance <i>R<sub>ch</sub></i> :
       <i>I<sub>C</sub></i> = <span class="frac"><span class="num"><i>U<sub>alim</sub></i> &minus; <i>V<sub>CE,sat</sub></i></span><span class="den"><i>R<sub>ch</sub></i></span></span>)
     </div>
   </div>
 
+  <!-- APPLICATION CONCRÈTE : SCHÉMA GROVE RELAY COMMANDE MOTEUR 12V -->
+  <div class="figure-card" style="margin:16px 0;">
+    <img src="images/grove_relay_moteur_12v.png" alt="Schéma Proteus du module Grove Relay pilotant un moteur 12V via un transistor NPN driver" style="max-width:580px; border-radius:6px; border:1px solid #cbd5e1;">
+    <div class="caption">Figure 6 — Application au module <em>Grove Relay</em> : le transistor NPN interne (commandé en base via <i>R<sub>B</sub></i> = 4,7 k&Omega;) commute la bobine 5 V du relais, dont les contacts NO alimentent un circuit de puissance indépendant à moteur sous batterie 12 V (<code>BAT1 12V</code>).</div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:14px;">
+    <div class="box box-cmd">
+      <h4>🔌 Maille de commande &amp; driver NPN (Module Grove Relay)</h4>
+      <ul>
+        <li><strong>Entrée commande (broche 1 de <code>D2</code>) :</strong> signal logique issu du microcontrôleur (3,3 V ou 5 V).</li>
+        <li><strong>Résistance de base <i>R<sub>B</sub></i> = 4,7 k&Omega; :</strong> limite le courant <i>I<sub>B</sub></i> injecté dans la base du transistor NPN pour garantir sa saturation tout en protégeant la broche de sortie.</li>
+        <li><strong>Transistor NPN saturé :</strong> lorsque <i>I<sub>B</sub></i> circule, le collecteur passe à <i>V<sub>CE,sat</sub> &approx; 0,2 V</i>, reliant la bobine du relais à la masse (GND, broche 4).</li>
+        <li><strong>Protection &amp; signalisation :</strong> la diode de roue libre écrête la surtension à la coupure, et la LED témoin rouge (avec sa résistance de limitation de 1 k&Omega;) s'allume pour confirmer l'état actif.</li>
+      </ul>
+    </div>
+    <div class="box box-pwr">
+      <h4>⚡ Maille de puissance &amp; isolation galvanique (Moteur 12 V)</h4>
+      <ul>
+        <li><strong>Contacts secs du relais :</strong> l'armature mécanique isole totalement la partie commande basse tension de la partie puissance.</li>
+        <li><strong>Alimentation séparée 12 V :</strong> le moteur CC est alimenté par une source indépendante (<code>BAT1 12V</code>). Aucun fil de masse n'a besoin d'être relié entre le microcontrôleur et la batterie 12 V.</li>
+        <li><strong>Sécurité accrue :</strong> les parasites électromagnétiques et les appels de courant du moteur ne perturbent pas l'alimentation du microcontrôleur.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- LECTURE DATASHEET 2N2222 -->
+  <h4 style="margin:20px 0 8px 0; color:#0f3a5d; font-size:11pt; border-bottom:2px solid #e2e8f0; padding-bottom:4px;">
+    📄 Lecture et Extraction des Paramètres Clés d'une Datasheet Constructeur (Exemple : NPN <code>2N2222</code>)
+  </h4>
+  <p style="font-size:9.3pt; color:#334155;">
+    Pour dimensionner correctement la résistance de base <i>R<sub>B</sub></i> et vérifier que le transistor supportera les contraintes du circuit, l'électronicien extrait de la fiche technique constructeur (<em>datasheet</em>) les grandeurs maximales absolues (<em>Absolute Maximum Ratings</em>) et les caractéristiques de saturation (<em>Electrical Characteristics</em>) :
+  </p>
+
+  <div class="grid-2" style="margin:12px 0;">
+    <div class="figure-card" style="margin:0;">
+      <img src="images/datasheet_2n2222_max_ratings.png" alt="Extrait Datasheet 2N2222 : Absolute Maximum Ratings (Tensions, Courant Ic max, Puissance)" style="width:100%; border-radius:6px; border:1px solid #cbd5e1;">
+      <div class="caption">Figure 7a — Limites maximales absolues (<em>Absolute Maximum Ratings</em>) du transistor NPN <code>2N2222</code>.</div>
+    </div>
+    <div class="figure-card" style="margin:0;">
+      <img src="images/datasheet_2n2222_electrical_char.png" alt="Extrait Datasheet 2N2222 : Electrical Characteristics (Vce sat, Vbe sat, gain hFE)" style="width:100%; border-radius:6px; border:1px solid #cbd5e1;">
+      <div class="caption">Figure 7b — Caractéristiques électriques à 25 °C (<em>Electrical Characteristics</em>) : tensions de saturation et gain <i>h<sub>FE</sub></i>.</div>
+    </div>
+  </div>
+
+  <table style="margin:14px 0;">
+    <thead>
+      <tr>
+        <th style="width:22%;">Paramètre Datasheet</th>
+        <th style="width:18%;">Valeur constructeur (<code>2N2222</code>)</th>
+        <th style="width:25%;">Rôle &amp; Signification physique</th>
+        <th style="width:35%;">Utilisation pratique en calcul</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Gain en courant<br><i>h<sub>FE</sub></i> (ou <i>&beta;</i>)</strong></td>
+        <td>
+          <strong>35 &le; <i>h<sub>FE,min</sub></i> &le; 100</strong><br>
+          (100 à 300 à 150 mA ;<br>chute à 30 à 500 mA)
+        </td>
+        <td>Facteur d'amplification en courant continu (<i>I<sub>C</sub> = &beta;&middot;I<sub>B</sub></i> en régime linéaire). En commutation, <i>&beta;</i> chute lorsque le transistor sature.</td>
+        <td>Pour dimensionner <i>I<sub>B</sub></i>, on prend toujours la valeur minimale la plus défavorable : <strong><i>&beta;<sub>min</sub></i> &approx; 30 à 50</strong>, avec un facteur de sursaturation <i>k</i> = 2 à 5 (soit un ratio forcé <i>I<sub>C</sub>/I<sub>B</sub></i> &approx; 10, comme préconisé par le constructeur pour mesurer <i>V<sub>CE(sat)</sub></i>).</td>
+      </tr>
+      <tr>
+        <td><strong>Courant collecteur maxi<br><i>I<sub>C</sub></i> (ou <i>I<sub>C,max</sub></i>)</strong></td>
+        <td><strong>0,8 A (800 mA)</strong><br><span style="font-size:8.5pt; color:#64748b;">(Absolute Maximum)</span></td>
+        <td>Courant continu maximal pouvant traverser le collecteur sans détruire la puce de silicium par surchauffe interne.</td>
+        <td>Vérifier que le courant absorbé par la charge (bobine de relais ou moteur) reste inférieur à cette limite : <strong><i>I<sub>C,charge</sub> &lt; 0,8 A</i></strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Courant de base maxi<br><i>I<sub>B</sub></i> (ou <i>I<sub>B,max</sub></i>)</strong></td>
+        <td>
+          <strong>15 à 50 mA</strong> (en test de saturation)<br>
+          <i>I<sub>B,max</sub></i> &approx; <strong>100 à 200 mA</strong> max
+        </td>
+        <td>Courant maximal admissible injecté dans la jonction base-émetteur (limité par la puissance globale <i>P<sub>tot</sub> = 0,5 W</i>).</td>
+        <td>La résistance <i>R<sub>B</sub></i> est indispensable pour limiter ce courant. Une broche de microcontrôleur fournit entre 10 et 20 mA max : on veille à ce que <strong><i>I<sub>B</sub> &le; I<sub>GPIO,max</sub></i></strong> (12 mA sur Pico).</td>
+      </tr>
+      <tr>
+        <td><strong>Tensions maximales<br><i>V<sub>CEO</sub></i>, <i>V<sub>CBO</sub></i>, <i>V<sub>EBO</sub></i></strong></td>
+        <td>
+          <i>V<sub>CEO</sub></i> = <strong>30 V</strong><br>
+          <i>V<sub>CBO</sub></i> = <strong>60 V</strong><br>
+          <i>V<sub>EBO</sub></i> = <strong>5 V</strong>
+        </td>
+        <td>
+          &bull; <i>V<sub>CEO</sub></i> : tension max Collecteur-Émetteur à l'état bloqué.<br>
+          &bull; <i>V<sub>CBO</sub></i> : tension de claquage Collecteur-Base.<br>
+          &bull; <strong><i>V<sub>EBO</sub></i> = 5 V</strong> : tension inverse max Émetteur-Base !
+        </td>
+        <td>
+          &bull; L'alimentation de charge ne doit jamais dépasser 30 V.<br>
+          &bull; ⚠️ <strong>Attention à <i>V<sub>EBO</sub></i> :</strong> la jonction base-émetteur ne tolère aucun pic de tension inverse supérieur à 5 V sous peine de claquage destructeur.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Tension Base-Émetteur<br><i>V<sub>BE(sat)</sub></i> (ou <i>V<sub>BE</sub></i>)</strong></td>
+        <td>
+          <strong>1,3 V max</strong> (à 150 mA)<br>
+          (typique : <strong>0,7 V à 0,85 V</strong>)
+        </td>
+        <td>Chute de tension aux bornes de la diode de jonction Base-Émetteur lorsque le transistor conduit.</td>
+        <td>Utilisée directement dans la loi des mailles de commande : <strong><i>U<sub>RB</sub> = U<sub>GPIO</sub> &minus; V<sub>BE,sat</sub></i></strong> (en posant classiquement <i>V<sub>BE,sat</sub> &approx; 0,7 V</i>).</td>
+      </tr>
+      <tr>
+        <td><strong>Tension résiduelle<br><i>V<sub>CE(sat)</sub></i></strong></td>
+        <td>
+          <strong>0,4 V max</strong> (à 150 mA)<br>
+          (typique : <strong>0,2 V</strong>)
+        </td>
+        <td>Tension résiduelle entre Collecteur et Émetteur à l'état saturé (interrupteur fermé imparfait).</td>
+        <td>Permet de calculer la tension réelle aux bornes de la charge : <strong><i>U<sub>charge</sub> = U<sub>alim</sub> &minus; V<sub>CE,sat</sub></i></strong> et la puissance dissipée dans le transistor <i>P = V<sub>CE,sat</sub> &times; I<sub>C</sub></i>.</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="box box-warn">
     <strong>📌 Méthode de dimensionnement en 4 étapes :</strong>
-    (1) Identifier <i>I<sub>C</sub></i> de la charge et choisir un transistor avec <i>I<sub>C,max</sub></i> &gt; <i>I<sub>C</sub></i>.
-    (2) Calculer <i>I<sub>B</sub></i> nécessaire à la saturation avec <i>&beta;<sub>min</sub></i> et le coefficient <i>k</i>.
-    (3) Vérifier que <i>I<sub>B</sub></i> ne dépasse pas le courant max de la broche GPIO (12 mA sur Pico).
-    (4) Calculer <i>R<sub>B</sub></i> par la loi des mailles et la loi d'Ohm, puis choisir la valeur normalisée immédiatement inférieure.
+    (1) Identifier <i>I<sub>C</sub></i> de la charge et choisir un transistor avec <i>I<sub>C,max</sub></i> &gt; <i>I<sub>C</sub></i> (ex. <code>2N2222</code> &le; 800 mA, <code>TIP31</code> &le; 3 A).
+    (2) Calculer <i>I<sub>B</sub></i> nécessaire à la saturation avec <i>&beta;<sub>min</sub></i> issu de la datasheet et le coefficient de sursaturation <i>k</i> &ge; 2 (ou ratio forcé 10).
+    (3) Vérifier que <i>I<sub>B</sub></i> ne dépasse pas le courant max admissible de la broche GPIO (12 mA sur Pico, 20 mA sur Arduino).
+    (4) Calculer <i>R<sub>B</sub></i> par la loi des mailles (<i>R<sub>B</sub> = (U<sub>GPIO</sub> &minus; V<sub>BE,sat</sub>) / I<sub>B</sub></i>) et la loi d'Ohm, puis choisir la valeur normalisée immédiatement inférieure.
   </div>
 </section>
 
