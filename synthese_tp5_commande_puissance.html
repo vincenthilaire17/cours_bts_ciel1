@@ -482,34 +482,300 @@
 
   <div class="grid-2">
     <div class="box box-cmd">
-      <h4>➡️ Rôle d'une diode (<code>1N4001</code>, LED)</h4>
+      <h4>➡️ Rôle &amp; polarisation d'une diode (<code>1N4001</code>, <code>1N4148</code>)</h4>
       <ul>
-        <li>Composant <strong>polarisé</strong> (Anode <strong>A</strong> &rarr; Cathode <strong>K</strong>, repérée par une <strong>bague argentée</strong> sur la <code>1N4001</code>).</li>
-        <li><strong>Sens passant (A &rarr; K) :</strong> laisse passer le courant dès que sa tension atteint son seuil <i>V<sub>F</sub></i> (&approx; <strong>0,7 V</strong> pour une diode silicium <code>1N4001</code> ; 1,8 à 3 V pour une LED).</li>
-        <li><strong>Sens bloquant (K &rarr; A) :</strong> se comporte comme un interrupteur ouvert (<i>I = 0</i>).</li>
+        <li>Composant <strong>polarisé</strong> possédant deux électrodes : l'<strong>Anode (A)</strong> et la <strong>Cathode (K)</strong>.</li>
+        <li><strong>Repérage physique :</strong> la <strong>Cathode (K)</strong> est matérialisée par une <strong>bague peinte</strong> à une extrémité du composant (bague argentée sur la <code>1N4001</code> noire en plastique DO-41 ; bague noire sur la <code>1N4148</code> orange en verre DO-35).</li>
+        <li><strong>Sens passant (A &rarr; K) :</strong> laisse passer le courant dès que sa tension directe atteint son seuil <i>V<sub>F</sub></i> (&approx; <strong>0,7 V</strong> pour le silicium).</li>
+        <li><strong>Sens bloquant (K &rarr; A) :</strong> si la tension à la cathode est plus élevée qu'à l'anode, la diode se comporte comme un interrupteur ouvert (<i>I = 0</i>).</li>
       </ul>
     </div>
     <div class="box box-pwr">
-      <h4>🧲 Comportement d'un élément bobiné (Relais / Moteur)</h4>
+      <h4>🧲 Comportement inductif d'un bobinage (Moteur CC / Bobine de relais)</h4>
       <ul>
-        <li>Une bobine d'inductance <i>L</i> stocke de l'énergie magnétique (<i>E = &frac12;&middot;L&middot;i&sup2;</i>) et <strong>s'oppose aux variations brutales du courant</strong>.</li>
-        <li>Lors de la coupure brutale du transistor, <i>di/dt</i> devient énorme et la bobine génère une <strong>surtension induite</strong> :
-          <strong><i>u<sub>L</sub> = L &middot; di/dt</i></strong> (pouvant dépasser 50 à 100 V !).</li>
+        <li>Un bobinage d'inductance <i>L</i> emmagasine de l'énergie magnétique (<i>E = &frac12;&middot;L&middot;i<sup>2</sup></i>) et <strong>s'oppose par nature à toute variation brutale de son courant</strong> (loi de Lenz).</li>
+        <li>Lors du blocage soudain du transistor (ou de l'ouverture d'un contact mécanique), le courant chute quasi instantanément (&Delta;<i>t</i> &rarr; 0), ce qui engendre une <strong>force électromotrice d'auto-induction violente</strong> :
+          <div class="formula-box" style="margin:6px 0; padding:4px 8px; font-size:10pt;">
+            <i>u<sub>L</sub>(t)</i> = &minus;<i>L</i> &times; <span class="frac"><span class="num">d<i>i</i></span><span class="den">d<i>t</i></span></span>
+            &nbsp;&nbsp;&rArr;&nbsp;&nbsp; Surtension crête &gt; 50 à 100 V !
+          </div>
+        </li>
       </ul>
     </div>
   </div>
 
   <div class="box box-danger" style="margin:10px 0;">
-    <strong>⚠️ Risques pour le circuit SANS diode de roue libre :</strong>
+    <strong>⚠️ DANGERS MAJEURS D'UN CIRCUIT INDUCTIF SANS DIODE DE ROUE LIBRE :</strong>
     <ul style="margin-bottom:0;">
-      <li><strong>Destruction (claquage) du transistor</strong> : la surtension dépasse sa tension limite <i>V<sub>CE,max</sub></i> et perce la jonction.</li>
-      <li><strong>Arc électrique</strong> sur les contacts mécaniques (usure ou soudure des contacts d'un relais).</li>
-      <li><strong>Perturbations électromagnétiques (CEM)</strong> pouvant provoquer un plantage ou un redémarrage intempestif du microcontrôleur (Pico).</li>
+      <li><strong>Destruction instantanée (claquage) du transistor de commande :</strong> la surtension transitoire s'additionne à la tension d'alimentation (<i>V<sub>CE</sub> = V<sub>alim</sub> + u<sub>L</sub></i>) et pulvérise la tension limite de claquage du composant (<i>V<sub>CEO,max</sub></i> = 40 V pour le <code>2N3904</code>, 100 V pour le <code>TIP31C</code>).</li>
+      <li><strong>Arcs électriques destructeurs</strong> entre les pastilles des contacts mécaniques de relais (micro-soudures, dépôt de carbone et usure prématurée).</li>
+      <li><strong>Pollution électromagnétique sévère (CEM) :</strong> le front d'onde transitoire HF parasite les lignes numériques et provoque des plantages ou réinitialisations intempestives du microcontrôleur.</li>
     </ul>
   </div>
 
+  <h3>A. Dans quel sens monter la diode de protection ? (Règle d'or du montage en antiparallèle)</h3>
+
   <p>
-    <strong>Solution : la diode de roue libre (<code>1N4001</code>) en antiparallèle</strong> sur la bobine ou le moteur (<strong>Cathode / bague vers le <code>+5 V</code></strong>). En fonctionnement normal, elle est bloquée. À l'ouverture du transistor, elle devient passante, offre un chemin fermé au courant inductif et <strong>écrête la surtension</strong> à <i>V<sub>alim</sub> + V<sub>F</sub> &approx; 5,7 V</i>.
+    Pour protéger efficacement le transistor ou les contacts sans perturber le fonctionnement normal, la diode de roue libre doit impérativement être connectée <strong>en dérivation directe aux bornes de la charge inductive</strong> (moteur ou bobine de relais), dans un sens bien précis appelé <strong>montage en antiparallèle</strong> (ou en inverse de l'alimentation).
+  </p>
+
+  <div class="box box-ok" style="margin:12px 0;">
+    <h4 style="color:#166534; margin-top:0;">📌 RÈGLE D'OR ABSOLUE DU CÂBLAGE DE LA DIODE DE ROUE LIBRE :</h4>
+    <ul style="margin:4px 0 0 0; padding-left:18px;">
+      <li><strong>1. CATHODE K (côté repéré par la BAGUE) :</strong> doit être reliée <strong>impérativement au potentiel le plus positif</strong> de l'alimentation (le <strong><code>+5 V</code></strong> / fil rouge).</li>
+      <li><strong>2. ANODE A (côté sans bague) :</strong> doit être reliée au <strong>point de commutation</strong> (le <strong>Collecteur</strong> du transistor NPN ou la borne basse de la charge).</li>
+      <li><strong>Moyen mnémotechnique infaillible :</strong> <em>« La <strong>BAGUE</strong> regarde le <strong>PLUS (+)</strong> »</em>. Sur le symbole schématique, le triangle pointe vers le haut pour faire barrage au courant continu d'alimentation.</li>
+    </ul>
+  </div>
+
+  <div class="grid-2">
+    <div class="box box-cmd">
+      <h4>1️⃣ État ON : Moteur en rotation ou Relais excité (Transistor saturé)</h4>
+      <ul>
+        <li>Le potentiel de la Cathode est à <strong><i>V<sub>K</sub> = +5 V</i></strong>.</li>
+        <li>Le potentiel de l'Anode est au Collecteur : <strong><i>V<sub>A</sub> = V<sub>CE,sat</sub> &approx; 0,1 à 0,2 V</i></strong>.</li>
+        <li>La tension aux bornes de la diode est inverse : <i>V<sub>D</sub> = V<sub>A</sub> &minus; V<sub>K</sub> &approx; &minus;4,8 V &lt; 0</i>.</li>
+        <li><strong>Résultat : la diode est BLOQUÉE</strong> (interrupteur ouvert). Aucun courant ne la traverse (<i>I<sub>diode</sub> = 0</i>). Tout le courant d'alimentation <i>I<sub>charge</sub></i> traverse le moteur ou la bobine pour accomplir son travail utile.</li>
+      </ul>
+    </div>
+    <div class="box box-pwr">
+      <h4>2️⃣ État OFF : Coupure brutale de commande (Transistor bloqué)</h4>
+      <ul>
+        <li>L'inductance réagit immédiatement à l'arrêt du courant en développant une f.é.m. <i>u<sub>L</sub> = &minus;L &times; di/dt</i> qui pousse le potentiel du Collecteur au-dessus de +5 V.</li>
+        <li>Dès que <strong><i>V<sub>A</sub> &ge; +5 V + 0,7 V = 5,7 V</i></strong>, <strong>la diode devient PASSANTE</strong> !</li>
+        <li><strong>Résultat : boucle fermée de recirculation</strong> (« roue libre »). Le courant inductif boucle à travers la charge et la diode. L'énergie magnétique <i>E = &frac12;&middot;L&middot;i<sup>2</sup></i> se dissipe doucement sous forme de chaleur dans les résistances internes. La tension au Collecteur reste <strong>bridée à 5,7 V</strong>, sauvant le transistor !</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box box-danger" style="margin:12px 0;">
+    <strong>⛔ QUE SE PASSE-T-IL SI ON MONTE LA DIODE À L'ENVERS ? (ERREUR FATALE À NE JAMAIS COMMETTRE) :</strong>
+    <p style="margin:4px 0 0 0;">
+      Si la diode est branchée à l'envers (Anode reliée au <code>+5 V</code> et Cathode au Collecteur) :
+      dès que le transistor sature pour démarrer le moteur ou le relais, la diode se retrouve <strong>polarisée en direct directement entre le <code>+5 V</code> et le <code>GND</code></strong> via la jonction C-E !
+      Il en résulte un <strong>court-circuit franc immédiat</strong> de l'alimentation. Le courant n'étant freiné par aucune résistance, la diode grille par surchauffe en quelques millisecondes, le transistor claque instantanément par surintensité destructrice, et la source d'alimentation (batterie ou régulateur) risque d'être endommagée.
+    </p>
+  </div>
+
+  <!-- FIGURE 3 : SCHÉMA DU SENS DE MONTAGE DE LA DIODE -->
+  <div class="figure-card">
+    <svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma de câblage et sens de montage de la diode de roue libre en antiparallèle sur un moteur CC et sur une bobine de relais">
+      <rect width="860" height="380" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+
+      <!-- PANNEAU GAUCHE : CAS DU MOTEUR CC 5 V -->
+      <rect x="12" y="12" width="410" height="356" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+      <rect x="12" y="12" width="410" height="32" rx="8" fill="#fef2f2"/>
+      <rect x="12" y="36" width="410" height="8" fill="#fef2f2"/>
+      <text x="217" y="33" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="bold" fill="#b91c1c">CAS 1 : MOTEUR CC &amp; DIODE 1N4001 (Partie Puissance)</text>
+
+      <!-- Rail +5V (Rouge) -->
+      <line x1="28" y1="62" x2="406" y2="62" stroke="#dc2626" stroke-width="2.8"/>
+      <circle cx="36" cy="62" r="4" fill="#dc2626"/>
+      <text x="46" y="56" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#dc2626">+5 V (Powerbank Varta)</text>
+
+      <!-- Rail GND (Slate) -->
+      <line x1="28" y1="344" x2="406" y2="344" stroke="#334155" stroke-width="2.8"/>
+      <circle cx="36" cy="344" r="4" fill="#334155"/>
+      <text x="46" y="360" font-family="Segoe UI, sans-serif" font-size="10" font-weight="bold" fill="#334155">GND / 0 V (Masse Puissance)</text>
+
+      <!-- BRANCHE MOTEUR CC -->
+      <line x1="110" y1="62" x2="110" y2="92" stroke="#dc2626" stroke-width="2.2"/>
+      <circle cx="110" cy="126" r="26" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.4"/>
+      <text x="110" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold" fill="#854d0e">M</text>
+      <text x="110" y="139" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#854d0e">3–6 V</text>
+      <text x="110" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.8" font-weight="bold" fill="#1e293b">Moteur CC inductif</text>
+      <text x="110" y="177" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b">(L &#8776; 2 mH, R &#8776; 25 &#937;)</text>
+      <line x1="110" y1="152" x2="110" y2="210" stroke="#dc2626" stroke-width="2.2"/>
+
+      <!-- Flèche courant marche normale (Vert) -->
+      <line x1="72" y1="95" x2="72" y2="155" stroke="#16a34a" stroke-width="2.2"/>
+      <polygon points="72,160 68,150 76,150" fill="#16a34a"/>
+      <text x="64" y="125" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#16a34a">I_charge</text>
+      <text x="64" y="137" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="7.8" fill="#15803d">(Marche ON)</text>
+
+      <!-- BRANCHE DIODE 1N4001 EN ANTIPARALLÈLE -->
+      <line x1="110" y1="80" x2="270" y2="80" stroke="#dc2626" stroke-width="2"/>
+      <circle cx="110" cy="80" r="3" fill="#dc2626"/>
+      <line x1="270" y1="80" x2="270" y2="98" stroke="#dc2626" stroke-width="2"/>
+
+      <line x1="110" y1="195" x2="270" y2="195" stroke="#dc2626" stroke-width="2"/>
+      <circle cx="110" cy="195" r="3" fill="#dc2626"/>
+      <line x1="270" y1="195" x2="270" y2="175" stroke="#dc2626" stroke-width="2"/>
+
+      <!-- SYMBOLE SCHÉMATIQUE DIODE -->
+      <g transform="translate(230, 105)">
+        <line x1="0" y1="0" x2="0" y2="15" stroke="#0284c7" stroke-width="2"/>
+        <line x1="-13" y1="15" x2="13" y2="15" stroke="#0284c7" stroke-width="2.8"/>
+        <polygon points="0,15 -12,38 12,38" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+        <line x1="0" y1="38" x2="0" y2="55" stroke="#0284c7" stroke-width="2"/>
+        <text x="-16" y="19" text-anchor="end" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#0284c7">K</text>
+        <text x="-16" y="42" text-anchor="end" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#0284c7">A</text>
+      </g>
+
+      <!-- DESSIN DU COMPOSANT RÉEL (DO-41 noir avec bague argentée) -->
+      <g transform="translate(290, 110)">
+        <line x1="12" y1="-12" x2="12" y2="0" stroke="#94a3b8" stroke-width="2.5"/>
+        <rect x="0" y="0" width="24" height="52" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+        <rect x="0" y="6" width="24" height="8" fill="#e2e8f0"/>
+        <text x="12" y="32" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#94a3b8" transform="rotate(-90 12 32)">1N4001</text>
+        <line x1="12" y1="52" x2="12" y2="65" stroke="#94a3b8" stroke-width="2.5"/>
+
+        <line x1="26" y1="10" x2="52" y2="10" stroke="#dc2626" stroke-width="1.8"/>
+        <polygon points="26,10 32,7 32,13" fill="#dc2626"/>
+        <text x="56" y="13" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">BAGUE = CATHODE (K)</text>
+        <text x="56" y="24" font-family="Segoe UI, sans-serif" font-size="7.8" font-weight="bold" fill="#b91c1c">&#8594; TOUJOURS AU +5 V !</text>
+
+        <line x1="26" y1="58" x2="52" y2="58" stroke="#0369a1" stroke-width="1.8"/>
+        <polygon points="26,58 32,55 32,61" fill="#0369a1"/>
+        <text x="56" y="61" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0369a1">ANODE (A)</text>
+        <text x="56" y="72" font-family="Segoe UI, sans-serif" font-size="7.8" fill="#0284c7">&#8594; Vers le Collecteur</text>
+      </g>
+
+      <!-- Flèche boucle de roue libre -->
+      <path d="M 252 178 C 215 178 185 175 185 140 C 185 102 215 95 252 95" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4,3"/>
+      <polygon points="256,95 246,90 246,100" fill="#0284c7"/>
+      <text x="180" y="138" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#0369a1">Boucle I_RL</text>
+      <text x="180" y="149" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#0284c7">(Coupure OFF)</text>
+
+      <!-- TRANSISTOR NPN (TIP31C) -->
+      <g transform="translate(110, 210)">
+        <line x1="0" y1="0" x2="0" y2="24" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="6" y="14" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#dc2626">C</text>
+        <line x1="-18" y1="24" x2="18" y2="24" stroke="#1e293b" stroke-width="3"/>
+        <line x1="0" y1="24" x2="12" y2="12" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="0" y1="24" x2="12" y2="38" stroke="#1e293b" stroke-width="2.2"/>
+        <polygon points="12,38 3,34 8,27" fill="#1e293b"/>
+        <text x="16" y="42" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#334155">E</text>
+        <line x1="12" y1="38" x2="12" y2="60" stroke="#334155" stroke-width="2.5"/>
+        <line x1="12" y1="60" x2="12" y2="134" stroke="#334155" stroke-width="2.5"/>
+
+        <line x1="-18" y1="24" x2="-45" y2="24" stroke="#eab308" stroke-width="2.2"/>
+        <rect x="-78" y="16" width="33" height="16" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+        <text x="-61" y="27" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#1e293b">330 &#937;</text>
+        <line x1="-78" y1="24" x2="-95" y2="24" stroke="#eab308" stroke-width="2.2"/>
+        <circle cx="-95" cy="24" r="3.5" fill="#eab308"/>
+        <text x="-65" y="10" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#b45309">Commande GP18</text>
+        <text x="35" y="26" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#1e293b">TIP31C</text>
+      </g>
+
+      <!-- Cartouche Alerte Bas Gauche -->
+      <rect x="25" y="295" width="384" height="28" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+      <text x="217" y="308" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.3" font-weight="bold" fill="#991b1b">&#9888; ATTENTION : À L'ENVERS = COURT-CIRCUIT FRANC DE LA BATTERIE !</text>
+      <text x="217" y="318" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.6" fill="#b91c1c">Si Anode au +5V : la diode conduit direct au GND dès que le transistor sature &#8594; destruction immédiate !</text>
+
+      <!-- PANNEAU DROIT : CAS DE LA BOBINE DE RELAIS -->
+      <rect x="438" y="12" width="410" height="356" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+      <rect x="438" y="12" width="410" height="32" rx="8" fill="#f0fdf4"/>
+      <rect x="438" y="36" width="410" height="8" fill="#f0fdf4"/>
+      <text x="643" y="33" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="bold" fill="#166534">CAS 2 : BOBINE DE RELAIS &amp; DIODE 1N4148 (Partie Commande)</text>
+
+      <!-- Rail +5V (Rouge) -->
+      <line x1="454" y1="62" x2="832" y2="62" stroke="#dc2626" stroke-width="2.8"/>
+      <circle cx="462" cy="62" r="4" fill="#dc2626"/>
+      <text x="472" y="56" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#dc2626">+5 V (Alimentation Module Grove)</text>
+
+      <!-- Rail GND (Slate) -->
+      <line x1="454" y1="344" x2="832" y2="344" stroke="#334155" stroke-width="2.8"/>
+      <circle cx="462" cy="344" r="4" fill="#334155"/>
+      <text x="472" y="360" font-family="Segoe UI, sans-serif" font-size="10" font-weight="bold" fill="#334155">GND / 0 V (Masse Commande)</text>
+
+      <!-- BRANCHE BOBINE DE RELAIS -->
+      <line x1="535" y1="62" x2="535" y2="92" stroke="#dc2626" stroke-width="2.2"/>
+      <rect x="518" y="94" width="34" height="58" rx="4" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.2"/>
+      <line x1="518" y1="138" x2="552" y2="108" stroke="#0369a1" stroke-width="1.8"/>
+      <line x1="558" y1="102" x2="574" y2="102" stroke="#d97706" stroke-dasharray="3,2" stroke-width="1.6"/>
+      <line x1="558" y1="140" x2="574" y2="140" stroke="#d97706" stroke-dasharray="3,2" stroke-width="1.6"/>
+      <circle cx="582" cy="112" r="2.8" fill="#166534"/>
+      <circle cx="582" cy="136" r="2.8" fill="#166534"/>
+      <line x1="582" y1="136" x2="570" y2="114" stroke="#166534" stroke-width="2.2"/>
+      <text x="590" y="127" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#166534">Contact NO</text>
+
+      <text x="535" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.8" font-weight="bold" fill="#0369a1">Bobine Relais 5 V</text>
+      <text x="535" y="177" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b">(R &#8776; 70 &#937;, I &#8776; 70 mA)</text>
+      <line x1="535" y1="152" x2="535" y2="210" stroke="#dc2626" stroke-width="2.2"/>
+
+      <!-- Flèche courant marche normale -->
+      <line x1="497" y1="95" x2="497" y2="155" stroke="#16a34a" stroke-width="2.2"/>
+      <polygon points="497,160 493,150 501,150" fill="#16a34a"/>
+      <text x="489" y="125" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#16a34a">I_bobine</text>
+      <text x="489" y="137" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="7.8" fill="#15803d">(~70 mA)</text>
+
+      <!-- BRANCHE DIODE 1N4148 EN ANTIPARALLÈLE -->
+      <line x1="535" y1="80" x2="695" y2="80" stroke="#dc2626" stroke-width="2"/>
+      <circle cx="535" cy="80" r="3" fill="#dc2626"/>
+      <line x1="695" y1="80" x2="695" y2="98" stroke="#dc2626" stroke-width="2"/>
+
+      <line x1="535" y1="195" x2="695" y2="195" stroke="#dc2626" stroke-width="2"/>
+      <circle cx="535" cy="195" r="3" fill="#dc2626"/>
+      <line x1="695" y1="195" x2="695" y2="175" stroke="#dc2626" stroke-width="2"/>
+
+      <!-- SYMBOLE SCHÉMATIQUE DIODE D2 -->
+      <g transform="translate(655, 105)">
+        <line x1="0" y1="0" x2="0" y2="15" stroke="#0284c7" stroke-width="2"/>
+        <line x1="-13" y1="15" x2="13" y2="15" stroke="#0284c7" stroke-width="2.8"/>
+        <polygon points="0,15 -12,38 12,38" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+        <line x1="0" y1="38" x2="0" y2="55" stroke="#0284c7" stroke-width="2"/>
+        <text x="-16" y="19" text-anchor="end" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#0284c7">K</text>
+        <text x="-16" y="42" text-anchor="end" font-family="Consolas, monospace" font-size="9" font-weight="bold" fill="#0284c7">A</text>
+      </g>
+
+      <!-- DESSIN DU COMPOSANT RÉEL (DO-35 verre orange avec bague noire) -->
+      <g transform="translate(715, 110)">
+        <line x1="10" y1="-12" x2="10" y2="0" stroke="#94a3b8" stroke-width="2.2"/>
+        <rect x="0" y="0" width="20" height="48" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+        <rect x="0" y="6" width="20" height="7" fill="#0f172a"/>
+        <text x="10" y="30" text-anchor="middle" font-family="Consolas, monospace" font-size="6.8" fill="#c2410c" transform="rotate(-90 10 30)">1N4148</text>
+        <line x1="10" y1="48" x2="10" y2="65" stroke="#94a3b8" stroke-width="2.2"/>
+
+        <line x1="22" y1="9" x2="48" y2="9" stroke="#dc2626" stroke-width="1.8"/>
+        <polygon points="22,9 28,6 28,12" fill="#dc2626"/>
+        <text x="52" y="12" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">BAGUE NOIRE = CATHODE</text>
+        <text x="52" y="23" font-family="Segoe UI, sans-serif" font-size="7.8" font-weight="bold" fill="#b91c1c">&#8594; TOUJOURS AU +5 V !</text>
+
+        <line x1="22" y1="56" x2="48" y2="56" stroke="#0369a1" stroke-width="1.8"/>
+        <polygon points="22,56 28,53 28,59" fill="#0369a1"/>
+        <text x="52" y="59" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0369a1">ANODE (A)</text>
+        <text x="52" y="70" font-family="Segoe UI, sans-serif" font-size="7.8" fill="#0284c7">&#8594; Vers Collecteur Q1</text>
+      </g>
+
+      <!-- Flèche boucle de roue libre -->
+      <path d="M 677 178 C 640 178 610 175 610 140 C 610 102 640 95 677 95" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4,3"/>
+      <polygon points="681,95 671,90 671,100" fill="#0284c7"/>
+      <text x="605" y="138" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#0369a1">Boucle I_RL</text>
+      <text x="605" y="149" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#0284c7">(Coupure OFF)</text>
+
+      <!-- TRANSISTOR NPN (2N3904) -->
+      <g transform="translate(535, 210)">
+        <line x1="0" y1="0" x2="0" y2="24" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="6" y="14" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#dc2626">C</text>
+        <line x1="-18" y1="24" x2="18" y2="24" stroke="#1e293b" stroke-width="3"/>
+        <line x1="0" y1="24" x2="12" y2="12" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="0" y1="24" x2="12" y2="38" stroke="#1e293b" stroke-width="2.2"/>
+        <polygon points="12,38 3,34 8,27" fill="#1e293b"/>
+        <text x="16" y="42" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#334155">E</text>
+        <line x1="12" y1="38" x2="12" y2="60" stroke="#334155" stroke-width="2.5"/>
+        <line x1="12" y1="60" x2="12" y2="134" stroke="#334155" stroke-width="2.5"/>
+
+        <line x1="-18" y1="24" x2="-45" y2="24" stroke="#eab308" stroke-width="2.2"/>
+        <rect x="-82" y="16" width="37" height="16" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+        <text x="-63" y="27" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.8" fill="#1e293b">4,7 k&#937;</text>
+        <line x1="-82" y1="24" x2="-98" y2="24" stroke="#eab308" stroke-width="2.2"/>
+        <circle cx="-98" cy="24" r="3.5" fill="#eab308"/>
+        <text x="-70" y="10" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#b45309">Commande D2</text>
+        <text x="35" y="26" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#1e293b">2N3904</text>
+      </g>
+
+      <!-- Cartouche Info Bas Droit -->
+      <rect x="451" y="295" width="384" height="28" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+      <text x="643" y="308" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.3" font-weight="bold" fill="#15803d">&#9989; DIODE RAPIDE 1N4148 (t_rr &#8804; 4 ns) : PROTECTION DE Q1</text>
+      <text x="643" y="318" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.6" fill="#166534">Limite la surtension à 5,7 V lors du blocage &#8594; préserve le 2N3904 (V_CEO = 40 V)</text>
+    </svg>
+    <div class="caption">Figure 3 — Schéma de câblage et sens de montage de la diode de roue libre en antiparallèle : cas d'un moteur CC (Partie Puissance) et d'une bobine de relais (Partie Commande) avec repérage physique de la bague (Cathode au <code>+5 V</code>).</div>
+  </div>
+
+  <h3>B. Chronogrammes de commutation : avec vs sans diode de roue libre</h3>
+  <p>
+    L'oscillogramme comparatif ci-dessous (<strong>Figure 4</strong>) illustre la différence fondamentale entre une coupure sans protection et une coupure avec diode d'écrêtage :
   </p>
 
   <div class="figure-card">
@@ -584,7 +850,7 @@
       <line x1="670" y1="108" x2="655" y2="134" stroke="#15803d" stroke-width="1.4"/>
       <text x="542" y="183" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#475569">Transistor saturé</text>
     </svg>
-    <div class="caption">Figure 3 — Effet de la diode de roue libre à la coupure d'une bobine ou d'un moteur : suppression du pic destructeur sur le collecteur (<i>V<sub>CE</sub></i>).</div>
+    <div class="caption">Figure 4 — Effet de la diode de roue libre à la coupure d'une bobine ou d'un moteur : suppression du pic destructeur sur le collecteur (<i>V<sub>CE</sub></i>).</div>
   </div>
 </section>
 
