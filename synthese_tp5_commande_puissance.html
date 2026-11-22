@@ -859,14 +859,39 @@
   <h2>5. Formulaire : Loi des Mailles, Loi d'Ohm &amp; Saturation</h2>
 
   <h3>A. Limitation de courant d'une LED</h3>
-  <div class="formula-box">
-    Loi des mailles : <i>U<sub>alim</sub></i> &minus; <i>U<sub>R</sub></i> &minus; <i>U<sub>F</sub></i> = 0
-    &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
-    Loi d'Ohm : <strong><i>R</i> =
-    <span class="frac"><span class="num"><i>U<sub>alim</sub></i> &minus; <i>U<sub>F</sub></i></span><span class="den"><i>I<sub>F</sub></i></span></span></strong>
-    &nbsp;&nbsp;et&nbsp;&nbsp;
-    <i>I<sub>F</sub></i> =
-    <span class="frac"><span class="num"><i>U<sub>alim</sub></i> &minus; <i>U<sub>F</sub></i></span><span class="den"><i>R</i></span></span>
+  <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin:10px 0;">
+    <div class="figure-card" style="margin:0; flex:0 0 auto; padding:10px 14px; background:#fff; align-self:center;">
+      <img src="images/limitation_courant_led.png" alt="Schéma d'une LED en série avec sa résistance de limitation R sous la tension Vcc" style="height:215px; width:auto; border-radius:4px;">
+      <div class="caption">Figure 5 — Schéma série : tension <i>V<sub>CC</sub></i>, courant <i>I</i>, composant <i>LED</i> et résistance <i>R</i>.</div>
+    </div>
+    <div style="flex:1; min-width:280px;">
+      <div class="formula-box" style="margin:0 0 10px 0; text-align:left; padding:12px 16px;">
+        <div style="font-weight:bold; color:#1e293b; margin-bottom:6px; font-family:'Segoe UI', sans-serif; font-size:10pt;">
+          Loi des mailles &amp; Loi d'Ohm :
+        </div>
+        <div style="text-align:center; margin:8px 0;">
+          <i>V<sub>CC</sub></i> &minus; <i>V<sub>LED</sub></i> &minus; <i>U<sub>R</sub></i> = 0
+          &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+          <strong><i>U<sub>R</sub></i> = <i>V<sub>CC</sub></i> &minus; <i>V<sub>LED</sub></i></strong>
+        </div>
+        <div style="text-align:center; margin:10px 0;">
+          <strong><i>R</i> =
+          <span class="frac"><span class="num"><i>V<sub>CC</sub></i> &minus; <i>V<sub>LED</sub></i></span><span class="den"><i>I</i></span></span></strong>
+          &nbsp;&nbsp;&nbsp;&nbsp;et&nbsp;&nbsp;&nbsp;&nbsp;
+          <strong><i>I</i> =
+          <span class="frac"><span class="num"><i>V<sub>CC</sub></i> &minus; <i>V<sub>LED</sub></i></span><span class="den"><i>R</i></span></span></strong>
+        </div>
+      </div>
+      <p style="margin:4px 0; font-size:9pt; color:#334155;">
+        <strong>Concordance des notations du schéma :</strong>
+      </p>
+      <ul style="margin:4px 0; padding-left:18px; font-size:8.9pt; color:#475569;">
+        <li><i>V<sub>CC</sub></i> : tension d'alimentation de la branche (ex. <code>+5 V</code> ou <code>3,3 V</code> en sortie d'un microcontrôleur).</li>
+        <li><i>V<sub>LED</sub></i> : tension de seuil directe aux bornes de la LED passante (aussi notée <i>V<sub>F</sub></i> pour <em>Forward Voltage</em> : &approx; 1,8 à 2,0 V pour rouge, 2,1 V pour verte, 3,0 V pour bleue).</li>
+        <li><i>U<sub>R</sub></i> = <i>R</i> &times; <i>I</i> : tension absorbée par la résistance <i>R</i> pour limiter le courant.</li>
+        <li><i>I</i> : courant direct traversant la branche série (aussi noté <i>I<sub>F</sub></i>, fixé typiquement entre 5 mA et 15 mA).</li>
+      </ul>
+    </div>
   </div>
 
   <h3>B. Dimensionnement d'un Transistor NPN en saturation</h3>
