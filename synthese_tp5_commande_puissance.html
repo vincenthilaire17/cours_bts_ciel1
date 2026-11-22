@@ -966,19 +966,161 @@
     <div class="exo-data">
       <strong>Données :</strong> <i>U<sub>GPIO</sub></i> = 3,3 V &nbsp;|&nbsp; Tension directe LED <i>U<sub>F</sub></i> = 2,0 V &nbsp;|&nbsp; Courant souhaité <i>I<sub>F</sub></i> = 10 mA &nbsp;|&nbsp; Série E12 disponible : <code>100 &Omega;, 120 &Omega;, 150 &Omega;, 180 &Omega;, 220 &Omega;</code>.
     </div>
+
+    <!-- Schéma électrique à annoter par l'élève -->
+    <div style="margin:10px 0; text-align:center;">
+      <svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma Exercice 1 non annoté" style="max-width:520px; width:100%; height:auto;">
+        <rect width="520" height="180" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <!-- Boîtier Pico -->
+        <rect x="25" y="35" width="85" height="105" rx="6" fill="#0f172a"/>
+        <text x="67" y="65" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" fill="#38bdf8">Pico</text>
+        <text x="67" y="79" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#94a3b8">RP2040</text>
+        <circle cx="110" cy="55" r="3.5" fill="#fde047"/>
+        <text x="100" y="58" text-anchor="end" font-family="Consolas, monospace" font-size="8.5" fill="#fde047">GP16</text>
+        <circle cx="110" cy="120" r="3.5" fill="#94a3b8"/>
+        <text x="100" y="123" text-anchor="end" font-family="Consolas, monospace" font-size="8.5" fill="#94a3b8">GND</text>
+
+        <!-- Ligne supérieure vers R -->
+        <line x1="110" y1="55" x2="210" y2="55" stroke="#1e293b" stroke-width="2"/>
+        <rect x="210" y="45" width="75" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="247" y="59" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b">R</text>
+        
+        <!-- Ligne vers LED -->
+        <line x1="285" y1="55" x2="380" y2="55" stroke="#1e293b" stroke-width="2"/>
+        <line x1="380" y1="55" x2="380" y2="70" stroke="#1e293b" stroke-width="2"/>
+        <g transform="translate(380, 70)">
+          <line x1="-14" y1="20" x2="14" y2="20" stroke="#dc2626" stroke-width="2.2"/>
+          <polygon points="0,20 -12,0 12,0" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <line x1="0" y1="20" x2="0" y2="50" stroke="#1e293b" stroke-width="2"/>
+          <line x1="14" y1="4" x2="25" y2="-7" stroke="#eab308" stroke-width="1.6"/>
+          <polygon points="25,-7 20,-3 23,0" fill="#eab308"/>
+          <line x1="18" y1="12" x2="29" y2="1" stroke="#eab308" stroke-width="1.6"/>
+          <polygon points="29,1 24,5 27,8" fill="#eab308"/>
+          <text x="-16" y="14" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#dc2626">LED rouge</text>
+        </g>
+
+        <!-- Ligne retour GND -->
+        <line x1="380" y1="120" x2="110" y2="120" stroke="#1e293b" stroke-width="2"/>
+        <line x1="110" y1="120" x2="110" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="102" y1="135" x2="118" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="105" y1="139" x2="115" y2="139" stroke="#1e293b" stroke-width="1.5"/>
+        <line x1="108" y1="143" x2="112" y2="143" stroke="#1e293b" stroke-width="1.2"/>
+
+        <!-- Cartouches d'annotation à remplir -->
+        <rect x="145" y="20" width="145" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="217" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#64748b">? Flécher U_R et I_F ?</text>
+        
+        <rect x="405" y="75" width="100" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="455" y="87" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#64748b">? Flécher U_F ?</text>
+
+        <rect x="15" y="150" width="135" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="82" y="162" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#64748b">? Flécher U_GPIO ?</text>
+
+        <circle cx="247" cy="92" r="15" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="247" y="95" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#64748b">Maille ?</text>
+      </svg>
+      <div class="caption">Schéma 1 — Circuit série GPIO / Résistance de limitation / LED à annoter.</div>
+    </div>
+
     <ol>
-      <li>Écrire la loi des mailles du circuit série (GPIO, résistance <i>R</i>, LED) et en déduire la tension <i>U<sub>R</sub></i> aux bornes de la résistance.</li>
-      <li>Calculer la valeur théorique de <i>R</i> à l'aide de la loi d'Ohm.</li>
-      <li>Choisir la valeur normalisée immédiatement supérieure dans la série E12, puis calculer le courant réel <i>I<sub>F,réel</sub></i> traversant la LED.</li>
+      <li><strong>Repérage sur le schéma électrique :</strong>
+        <br>&bull; Flécher le courant direct <i>I<sub>F</sub></i> circulant dans la branche série.
+        <br>&bull; Flécher en <strong>convention récepteur</strong> la tension <i>U<sub>R</sub></i> aux bornes de la résistance et la tension directe <i>U<sub>F</sub></i> aux bornes de la LED.
+        <br>&bull; Flécher la tension d'alimentation <i>U<sub>GPIO</sub></i> délivrée par la broche par rapport à la masse (GND).
+        <br>&bull; Indiquer le sens de parcours choisi pour la maille.
+      </li>
+      <li>Écrire la loi des mailles du circuit et en déduire l'expression littérale puis la valeur numérique de la tension <i>U<sub>R</sub></i> aux bornes de la résistance.</li>
+      <li>Calculer la valeur théorique de la résistance de limitation <i>R</i> à l'aide de la loi d'Ohm.</li>
+      <li>Choisir la valeur normalisée immédiatement supérieure dans la série E12 pour sécuriser la LED, puis calculer le courant réel <i>I<sub>F,réel</sub></i> obtenu. Vérifier la conformité vis-à-vis du courant maximal de la broche GPIO (12 mA).</li>
     </ol>
     <details>
       <summary>👁️ Afficher la correction de l'Exercice 1</summary>
       <div class="sol-body">
+        <div style="margin:8px 0; text-align:center;">
+          <svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma Exercice 1 annoté" style="max-width:520px; width:100%; height:auto;">
+            <rect width="520" height="180" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+            <!-- Boîtier Pico -->
+            <rect x="25" y="35" width="85" height="105" rx="6" fill="#0f172a"/>
+            <text x="67" y="65" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" fill="#38bdf8">Pico</text>
+            <text x="67" y="79" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#94a3b8">RP2040</text>
+            <circle cx="110" cy="55" r="3.5" fill="#fde047"/>
+            <text x="100" y="58" text-anchor="end" font-family="Consolas, monospace" font-size="8.5" fill="#fde047">GP16</text>
+            <circle cx="110" cy="120" r="3.5" fill="#94a3b8"/>
+            <text x="100" y="123" text-anchor="end" font-family="Consolas, monospace" font-size="8.5" fill="#94a3b8">GND</text>
+
+            <!-- Tension U_GPIO -->
+            <line x1="125" y1="116" x2="125" y2="59" stroke="#16a34a" stroke-width="2"/>
+            <polygon points="125,55 121,63 129,63" fill="#16a34a"/>
+            <text x="133" y="90" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#15803d">U_GPIO = 3,3 V</text>
+
+            <!-- Courant I_F (rouge) -->
+            <line x1="110" y1="55" x2="210" y2="55" stroke="#1e293b" stroke-width="2"/>
+            <line x1="150" y1="55" x2="175" y2="55" stroke="#dc2626" stroke-width="2.5"/>
+            <polygon points="180,55 172,51 172,59" fill="#dc2626"/>
+            <text x="165" y="47" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#dc2626">I_F</text>
+
+            <!-- Résistance R et tension U_R (convention récepteur : flèche opposée au courant) -->
+            <rect x="210" y="45" width="75" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="247" y="59" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b">R</text>
+            
+            <line x1="280" y1="35" x2="215" y2="35" stroke="#0284c7" stroke-width="1.8"/>
+            <polygon points="210,35 218,31 218,39" fill="#0284c7"/>
+            <text x="247" y="27" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#0369a1">U_R = R · I_F (1,3 V)</text>
+
+            <!-- Ligne vers LED -->
+            <line x1="285" y1="55" x2="380" y2="55" stroke="#1e293b" stroke-width="2"/>
+            <line x1="380" y1="55" x2="380" y2="70" stroke="#1e293b" stroke-width="2"/>
+            <g transform="translate(380, 70)">
+              <line x1="-14" y1="20" x2="14" y2="20" stroke="#dc2626" stroke-width="2.2"/>
+              <polygon points="0,20 -12,0 12,0" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <line x1="0" y1="20" x2="0" y2="50" stroke="#1e293b" stroke-width="2"/>
+              <line x1="14" y1="4" x2="25" y2="-7" stroke="#eab308" stroke-width="1.6"/>
+              <polygon points="25,-7 20,-3 23,0" fill="#eab308"/>
+              <line x1="18" y1="12" x2="29" y2="1" stroke="#eab308" stroke-width="1.6"/>
+              <polygon points="29,1 24,5 27,8" fill="#eab308"/>
+              <text x="-16" y="14" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#dc2626">LED rouge</text>
+            </g>
+
+            <!-- Tension U_F (vers le haut, opposée au courant descendant) -->
+            <line x1="405" y1="115" x2="405" y2="75" stroke="#7c3aed" stroke-width="1.8"/>
+            <polygon points="405,70 401,78 409,78" fill="#7c3aed"/>
+            <text x="414" y="96" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#6d28d9">U_F = 2,0 V</text>
+
+            <!-- Ligne retour GND -->
+            <line x1="380" y1="120" x2="110" y2="120" stroke="#1e293b" stroke-width="2"/>
+            <line x1="110" y1="120" x2="110" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="102" y1="135" x2="118" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="105" y1="139" x2="115" y2="139" stroke="#1e293b" stroke-width="1.5"/>
+            <line x1="108" y1="143" x2="112" y2="143" stroke="#1e293b" stroke-width="1.2"/>
+
+            <!-- Flèche boucle de maille horaire -->
+            <path d="M 235 80 A 18 18 0 1 1 260 98" fill="none" stroke="#d97706" stroke-width="2"/>
+            <polygon points="263,98 259,90 267,93" fill="#d97706"/>
+            <text x="247" y="125" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#b45309">+ U_GPIO &minus; U_R &minus; U_F = 0</text>
+          </svg>
+          <div class="caption">Correction Schéma 1 — Circuit fléché avec tensions (convention récepteur), courant <i>I<sub>F</sub></i> et maille horaire.</div>
+        </div>
         <ol>
-          <li><strong>Loi des mailles :</strong> <i>U<sub>GPIO</sub></i> &minus; <i>U<sub>R</sub></i> &minus; <i>U<sub>F</sub></i> = 0 &rArr; <i>U<sub>R</sub></i> = 3,3 &minus; 2,0 = <strong>1,3 V</strong>.</li>
-          <li><strong>Loi d'Ohm :</strong> <i>R</i> = <i>U<sub>R</sub></i> / <i>I<sub>F</sub></i> = 1,3 / 0,010 = <strong>130 &Omega;</strong>.</li>
-          <li><strong>Valeur normalisée :</strong> on choisit <strong><code>150 &Omega;</code></strong> (pour ne pas dépasser 10 mA).<br>
-          Courant réel : <i>I<sub>F,réel</sub></i> = 1,3 / 150 = 0,00867 A &approx; <strong>8,7 mA</strong> (&lt; 12 mA max du Pico : conforme).</li>
+          <li><strong>Positionnement des tensions et courants :</strong>
+            <br>&bull; Le courant <i>I<sub>F</sub></i> sort de la broche <code>GP16</code> et circule dans le sens horaire vers le GND.
+            <br>&bull; En <strong>convention récepteur</strong>, la flèche de tension est <strong>opposée à la flèche de courant</strong> :
+            la tension <i>U<sub>R</sub></i> est orientée de droite à gauche (vers l'amont), et la tension directe <i>U<sub>F</sub></i> est orientée du bas vers le haut (vers l'Anode).
+            <br>&bull; La tension d'alimentation <i>U<sub>GPIO</sub></i> pointe du GND vers <code>GP16</code> (vers le potentiel positif 3,3 V).
+          </li>
+          <li><strong>Loi des mailles :</strong>
+            En parcourant la maille dans le sens horaire :
+            <i>+U<sub>GPIO</sub> &minus; U<sub>R</sub> &minus; U<sub>F</sub> = 0</i> &nbsp;&rArr;&nbsp;
+            <i>U<sub>R</sub> = U<sub>GPIO</sub> &minus; U<sub>F</sub> = 3,3 &minus; 2,0 = <strong>1,3 V</strong></i>.
+          </li>
+          <li><strong>Loi d'Ohm :</strong>
+            <i>R = <span class="frac"><span class="num">U<sub>R</sub></span><span class="den">I<sub>F</sub></span></span> = <span class="frac"><span class="num">1,3 V</span><span class="den">0,010 A</span></span> = <strong>130 &Omega;</strong></i>.
+          </li>
+          <li><strong>Valeur normalisée &amp; vérification :</strong>
+            On choisit la valeur normalisée immédiatement supérieure dans la série E12 : <strong><code>R = 150 &Omega;</code></strong>.
+            <br>Courant réel :
+            <i>I<sub>F,réel</sub> = <span class="frac"><span class="num">1,3 V</span><span class="den">150 &Omega;</span></span> &approx; 0,00867 A = <strong>8,7 mA</strong></i>.
+            <br>&rarr; Conforme : <i>8,7 mA &lt; 10 mA</i> et <i>8,7 mA &lt; 12 mA</i> (courant maximal admissible par broche du Pico).
+          </li>
         </ol>
       </div>
     </details>
@@ -987,23 +1129,246 @@
   <!-- EXERCICE 2 -->
   <div class="exo-card">
     <div class="exo-title">Exercice 2 — Vérification de la saturation d'un transistor <code>TIP31</code> (Montage du TP 5)</div>
-    <p>Un moteur CC est commandé par un transistor NPN <code>TIP31</code> piloté par le Pico via une résistance de base <i>R<sub>B</sub></i> = 330 &Omega; (voir Figure 2).</p>
+    <p>Un moteur CC 5 V est commandé en commutation par un transistor NPN de puissance <code>TIP31</code> piloté par le Pico via une résistance de base <i>R<sub>B</sub> = 330 &Omega;</i>.</p>
     <div class="exo-data">
       <strong>Données :</strong> <i>U<sub>GPIO</sub></i> = 3,3 V &nbsp;|&nbsp; <i>U<sub>alim</sub></i> = 5,0 V &nbsp;|&nbsp; <i>R<sub>B</sub></i> = 330 &Omega; &nbsp;|&nbsp; <i>V<sub>BE,sat</sub></i> = 0,8 V &nbsp;|&nbsp; <i>V<sub>CE,sat</sub></i> = 0,2 V &nbsp;|&nbsp; <i>I<sub>C</sub></i> = 180 mA &nbsp;|&nbsp; <i>&beta;<sub>min</sub></i> = 25.
     </div>
+
+    <!-- Schéma électrique à annoter par l'élève -->
+    <div style="margin:10px 0; text-align:center;">
+      <svg viewBox="0 0 650 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma Exercice 2 non annoté" style="max-width:650px; width:100%; height:auto;">
+        <rect width="650" height="250" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+
+        <!-- Zone Commande -->
+        <rect x="15" y="15" width="280" height="220" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>
+        <text x="155" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#0369a1">MAILLE DE COMMANDE (3,3 V)</text>
+
+        <!-- Pico -->
+        <rect x="25" y="55" width="70" height="95" rx="5" fill="#0f172a"/>
+        <text x="60" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#38bdf8">Pico</text>
+        <circle cx="95" cy="75" r="3.5" fill="#fde047"/>
+        <text x="88" y="78" text-anchor="end" font-family="Consolas, monospace" font-size="8" fill="#fde047">GP18</text>
+        <circle cx="95" cy="130" r="3.5" fill="#94a3b8"/>
+        <text x="88" y="133" text-anchor="end" font-family="Consolas, monospace" font-size="8" fill="#94a3b8">GND</text>
+
+        <!-- Ligne vers RB -->
+        <line x1="95" y1="75" x2="145" y2="75" stroke="#1e293b" stroke-width="2"/>
+        <rect x="145" y="65" width="60" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="175" y="79" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#1e293b">R_B 330&Omega;</text>
+        <line x1="205" y1="75" x2="280" y2="75" stroke="#1e293b" stroke-width="2"/>
+
+        <!-- Zone Puissance -->
+        <rect x="310" y="15" width="325" height="220" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+        <text x="472" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#b91c1c">MAILLE DE PUISSANCE (5 V)</text>
+
+        <!-- Transistor NPN (TIP31) -->
+        <circle cx="300" cy="95" r="24" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+        <line x1="290" y1="80" x2="290" y2="110" stroke="#1e293b" stroke-width="3"/>
+        <line x1="280" y1="75" x2="290" y2="85" stroke="#1e293b" stroke-width="2"/>
+        <line x1="290" y1="88" x2="310" y2="72" stroke="#1e293b" stroke-width="2"/>
+        <line x1="290" y1="102" x2="310" y2="118" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="310,118 300,115 305,108" fill="#1e293b"/>
+        <text x="298" y="64" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#1e293b">TIP31</text>
+        <text x="278" y="94" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0284c7">B</text>
+        <text x="318" y="72" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">C</text>
+        <text x="318" y="125" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#15803d">E</text>
+
+        <!-- Collecteur vers Moteur et Diode -->
+        <line x1="310" y1="72" x2="430" y2="72" stroke="#dc2626" stroke-width="2"/>
+        
+        <!-- Moteur CC -->
+        <circle cx="430" cy="100" r="18" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+        <text x="430" y="104" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" fill="#854d0e">M</text>
+        <line x1="430" y1="72" x2="430" y2="82" stroke="#dc2626" stroke-width="2"/>
+        <line x1="430" y1="118" x2="430" y2="135" stroke="#dc2626" stroke-width="2"/>
+
+        <!-- Diode 1N4001 en antiparallèle -->
+        <line x1="430" y1="72" x2="500" y2="72" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="500" y1="72" x2="500" y2="88" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="490" y1="88" x2="510" y2="88" stroke="#dc2626" stroke-width="2.5"/>
+        <polygon points="500,88 490,108 510,108" fill="#1e293b"/>
+        <line x1="500" y1="108" x2="500" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="430" y1="135" x2="500" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="515" y="102" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#dc2626">1N4001</text>
+
+        <!-- Rail +5V (Alimentation 5V) -->
+        <line x1="430" y1="50" x2="430" y2="72" stroke="#dc2626" stroke-width="2"/>
+        <line x1="430" y1="50" x2="580" y2="50" stroke="#dc2626" stroke-width="2"/>
+        <circle cx="580" cy="50" r="3.5" fill="#dc2626"/>
+        <text x="590" y="54" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#dc2626">+5 V (Varta)</text>
+
+        <!-- Masse commune (GND) -->
+        <line x1="95" y1="130" x2="95" y2="195" stroke="#1e293b" stroke-width="2"/>
+        <line x1="95" y1="195" x2="580" y2="195" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="310" y1="118" x2="310" y2="195" stroke="#15803d" stroke-width="2"/>
+        <circle cx="580" cy="195" r="3.5" fill="#1e293b"/>
+        <text x="590" y="199" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#1e293b">GND (Masse)</text>
+        <rect x="235" y="205" width="170" height="18" rx="4" fill="#dcfce7" stroke="#15803d"/>
+        <text x="320" y="217" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#166534">MASSE COMMUNE OBLIGATOIRE</text>
+
+        <!-- Cartouches d'annotation à remplir -->
+        <rect x="115" y="90" width="125" height="18" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="177" y="102" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#0369a1">? U_GPIO, U_RB, V_BE, I_B ?</text>
+
+        <rect x="360" y="150" width="145" height="18" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="432" y="162" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#b91c1c">? U_alim, U_mot, V_CE, I_C ?</text>
+      </svg>
+      <div class="caption">Schéma 2 — Montage de commutation NPN (moteur CC + diode de roue libre) à annoter.</div>
+    </div>
+
     <ol>
-      <li>En appliquant la loi des mailles sur la partie commande puis la loi d'Ohm, calculer le courant de base <i>I<sub>B</sub></i>.</li>
-      <li>Calculer le courant de base minimal <i>I<sub>B,min</sub></i> = <i>I<sub>C</sub></i> / <i>&beta;<sub>min</sub></i>. Le transistor est-il saturé ?</li>
-      <li>Par la loi des mailles sur la partie puissance, calculer la tension réelle <i>U<sub>mot</sub></i> appliquée aux bornes du moteur.</li>
+      <li><strong>Repérage sur le schéma électrique :</strong>
+        <br>&bull; <strong>Maille de commande :</strong> flécher la tension <i>U<sub>GPIO</sub></i> (de GND à GP18), la tension <i>U<sub>RB</sub></i> aux bornes de la résistance de base (convention récepteur), la tension <i>V<sub>BE,sat</sub></i> (de E vers B), et le courant de base entrant <i>I<sub>B</sub></i>. Indiquer le sens de parcours horaire de la maille 1.
+        <br>&bull; <strong>Maille de puissance :</strong> flécher la tension d'alimentation <i>U<sub>alim</sub></i>, la tension <i>U<sub>mot</sub></i> aux bornes du moteur (convention récepteur), la tension Collecteur-Émetteur <i>V<sub>CE,sat</sub></i> (de E vers C), et le courant descendant <i>I<sub>C</sub></i>. Indiquer le sens de parcours horaire de la maille 2.
+        <br>&bull; Identifier la liaison de <strong>masse commune (GND)</strong> indispensable entre le Pico et la source 5 V.
+      </li>
+      <li>En appliquant la loi des mailles sur la maille de commande puis la loi d'Ohm, exprimer littéralement puis calculer le courant de base <i>I<sub>B</sub></i>.</li>
+      <li>Calculer le courant de base minimal <i>I<sub>B,min</sub> = I<sub>C</sub> / &beta;<sub>min</sub></i> strictement nécessaire à la saturation avec <i>&beta;<sub>min</sub> = 25</i>. Le transistor est-il saturé ?</li>
+      <li>Par la loi des mailles sur la maille de puissance, calculer la tension réelle <i>U<sub>mot</sub></i> appliquée aux bornes du moteur en régime établi.</li>
     </ol>
     <details>
       <summary>👁️ Afficher la correction de l'Exercice 2</summary>
       <div class="sol-body">
+        <div style="margin:8px 0; text-align:center;">
+          <svg viewBox="0 0 650 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma Exercice 2 annoté" style="max-width:650px; width:100%; height:auto;">
+            <rect width="650" height="250" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+
+            <!-- Zone Commande -->
+            <rect x="15" y="15" width="280" height="220" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>
+            <text x="155" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#0369a1">MAILLE DE COMMANDE (3,3 V)</text>
+
+            <!-- Pico -->
+            <rect x="25" y="55" width="70" height="95" rx="5" fill="#0f172a"/>
+            <text x="60" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#38bdf8">Pico</text>
+            <circle cx="95" cy="75" r="3.5" fill="#fde047"/>
+            <text x="88" y="78" text-anchor="end" font-family="Consolas, monospace" font-size="8" fill="#fde047">GP18</text>
+            <circle cx="95" cy="130" r="3.5" fill="#94a3b8"/>
+            <text x="88" y="133" text-anchor="end" font-family="Consolas, monospace" font-size="8" fill="#94a3b8">GND</text>
+
+            <!-- Flèche U_GPIO (vert) -->
+            <line x1="105" y1="125" x2="105" y2="79" stroke="#16a34a" stroke-width="1.8"/>
+            <polygon points="105,75 102,83 108,83" fill="#16a34a"/>
+            <text x="96" y="105" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#16a34a">U_GPIO</text>
+
+            <!-- Ligne vers RB avec I_B (bleu) -->
+            <line x1="95" y1="75" x2="145" y2="75" stroke="#1e293b" stroke-width="2"/>
+            <line x1="112" y1="75" x2="132" y2="75" stroke="#0284c7" stroke-width="2.5"/>
+            <polygon points="135,75 127,71 127,79" fill="#0284c7"/>
+            <text x="123" y="67" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0284c7">I_B</text>
+
+            <!-- R_B et U_RB (opposée à I_B) -->
+            <rect x="145" y="65" width="60" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="175" y="79" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#1e293b">R_B 330&Omega;</text>
+            <line x1="200" y1="56" x2="150" y2="56" stroke="#0284c7" stroke-width="1.6"/>
+            <polygon points="146,56 153,53 153,59" fill="#0284c7"/>
+            <text x="175" y="50" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0369a1">U_RB (2,5 V)</text>
+
+            <line x1="205" y1="75" x2="280" y2="75" stroke="#1e293b" stroke-width="2"/>
+
+            <!-- Tension V_BE (opposée à B vers E) -->
+            <line x1="265" y1="125" x2="265" y2="82" stroke="#0284c7" stroke-width="1.6"/>
+            <polygon points="265,78 262,86 268,86" fill="#0284c7"/>
+            <text x="257" y="105" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#0369a1">V_BE (0,8V)</text>
+
+            <!-- Maille Commande fléchée -->
+            <path d="M 175 110 A 14 14 0 1 1 190 125" fill="none" stroke="#d97706" stroke-width="1.6"/>
+            <polygon points="192,125 188,118 196,120" fill="#d97706"/>
+            <text x="180" y="142" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" font-weight="bold" fill="#b45309">Maille 1 : U_GPIO &minus; U_RB &minus; V_BE = 0</text>
+
+            <!-- Zone Puissance -->
+            <rect x="310" y="15" width="325" height="220" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+            <text x="472" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#b91c1c">MAILLE DE PUISSANCE (5 V)</text>
+
+            <!-- Transistor NPN (TIP31) -->
+            <circle cx="300" cy="95" r="24" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <line x1="290" y1="80" x2="290" y2="110" stroke="#1e293b" stroke-width="3"/>
+            <line x1="280" y1="75" x2="290" y2="85" stroke="#1e293b" stroke-width="2"/>
+            <line x1="290" y1="88" x2="310" y2="72" stroke="#1e293b" stroke-width="2"/>
+            <line x1="290" y1="102" x2="310" y2="118" stroke="#1e293b" stroke-width="2"/>
+            <polygon points="310,118 300,115 305,108" fill="#1e293b"/>
+            <text x="298" y="64" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#1e293b">TIP31</text>
+            <text x="278" y="94" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0284c7">B</text>
+            <text x="318" y="72" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">C</text>
+            <text x="318" y="125" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#15803d">E</text>
+
+            <!-- Tension V_CE (de E vers C) -->
+            <line x1="335" y1="125" x2="335" y2="78" stroke="#7c3aed" stroke-width="1.6"/>
+            <polygon points="335,74 332,82 338,82" fill="#7c3aed"/>
+            <text x="342" y="105" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#6d28d9">V_CE (0,2V)</text>
+
+            <!-- Collecteur vers Moteur et Diode avec I_C -->
+            <line x1="310" y1="72" x2="430" y2="72" stroke="#dc2626" stroke-width="2"/>
+            
+            <!-- Moteur CC et U_mot (opposée à I_C) -->
+            <circle cx="430" cy="100" r="18" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+            <text x="430" y="104" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" fill="#854d0e">M</text>
+            <line x1="430" y1="72" x2="430" y2="82" stroke="#dc2626" stroke-width="2"/>
+            <line x1="430" y1="118" x2="430" y2="135" stroke="#dc2626" stroke-width="2"/>
+            
+            <!-- Flèche courant I_C descendant -->
+            <line x1="400" y1="78" x2="400" y2="115" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="400,120 396,112 404,112" fill="#dc2626"/>
+            <text x="392" y="98" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">I_C (180mA)</text>
+
+            <!-- Flèche U_mot (remontant, convention récepteur) -->
+            <line x1="455" y1="120" x2="455" y2="82" stroke="#d97706" stroke-width="1.8"/>
+            <polygon points="455,78 451,86 459,86" fill="#d97706"/>
+            <text x="463" y="103" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#b45309">U_mot (4,8V)</text>
+
+            <!-- Diode 1N4001 en antiparallèle -->
+            <line x1="430" y1="72" x2="520" y2="72" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="520" y1="72" x2="520" y2="88" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="510" y1="88" x2="530" y2="88" stroke="#dc2626" stroke-width="2.5"/>
+            <polygon points="520,88 510,108 530,108" fill="#1e293b"/>
+            <line x1="520" y1="108" x2="520" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="430" y1="135" x2="520" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="535" y="102" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#dc2626">1N4001</text>
+            <text x="535" y="112" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#64748b">(Cathode au +5V)</text>
+
+            <!-- Rail +5V (Alimentation 5V) et tension U_alim -->
+            <line x1="430" y1="50" x2="430" y2="72" stroke="#dc2626" stroke-width="2"/>
+            <line x1="430" y1="50" x2="580" y2="50" stroke="#dc2626" stroke-width="2"/>
+            <circle cx="580" cy="50" r="3.5" fill="#dc2626"/>
+            <text x="590" y="54" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#dc2626">+5 V (Varta)</text>
+
+            <line x1="580" y1="185" x2="580" y2="60" stroke="#dc2626" stroke-width="1.8"/>
+            <polygon points="580,56 576,64 584,64" fill="#dc2626"/>
+            <text x="588" y="125" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#b91c1c">U_alim = 5 V</text>
+
+            <!-- Masse commune (GND) -->
+            <line x1="95" y1="130" x2="95" y2="195" stroke="#1e293b" stroke-width="2"/>
+            <line x1="95" y1="195" x2="580" y2="195" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="310" y1="118" x2="310" y2="195" stroke="#15803d" stroke-width="2"/>
+            <circle cx="580" cy="195" r="3.5" fill="#1e293b"/>
+            <text x="590" y="199" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#1e293b">GND (Masse)</text>
+
+            <!-- Maille Puissance fléchée -->
+            <path d="M 465 145 A 14 14 0 1 1 480 160" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+            <polygon points="482,160 478,153 486,155" fill="#dc2626"/>
+            <text x="470" y="178" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" font-weight="bold" fill="#b91c1c">Maille 2 : U_alim &minus; U_mot &minus; V_CE = 0</text>
+          </svg>
+          <div class="caption">Correction Schéma 2 — Montage complet fléché avec mailles de commande et de puissance, tensions et courants.</div>
+        </div>
         <ol>
-          <li><strong>Maille de commande :</strong> <i>U<sub>GPIO</sub></i> &minus; <i>R<sub>B</sub></i>&middot;<i>I<sub>B</sub></i> &minus; <i>V<sub>BE,sat</sub></i> = 0 &rArr; <i>I<sub>B</sub></i> = (3,3 &minus; 0,8) / 330 = 2,5 / 330 &approx; <strong>7,58 mA</strong> (&lt; 12 mA max du Pico).</li>
-          <li><strong>Condition de saturation :</strong> <i>I<sub>B,min</sub></i> = 180 mA / 25 = <strong>7,2 mA</strong>.<br>
-          Comme <i>I<sub>B</sub></i> (7,58 mA) &gt; <i>I<sub>B,min</sub></i> (7,2 mA), le transistor est <strong>juste saturé</strong> (en pratique, pour un pic moteur à 600 mA, il faudrait un courant de base plus fort ou un MOSFET).</li>
-          <li><strong>Maille de puissance :</strong> <i>U<sub>alim</sub></i> &minus; <i>U<sub>mot</sub></i> &minus; <i>V<sub>CE,sat</sub></i> = 0 &rArr; <i>U<sub>mot</sub></i> = 5,0 &minus; 0,2 = <strong>4,8 V</strong>.</li>
+          <li><strong>Positionnement des grandeurs :</strong>
+            <br>&bull; <i>I<sub>B</sub></i> entre dans la Base (B) du transistor ; <i>U<sub>RB</sub></i> pointe vers la gauche (opposée à <i>I<sub>B</sub></i>) ; <i>V<sub>BE,sat</sub></i> pointe de l'Émetteur (E) vers la Base (B).
+            <br>&bull; <i>I<sub>C</sub></i> descend du <code>+5 V</code> vers le Collecteur (C) ; <i>U<sub>mot</sub></i> pointe vers le haut (opposée à <i>I<sub>C</sub></i>) ; <i>V<sub>CE,sat</sub></i> pointe de l'Émetteur vers le Collecteur.
+            <br>&bull; Le fil de masse GND relie obligatoirement le GND du Pico, l'Émetteur (E) et le pôle négatif de la batterie 5 V.
+          </li>
+          <li><strong>Maille de commande :</strong>
+            <i>+U<sub>GPIO</sub> &minus; U<sub>RB</sub> &minus; V<sub>BE,sat</sub> = 0</i> &nbsp;&rArr;&nbsp;
+            <i>U<sub>RB</sub> = U<sub>GPIO</sub> &minus; V<sub>BE,sat</sub> = 3,3 &minus; 0,8 = <strong>2,5 V</strong></i>.
+            <br>Loi d'Ohm : <i>I<sub>B</sub> = <span class="frac"><span class="num">U<sub>RB</sub></span><span class="den">R<sub>B</sub></span></span> = <span class="frac"><span class="num">2,5 V</span><span class="den">330 &Omega;</span></span> &approx; 0,00758 A = <strong>7,58 mA</strong></i> (&lt; 12 mA max du Pico : conforme).
+          </li>
+          <li><strong>Condition de saturation :</strong>
+            <i>I<sub>B,min</sub> = <span class="frac"><span class="num">I<sub>C</sub></span><span class="den">&beta;<sub>min</sub></span></span> = <span class="frac"><span class="num">180 mA</span><span class="den">25</span></span> = <strong>7,2 mA</strong></i>.
+            <br>Comme <i>I<sub>B</sub> = 7,58 mA &gt; I<sub>B,min</sub> = 7,2 mA</i>, le transistor est <strong>juste saturé</strong> (interrupteur fermé).
+            <br><em>Remarque pratique :</em> la marge de saturation est très faible (<i>k &approx; 1,05</i>). En cas d'appel de courant moteur au démarrage ou rotor bloqué (&gt; 500 mA), le TIP31 sortirait de la saturation.
+          </li>
+          <li><strong>Maille de puissance :</strong>
+            <i>+U<sub>alim</sub> &minus; U<sub>mot</sub> &minus; V<sub>CE,sat</sub> = 0</i> &nbsp;&rArr;&nbsp;
+            <i>U<sub>mot</sub> = U<sub>alim</sub> &minus; V<sub>CE,sat</sub> = 5,0 &minus; 0,2 = <strong>4,8 V</strong></i>.
+          </li>
         </ol>
       </div>
     </details>
@@ -1012,27 +1377,250 @@
   <!-- EXERCICE 3 -->
   <div class="exo-card">
     <div class="exo-title">Exercice 3 — Dimensionnement complet d'un étage driver de relais avec un <code>2N3904</code></div>
-    <p>On veut piloter la bobine d'un relais 5 V à l'aide d'un transistor NPN <code>2N3904</code> commandé par une sortie logique 3,3 V.</p>
+    <p>On veut piloter la bobine d'un relais 5 V à l'aide d'un transistor NPN petit signal <code>2N3904</code> commandé par une sortie logique 3,3 V d'un microcontrôleur.</p>
     <div class="exo-data">
-      <strong>Données :</strong> <i>U<sub>alim</sub></i> = 5,0 V &nbsp;|&nbsp; Résistance interne de la bobine <i>R<sub>bob</sub></i> = 100 &Omega; &nbsp;|&nbsp; <i>U<sub>GPIO</sub></i> = 3,3 V &nbsp;|&nbsp; <code>2N3904</code> : <i>I<sub>C,max</sub></i> = 200 mA, <i>&beta;<sub>min</sub></i> = 100, <i>V<sub>BE,sat</sub></i> = 0,7 V, <i>V<sub>CE,sat</sub></i> = 0,2 V &nbsp;|&nbsp; Coefficient de sursaturation <i>k</i> = 3.
+      <strong>Données :</strong> <i>U<sub>alim</sub></i> = 5,0 V &nbsp;|&nbsp; Résistance interne de la bobine <i>R<sub>bob</sub></i> = 100 &Omega; &nbsp;|&nbsp; <i>U<sub>GPIO</sub></i> = 3,3 V &nbsp;|&nbsp; <code>2N3904</code> : <i>I<sub>C,max</sub></i> = 200 mA, <i>&beta;<sub>min</sub></i> = 100, <i>V<sub>BE,sat</sub></i> = 0,7 V, <i>V<sub>CE,sat</sub></i> = 0,2 V &nbsp;|&nbsp; Facteur de sursaturation souhaité <i>k</i> = 3.
     </div>
+
+    <!-- Schéma électrique à annoter par l'élève -->
+    <div style="margin:10px 0; text-align:center;">
+      <svg viewBox="0 0 650 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma Exercice 3 non annoté" style="max-width:650px; width:100%; height:auto;">
+        <rect width="650" height="250" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+
+        <!-- Zone Commande -->
+        <rect x="15" y="15" width="280" height="220" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>
+        <text x="155" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#0369a1">COMMANDE LOGIQUE (3,3 V)</text>
+
+        <!-- Sortie Logique MCU -->
+        <rect x="25" y="55" width="70" height="95" rx="5" fill="#0f172a"/>
+        <text x="60" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="bold" fill="#38bdf8">MCU</text>
+        <circle cx="95" cy="75" r="3.5" fill="#fde047"/>
+        <text x="88" y="78" text-anchor="end" font-family="Consolas, monospace" font-size="8" fill="#fde047">3,3 V</text>
+        <circle cx="95" cy="130" r="3.5" fill="#94a3b8"/>
+        <text x="88" y="133" text-anchor="end" font-family="Consolas, monospace" font-size="8" fill="#94a3b8">GND</text>
+
+        <!-- Ligne vers RB -->
+        <line x1="95" y1="75" x2="145" y2="75" stroke="#1e293b" stroke-width="2"/>
+        <rect x="145" y="65" width="60" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="175" y="79" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#1e293b">R_B à calc.</text>
+        <line x1="205" y1="75" x2="280" y2="75" stroke="#1e293b" stroke-width="2"/>
+
+        <!-- Zone Bobine Relais -->
+        <rect x="310" y="15" width="325" height="220" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+        <text x="472" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#b91c1c">COMMUTATION BOBINE (5 V)</text>
+
+        <!-- Transistor NPN (2N3904) -->
+        <circle cx="300" cy="95" r="24" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+        <line x1="290" y1="80" x2="290" y2="110" stroke="#1e293b" stroke-width="3"/>
+        <line x1="280" y1="75" x2="290" y2="85" stroke="#1e293b" stroke-width="2"/>
+        <line x1="290" y1="88" x2="310" y2="72" stroke="#1e293b" stroke-width="2"/>
+        <line x1="290" y1="102" x2="310" y2="118" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="310,118 300,115 305,108" fill="#1e293b"/>
+        <text x="296" y="64" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#1e293b">2N3904</text>
+        <text x="278" y="94" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0284c7">B</text>
+        <text x="318" y="72" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">C</text>
+        <text x="318" y="125" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#15803d">E</text>
+
+        <!-- Collecteur vers Bobine Relais -->
+        <line x1="310" y1="72" x2="430" y2="72" stroke="#dc2626" stroke-width="2"/>
+        
+        <!-- Bobine Relais (symbole normalisé rectangle barré) -->
+        <line x1="430" y1="50" x2="430" y2="80" stroke="#dc2626" stroke-width="2"/>
+        <rect x="415" y="80" width="30" height="45" rx="3" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+        <line x1="415" y1="115" x2="445" y2="90" stroke="#0369a1" stroke-width="1.8"/>
+        <line x1="430" y1="125" x2="430" y2="135" stroke="#dc2626" stroke-width="2"/>
+        <text x="408" y="105" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0369a1">Bobine</text>
+        <text x="408" y="116" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#64748b">100 &Omega;</text>
+
+        <!-- Emplacement pour Diode de Roue Libre à placer par l'élève -->
+        <line x1="430" y1="72" x2="520" y2="72" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="430" y1="135" x2="520" y2="135" stroke="#1e293b" stroke-width="1.6"/>
+        <rect x="485" y="80" width="70" height="45" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="520" y="98" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b">? Diode DRL ?</text>
+        <text x="520" y="110" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#64748b">(Quel sens ?)</text>
+
+        <!-- Rail +5V (Alimentation 5V) -->
+        <line x1="430" y1="50" x2="580" y2="50" stroke="#dc2626" stroke-width="2"/>
+        <circle cx="580" cy="50" r="3.5" fill="#dc2626"/>
+        <text x="590" y="54" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#dc2626">+5 V</text>
+
+        <!-- Masse commune (GND) -->
+        <line x1="95" y1="130" x2="95" y2="195" stroke="#1e293b" stroke-width="2"/>
+        <line x1="95" y1="195" x2="580" y2="195" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="310" y1="118" x2="310" y2="195" stroke="#15803d" stroke-width="2"/>
+        <circle cx="580" cy="195" r="3.5" fill="#1e293b"/>
+        <text x="590" y="199" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#1e293b">GND (Masse)</text>
+
+        <!-- Cartouches d'annotation à remplir -->
+        <rect x="115" y="90" width="125" height="18" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="177" y="102" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#0369a1">? U_GPIO, U_RB, V_BE, I_B ?</text>
+
+        <rect x="360" y="150" width="145" height="18" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="432" y="162" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#b91c1c">? U_alim, U_bob, V_CE, I_C ?</text>
+      </svg>
+      <div class="caption">Schéma 3 — Circuit driver de relais NPN à annoter et compléter (diode de roue libre, tensions, courants).</div>
+    </div>
+
     <ol>
-      <li>Calculer le courant <i>I<sub>C</sub></i> dans la bobine lorsque le transistor est saturé (loi des mailles + loi d'Ohm). Le <code>2N3904</code> convient-il ?</li>
-      <li>Calculer le courant de base <i>I<sub>B</sub></i> nécessaire pour garantir une saturation franche avec <i>k</i> = 3.</li>
-      <li>En déduire la valeur maximale de la résistance de base <i>R<sub>B</sub></i>, puis choisir une valeur normalisée (ex. <code>1 k&Omega;</code>, <code>1,5 k&Omega;</code>, <code>2,2 k&Omega;</code>).</li>
-      <li>Quel composant doit-on impérativement ajouter en parallèle de la bobine du relais, et dans quel sens ?</li>
+      <li><strong>Repérage sur le schéma électrique :</strong>
+        <br>&bull; Flécher les tensions <i>U<sub>GPIO</sub></i>, <i>U<sub>RB</sub></i> (convention récepteur), <i>V<sub>BE,sat</sub></i> sur la commande, et <i>U<sub>alim</sub></i>, <i>U<sub>bob</sub></i>, <i>V<sub>CE,sat</sub></i> sur la partie bobine.
+        <br>&bull; Flécher le courant de commande <i>I<sub>B</sub></i> et le courant de bobine <i>I<sub>C</sub></i>.
+        <br>&bull; Dessiner le symbole d'une <strong>diode de roue libre</strong> en parallèle de la bobine en respectant rigoureusement son sens de branchement (indiquer l'Anode et la Cathode), et flécher le courant de recirculation <i>I<sub>RL</sub></i> qui circule à l'ouverture du transistor.
+      </li>
+      <li>Calculer le courant <i>I<sub>C</sub></i> dans la bobine lorsque le transistor est saturé (loi des mailles + loi d'Ohm). Le <code>2N3904</code> convient-il vis-à-vis de son <i>I<sub>C,max</sub></i> ?</li>
+      <li>Calculer le courant de base minimal <i>I<sub>B,min</sub></i>, puis le courant <i>I<sub>B</sub></i> nécessaire pour assurer une sursaturation robuste avec <i>k = 3</i>.</li>
+      <li>À l'aide de la loi des mailles de commande, en déduire la valeur théorique maximale de la résistance de base <i>R<sub>B</sub></i>, puis choisir la valeur normalisée adéquate dans la série E12 (ex. <code>1 k&Omega;, 1,2 k&Omega;, 1,5 k&Omega;, 1,8 k&Omega;, 2,2 k&Omega;</code>). Calculer le courant <i>I<sub>B</sub></i> réel obtenu.</li>
+      <li>Expliquer pourquoi la diode de roue libre est indispensable et justifier son orientation (Anode et Cathode).</li>
     </ol>
     <details>
       <summary>👁️ Afficher la correction de l'Exercice 3</summary>
       <div class="sol-body">
+        <div style="margin:8px 0; text-align:center;">
+          <svg viewBox="0 0 650 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma Exercice 3 annoté" style="max-width:650px; width:100%; height:auto;">
+            <rect width="650" height="250" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+
+            <!-- Zone Commande -->
+            <rect x="15" y="15" width="280" height="220" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>
+            <text x="155" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#0369a1">COMMANDE LOGIQUE (3,3 V)</text>
+
+            <!-- MCU -->
+            <rect x="25" y="55" width="70" height="95" rx="5" fill="#0f172a"/>
+            <text x="60" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="bold" fill="#38bdf8">MCU</text>
+            <circle cx="95" cy="75" r="3.5" fill="#fde047"/>
+            <text x="88" y="78" text-anchor="end" font-family="Consolas, monospace" font-size="8" fill="#fde047">3,3 V</text>
+            <circle cx="95" cy="130" r="3.5" fill="#94a3b8"/>
+            <text x="88" y="133" text-anchor="end" font-family="Consolas, monospace" font-size="8" fill="#94a3b8">GND</text>
+
+            <!-- Flèche U_GPIO (vert) -->
+            <line x1="105" y1="125" x2="105" y2="79" stroke="#16a34a" stroke-width="1.8"/>
+            <polygon points="105,75 102,83 108,83" fill="#16a34a"/>
+            <text x="96" y="105" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#16a34a">U_GPIO</text>
+
+            <!-- Ligne vers RB avec I_B (bleu) -->
+            <line x1="95" y1="75" x2="145" y2="75" stroke="#1e293b" stroke-width="2"/>
+            <line x1="112" y1="75" x2="132" y2="75" stroke="#0284c7" stroke-width="2.5"/>
+            <polygon points="135,75 127,71 127,79" fill="#0284c7"/>
+            <text x="123" y="67" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0284c7">I_B</text>
+
+            <!-- R_B et U_RB (opposée à I_B) -->
+            <rect x="145" y="65" width="60" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="175" y="79" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#1e293b">1,5 k&Omega;</text>
+            <line x1="200" y1="56" x2="150" y2="56" stroke="#0284c7" stroke-width="1.6"/>
+            <polygon points="146,56 153,53 153,59" fill="#0284c7"/>
+            <text x="175" y="50" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0369a1">U_RB (2,6 V)</text>
+
+            <line x1="205" y1="75" x2="280" y2="75" stroke="#1e293b" stroke-width="2"/>
+
+            <!-- Tension V_BE (opposée à B vers E) -->
+            <line x1="265" y1="125" x2="265" y2="82" stroke="#0284c7" stroke-width="1.6"/>
+            <polygon points="265,78 262,86 268,86" fill="#0284c7"/>
+            <text x="257" y="105" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#0369a1">V_BE (0,7V)</text>
+
+            <!-- Maille Commande fléchée -->
+            <path d="M 175 110 A 14 14 0 1 1 190 125" fill="none" stroke="#d97706" stroke-width="1.6"/>
+            <polygon points="192,125 188,118 196,120" fill="#d97706"/>
+            <text x="180" y="142" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" font-weight="bold" fill="#b45309">Maille : U_GPIO &minus; U_RB &minus; V_BE = 0</text>
+
+            <!-- Zone Bobine -->
+            <rect x="310" y="15" width="325" height="220" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+            <text x="472" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="bold" fill="#b91c1c">COMMUTATION BOBINE (5 V)</text>
+
+            <!-- Transistor NPN (2N3904) -->
+            <circle cx="300" cy="95" r="24" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <line x1="290" y1="80" x2="290" y2="110" stroke="#1e293b" stroke-width="3"/>
+            <line x1="280" y1="75" x2="290" y2="85" stroke="#1e293b" stroke-width="2"/>
+            <line x1="290" y1="88" x2="310" y2="72" stroke="#1e293b" stroke-width="2"/>
+            <line x1="290" y1="102" x2="310" y2="118" stroke="#1e293b" stroke-width="2"/>
+            <polygon points="310,118 300,115 305,108" fill="#1e293b"/>
+            <text x="296" y="64" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#1e293b">2N3904</text>
+            <text x="278" y="94" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0284c7">B</text>
+            <text x="318" y="72" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">C</text>
+            <text x="318" y="125" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#15803d">E</text>
+
+            <!-- Tension V_CE (de E vers C) -->
+            <line x1="335" y1="125" x2="335" y2="78" stroke="#7c3aed" stroke-width="1.6"/>
+            <polygon points="335,74 332,82 338,82" fill="#7c3aed"/>
+            <text x="342" y="105" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#6d28d9">V_CE (0,2V)</text>
+
+            <!-- Collecteur vers Bobine Relais -->
+            <line x1="310" y1="72" x2="430" y2="72" stroke="#dc2626" stroke-width="2"/>
+            
+            <!-- Bobine Relais -->
+            <line x1="430" y1="50" x2="430" y2="80" stroke="#dc2626" stroke-width="2"/>
+            <rect x="415" y="80" width="30" height="45" rx="3" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+            <line x1="415" y1="115" x2="445" y2="90" stroke="#0369a1" stroke-width="1.8"/>
+            <line x1="430" y1="125" x2="430" y2="135" stroke="#dc2626" stroke-width="2"/>
+
+            <!-- Flèche courant I_C descendant -->
+            <line x1="400" y1="78" x2="400" y2="115" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="400,120 396,112 404,112" fill="#dc2626"/>
+            <text x="392" y="98" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">I_C (48 mA)</text>
+
+            <!-- Flèche U_bob (remontant, convention récepteur) -->
+            <line x1="455" y1="120" x2="455" y2="82" stroke="#d97706" stroke-width="1.8"/>
+            <polygon points="455,78 451,86 459,86" fill="#d97706"/>
+            <text x="463" y="103" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#b45309">U_bob (4,8V)</text>
+
+            <!-- Diode 1N4001 orientée en antiparallèle -->
+            <line x1="430" y1="72" x2="520" y2="72" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="520" y1="72" x2="520" y2="88" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="510" y1="88" x2="530" y2="88" stroke="#dc2626" stroke-width="2.5"/>
+            <polygon points="520,88 510,108 530,108" fill="#1e293b"/>
+            <line x1="520" y1="108" x2="520" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="430" y1="135" x2="520" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="535" y="98" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">Diode DRL</text>
+            <text x="535" y="108" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#166534">Cathode au +5V</text>
+            <text x="535" y="118" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#166534">Anode au Collecteur</text>
+
+            <!-- Rail +5V (Alimentation 5V) et tension U_alim -->
+            <line x1="430" y1="50" x2="580" y2="50" stroke="#dc2626" stroke-width="2"/>
+            <circle cx="580" cy="50" r="3.5" fill="#dc2626"/>
+            <text x="590" y="54" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#dc2626">+5 V</text>
+
+            <line x1="580" y1="185" x2="580" y2="60" stroke="#dc2626" stroke-width="1.8"/>
+            <polygon points="580,56 576,64 584,64" fill="#dc2626"/>
+            <text x="588" y="125" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#b91c1c">U_alim = 5 V</text>
+
+            <!-- Masse commune (GND) -->
+            <line x1="95" y1="130" x2="95" y2="195" stroke="#1e293b" stroke-width="2"/>
+            <line x1="95" y1="195" x2="580" y2="195" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="310" y1="118" x2="310" y2="195" stroke="#15803d" stroke-width="2"/>
+            <circle cx="580" cy="195" r="3.5" fill="#1e293b"/>
+            <text x="590" y="199" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#1e293b">GND (Masse)</text>
+
+            <!-- Maille Puissance fléchée -->
+            <path d="M 465 145 A 14 14 0 1 1 480 160" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+            <polygon points="482,160 478,153 486,155" fill="#dc2626"/>
+            <text x="470" y="178" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" font-weight="bold" fill="#b91c1c">Maille : U_alim &minus; U_bob &minus; V_CE = 0</text>
+          </svg>
+          <div class="caption">Correction Schéma 3 — Montage complété avec diode de roue libre orientée en antiparallèle, tensions fléchées et courants.</div>
+        </div>
         <ol>
-          <li><strong>Maille de puissance :</strong> <i>U<sub>bob</sub></i> = <i>U<sub>alim</sub></i> &minus; <i>V<sub>CE,sat</sub></i> = 5,0 &minus; 0,2 = 4,8 V.<br>
-          <strong>Loi d'Ohm :</strong> <i>I<sub>C</sub></i> = 4,8 / 100 = <strong>48 mA</strong>.<br>
-          Comme 48 mA &lt; 200 mA (<i>I<sub>C,max</sub></i>), le <strong><code>2N3904</code> convient parfaitement</strong>.</li>
-          <li><strong>Courant de base saturé :</strong> <i>I<sub>B</sub></i> = <i>k</i> &middot; (<i>I<sub>C</sub></i> / <i>&beta;<sub>min</sub></i>) = 3 &times; (48 mA / 100) = <strong>1,44 mA</strong> (&lt; 12 mA du Pico).</li>
-          <li><strong>Résistance de base :</strong> <i>R<sub>B</sub></i> = (<i>U<sub>GPIO</sub></i> &minus; <i>V<sub>BE,sat</sub></i>) / <i>I<sub>B</sub></i> = (3,3 &minus; 0,7) / 0,00144 = 2,6 / 0,00144 &approx; <strong>1 805 &Omega;</strong>.<br>
-          On choisit la valeur normalisée immédiatement inférieure : <strong><code>R_B = 1,5 k&Omega;</code></strong> (ou <code>1 k&Omega;</code>), ce qui assure <i>I<sub>B</sub></i> &approx; 1,73 mA &gt; 1,44 mA.</li>
-          <li><strong>Protection :</strong> une <strong>diode de roue libre</strong> (ex. <code>1N4001</code>) en antiparallèle sur la bobine, <strong>Cathode (bague) reliée au <code>+5 V</code></strong> et Anode vers le Collecteur.</li>
+          <li><strong>Positionnement des grandeurs &amp; diode de roue libre :</strong>
+            <br>&bull; Tensions récepteurs opposées aux courants : <i>U<sub>RB</sub></i> vers la gauche, <i>U<sub>bob</sub></i> vers le haut.
+            <br>&bull; Tensions transistor : <i>V<sub>BE,sat</sub></i> (de E vers B) et <i>V<sub>CE,sat</sub></i> (de E vers C).
+            <br>&bull; <strong>Diode de roue libre :</strong> Cathode (K, bague) connectée au rail <code>+5 V</code> et Anode (A) connectée au Collecteur. À la coupure (blocage du NPN), le courant inductif <i>I<sub>RL</sub></i> circule en boucle fermée en remontant par la diode de l'Anode vers la Cathode.
+          </li>
+          <li><strong>Maille de puissance (Bobine de relais) :</strong>
+            <i>+U<sub>alim</sub> &minus; U<sub>bob</sub> &minus; V<sub>CE,sat</sub> = 0</i> &nbsp;&rArr;&nbsp;
+            <i>U<sub>bob</sub> = U<sub>alim</sub> &minus; V<sub>CE,sat</sub> = 5,0 &minus; 0,2 = <strong>4,8 V</strong></i>.
+            <br>Loi d'Ohm : <i>I<sub>C</sub> = <span class="frac"><span class="num">U<sub>bob</sub></span><span class="den">R<sub>bob</sub></span></span> = <span class="frac"><span class="num">4,8 V</span><span class="den">100 &Omega;</span></span> = <strong>48 mA</strong></i>.
+            <br>Comme <i>48 mA &lt; 200 mA</i> (<i>I<sub>C,max</sub></i> du <code>2N3904</code>), le composant convient parfaitement avec un coefficient de sécurité de 4.
+          </li>
+          <li><strong>Courant de base de sursaturation :</strong>
+            <i>I<sub>B,min</sub> = <span class="frac"><span class="num">I<sub>C</sub></span><span class="den">&beta;<sub>min</sub></span></span> = <span class="frac"><span class="num">48 mA</span><span class="den">100</span></span> = <strong>0,48 mA</strong></i>.
+            <br>Avec <i>k = 3</i> : <i>I<sub>B</sub> = k &times; I<sub>B,min</sub> = 3 &times; 0,48 mA = <strong>1,44 mA</strong></i> (&lt; 12 mA du microcontrôleur).
+          </li>
+          <li><strong>Dimensionnement de la résistance de base <i>R<sub>B</sub></i> :</strong>
+            Loi des mailles : <i>U<sub>GPIO</sub> &minus; U<sub>RB</sub> &minus; V<sub>BE,sat</sub> = 0</i> &nbsp;&rArr;&nbsp; <i>U<sub>RB</sub> = 3,3 &minus; 0,7 = <strong>2,6 V</strong></i>.
+            <br>Valeur théorique : <i>R<sub>B,max</sub> = <span class="frac"><span class="num">2,6 V</span><span class="den">0,00144 A</span></span> &approx; <strong>1 805 &Omega;</strong></i>.
+            <br>Pour garantir que le courant réel reste supérieur à 1,44 mA (saturation renforcée), on choisit la valeur normalisée E12 <strong>immédiatement inférieure</strong> : <strong><code>R_B = 1,5 k&Omega;</code></strong>.
+            <br>Courant réel obtenu : <i>I<sub>B,réel</sub> = <span class="frac"><span class="num">2,6 V</span><span class="den">1 500 &Omega;</span></span> &approx; <strong>1,73 mA</strong></i> (saturation franche et robuste).
+          </li>
+          <li><strong>Rôle et sens de la diode :</strong>
+            À la coupure du transistor, l'inductance de la bobine génère une surtension brutale <i>u<sub>L</sub> = &minus;L&middot;di/dt &gt; 50 V</i> qui détruirait le transistor (<i>V<sub>CEO,max</sub> = 40 V</i>).
+            <br>La diode connectée en <strong>antiparallèle (Cathode au <code>+5 V</code>, Anode au Collecteur)</strong> est bloquée en marche normale, mais devient passante en direct dès que le transistor se bloque, confinant la surtension à <i>5,7 V</i> et protégeant le <code>2N3904</code>.
+          </li>
         </ol>
       </div>
     </details>
