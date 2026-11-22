@@ -892,12 +892,66 @@
     </tbody>
   </table>
 
-  <div class="box box-warn">
-    <strong>📌 Méthode de dimensionnement en 4 étapes :</strong>
-    (1) Identifier <i>I<sub>C</sub></i> de la charge et choisir un transistor avec <i>I<sub>C,max</sub></i> &gt; <i>I<sub>C</sub></i> (ex. <code>2N2222</code> &le; 800 mA, <code>TIP31</code> &le; 3 A).
-    (2) Calculer <i>I<sub>B</sub></i> nécessaire à la saturation avec <i>&beta;<sub>min</sub></i> issu de la datasheet et le coefficient de sursaturation <i>k</i> &ge; 2 (ou ratio forcé 10).
-    (3) Vérifier que <i>I<sub>B</sub></i> ne dépasse pas le courant max admissible de la broche GPIO (12 mA sur Pico, 20 mA sur Arduino).
-    (4) Calculer <i>R<sub>B</sub></i> par la loi des mailles (<i>R<sub>B</sub> = (U<sub>GPIO</sub> &minus; V<sub>BE,sat</sub>) / I<sub>B</sub></i>) et la loi d'Ohm, puis choisir la valeur normalisée immédiatement inférieure.
+  <div class="box box-warn" style="margin:16px 0; border-left:5px solid #d97706; background:#fffbeb;">
+    <h4 style="color:#b45309; margin:0 0 8px 0; font-size:10.5pt;">
+      📌 Méthode de Dimensionnement en 4 Étapes — Application directe au Transistor Driver du Relais (Figure 6)
+    </h4>
+    <p style="margin:4px 0 10px 0; font-size:9.2pt; color:#334155;">
+      Dans le montage de la <strong>Figure 6</strong> (module <em>Grove Relay</em>), un transistor NPN (<code>2N3904</code> ou <code>2N2222</code>) est utilisé comme interrupteur statique de commande pour commuter la bobine du relais et la LED témoin sous <code>+5 V</code> depuis une broche logique. Voici la démarche méthodique de dimensionnement pas-à-pas appliquée à ce circuit :
+    </p>
+
+    <div style="margin-bottom:10px; padding-left:8px; border-left:3px solid #f59e0b;">
+      <strong style="color:#92400e;">(1) Identifier le courant total <i>I<sub>C</sub></i> traversant le collecteur et choisir le transistor (<i>I<sub>C,max</sub> &gt; I<sub>C</sub></i>) :</strong>
+      <ul style="margin:4px 0 0 16px; font-size:9pt; color:#475569;">
+        <li>Lorsque le transistor est saturé (<i>V<sub>CE,sat</sub> &approx; 0,2 V</i>), deux branches réceptrices sont alimentées en parallèle sous le rail <code>+5 V</code> :
+          <br>&bull; La bobine du relais 5 V (résistance interne <i>R<sub>bob</sub> &approx; 70 &Omega;</i>) :
+          <i>I<sub>bob</sub> = <span class="frac"><span class="num">5,0 &minus; 0,2</span><span class="den">70</span></span> &approx; <strong>68,6 mA</strong></i>.
+          <br>&bull; La LED témoin rouge en série avec sa résistance de 1 k&Omega; (seuil <i>V<sub>F</sub> &approx; 2,0 V</i>) :
+          <i>I<sub>LED</sub> = <span class="frac"><span class="num">5,0 &minus; 2,0 &minus; 0,2</span><span class="den">1 000</span></span> = <span class="frac"><span class="num">2,8</span><span class="den">1 000</span></span> = <strong>2,8 mA</strong></i>.
+        </li>
+        <li><strong>Courant collecteur total :</strong> <i>I<sub>C</sub> = I<sub>bob</sub> + I<sub>LED</sub> = 68,6 + 2,8 &approx; <strong>71,4 mA</strong> (&approx; 72 mA)</i>.</li>
+        <li><strong>Choix du composant :</strong> un transistor petit signal <code>2N3904</code> (<i>I<sub>C,max</sub> = 200 mA</i>) ou un <code>2N2222</code> (<i>I<sub>C,max</sub> = 800 mA</i>) convient largement puisque <i>I<sub>C,max</sub> &gt; 72 mA</i> (marge de sécurité supérieure à 2,5).</li>
+      </ul>
+    </div>
+
+    <div style="margin-bottom:10px; padding-left:8px; border-left:3px solid #f59e0b;">
+      <strong style="color:#92400e;">(2) Calculer le courant de base <i>I<sub>B</sub></i> nécessaire à la saturation franche (coefficient <i>k</i> &ge; 2) :</strong>
+      <ul style="margin:4px 0 0 16px; font-size:9pt; color:#475569;">
+        <li>D'après la datasheet constructeur (voir Figure 7b), à <i>I<sub>C</sub> &approx; 70 mA</i>, le gain en courant continu minimal garanti est <i>&beta;<sub>min</sub> &approx; 75 à 100</i>.</li>
+        <li>Condition limite théorique de saturation : <i>I<sub>B,min</sub> = <span class="frac"><span class="num">I<sub>C</sub></span><span class="den">&beta;<sub>min</sub></span></span> = <span class="frac"><span class="num">72 mA</span><span class="den">100</span></span> = <strong>0,72 mA</strong></i>.</li>
+        <li>Pour garantir une <strong>saturation franche</strong> (tension de déchet minimale <i>V<sub>CE,sat</sub> &le; 0,2 V</i>) quelles que soient les dispersions de fabrication et la température, on applique un <strong>facteur de sursaturation <i>k</i> = 2 à 3</strong> (soit un ratio forcé <i>I<sub>C</sub> / I<sub>B</sub> &approx; 10 à 30</i>) :
+          <br><strong><i>I<sub>B</sub> &ge; k &times; I<sub>B,min</sub> = 2 &times; 0,72 mA = <strong>1,44 mA</strong></i></strong> (on vise typiquement entre 1,5 mA et 2 mA).
+        </li>
+      </ul>
+    </div>
+
+    <div style="margin-bottom:10px; padding-left:8px; border-left:3px solid #f59e0b;">
+      <strong style="color:#92400e;">(3) Vérifier que <i>I<sub>B</sub></i> respecte la limite admissible de la broche GPIO de commande :</strong>
+      <ul style="margin:4px 0 0 16px; font-size:9pt; color:#475569;">
+        <li>Sur un microcontrôleur <strong>Arduino UNO</strong> (5 V) : courant maximal admissible par broche <i>I<sub>GPIO,max</sub> = <strong>20 mA</strong></i>.</li>
+        <li>Sur un microcontrôleur <strong>Raspberry Pi Pico</strong> (3,3 V) : courant maximal admissible <i>I<sub>GPIO,max</sub> = <strong>12 mA</strong></i> (recommandé &le; 3 mA par broche).</li>
+        <li><strong>Vérification :</strong> le courant requis <i>I<sub>B</sub> &approx; 1,5 mA</i> est très inférieur aux limites constructeur : <i>1,5 mA &lt; 12 mA</i> (et &lt; 20 mA). La broche GPIO fonctionne en parfaite sécurité sans échauffement ni écroulement de tension.</li>
+      </ul>
+    </div>
+
+    <div style="padding-left:8px; border-left:3px solid #f59e0b;">
+      <strong style="color:#92400e;">(4) Calculer la résistance de base <i>R<sub>B</sub></i> par la loi des mailles et choisir la valeur normalisée :</strong>
+      <ul style="margin:4px 0 0 16px; font-size:9pt; color:#475569;">
+        <li>Loi des mailles sur l'entrée commande : <i>U<sub>GPIO</sub> &minus; R<sub>B</sub> &times; I<sub>B</sub> &minus; V<sub>BE,sat</sub> = 0</i> &nbsp;&rArr;&nbsp;
+          <strong><i>R<sub>B</sub> = <span class="frac"><span class="num">U<sub>GPIO</sub> &minus; V<sub>BE,sat</sub></span><span class="den">I<sub>B</sub></span></span></i></strong> (avec <i>V<sub>BE,sat</sub> &approx; 0,7 V</i>).
+        </li>
+        <li><strong>Cas A — Commande d'origine par Arduino (5,0 V) :</strong>
+          <br>Pour <i>I<sub>B</sub> &approx; 0,91 mA</i> (choix Seeed Studio) : <i>R<sub>B</sub> = <span class="frac"><span class="num">5,0 &minus; 0,7</span><span class="den">0,91 mA</span></span> = <span class="frac"><span class="num">4,3 V</span><span class="den">0,00091 A</span></span> &approx; <strong>4 725 &Omega;</strong></i>.
+          <br>&rarr; C'est exactement la résistance <strong><code>4.7k</code> implantée d'origine sur le module Grove Relay (Figure 6)</strong> !
+        </li>
+        <li><strong>Cas B — Commande par Raspberry Pi Pico (3,3 V) :</strong>
+          <br>Sous 3,3 V avec la résistance d'origine de 4,7 k&Omega;, le courant chuterait à <i>I<sub>B</sub> = (3,3 &minus; 0,7) / 4 700 &approx; 0,55 mA</i>, ce qui réduit la marge de saturation face aux 72 mA (gain forcé requis &approx; 130).
+          <br>Pour garantir <i>I<sub>B</sub> = 1,5 mA</i> sous 3,3 V :
+          <i>R<sub>B</sub> = <span class="frac"><span class="num">3,3 &minus; 0,7</span><span class="den">1,5 mA</span></span> = <span class="frac"><span class="num">2,6 V</span><span class="den">0,0015 A</span></span> &approx; <strong>1 733 &Omega;</strong></i>.
+          <br>&rarr; On choisit la valeur normalisée immédiatement inférieure dans la série E12 : <strong><code>R_B = 1,5 k&Omega;</code></strong> (ou <code>1,2 k&Omega;</code>), ce qui donne <i>I<sub>B</sub> = 2,6 / 1 500 &approx; 1,73 mA</i> (&lt; 12 mA), garantissant une saturation franche et robuste.
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
