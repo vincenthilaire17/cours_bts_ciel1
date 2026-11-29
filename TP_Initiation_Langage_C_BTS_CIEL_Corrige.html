@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CORRIGÉ — TP Initiation au Langage C — BTS CIEL (3h)</title>
+  <style>
+    :root {
+      --primary: #0b3c5d;
+      --primary-light: #e0f2fe;
+      --secondary: #00979d;
+      --corr-green: #15803d;
+      --corr-bg: #f0fdf4;
+      --note-amber: #b45309;
+      --note-bg: #fffbeb;
+      --bonus-purple: #7c3aed;
+      --bonus-bg: #f5f3ff;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.56;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 20px 70px 20px;
+    }
+
+    @page { margin: 1.3cm; size: A4; }
+
+    @media print {
+      body { max-width: 100%; padding: 0; font-size: 9pt; background: #fff; color: #000; }
+      .no-print { display: none !important; }
+      .sol-card { box-shadow: none !important; page-break-inside: avoid; }
+      pre { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .back-link {
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 9.5pt;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+    }
+    .back-link:hover { background: #e2e8f0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 9pt;
+      font-weight: 700;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--corr-green), #0f766e);
+      color: #ffffff;
+    }
+    .btn-copy {
+      background: #334155;
+      color: #f8fafc;
+      font-size: 8pt;
+      padding: 4px 10px;
+      border-radius: 5px;
+    }
+    .btn-copy:hover { background: #475569; }
+
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, var(--corr-green) 55%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(21, 128, 61, 0.16);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      background: rgba(255,255,255,0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.3);
+      margin-right: 6px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 6px 0; font-size: 1.7rem; }
+    .hero p { margin: 0; color: #dcfce7; }
+
+    .part-banner {
+      background: var(--corr-bg);
+      border-left: 6px solid var(--corr-green);
+      border-radius: 8px;
+      padding: 11px 18px;
+      margin: 28px 0 16px 0;
+    }
+    .part-banner.bonus-banner {
+      background: var(--bonus-bg);
+      border-left-color: var(--bonus-purple);
+    }
+    .part-banner h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--corr-green);
+    }
+    .part-banner.bonus-banner h2 { color: var(--bonus-purple); }
+
+    .sol-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .sol-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sol-header h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    code {
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+      font-size: 0.92em;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 10px 0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      border-left: 4px solid var(--corr-green);
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    .pedago {
+      background: var(--note-bg);
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .pedago strong { color: var(--note-amber); }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 8.8pt;
+      color: var(--text-muted);
+      border-top: 1px solid #e2e8f0;
+      padding-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar no-print">
+    <div>
+      <a href="TP_Initiation_Langage_C_BTS_CIEL.html" class="back-link">&larr; Retour à l'énoncé élève</a>
+    </div>
+    <div>
+      <button class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <span class="badge">CORRIGÉ ENSEIGNANT</span>
+    <span class="badge">BTS CIEL — 1<sup>re</sup> Année</span>
+    <span class="badge">C99 / C11</span>
+    <h1>Corrigé — TP Initiation au Langage C (3h)</h1>
+    <p>Solutions commentées et compilables (<code>gcc -Wall -Wextra</code>) pour les 9 exercices et le Bonus 3 bagues, avec points de vigilance pédagogiques.</p>
+  </header>
+
+  <!-- ==================== PARTIE 1 ==================== -->
+  <div class="part-banner">
+    <h2>Partie 1 — Premiers pas, variables et calculs</h2>
+  </div>
+
+  <article class="sol-card">
+    <div class="sol-header">
+      <h3>Exercice 1 — Premier programme et retours à la ligne</h3>
+      <button class="btn btn-copy no-print" onclick="copyCode(this)">Copier</button>
+    </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    printf("&gt; Hello\n&gt; World\n");
+    return 0;
+}</code></pre>
+    <div class="pedago">
+      <strong>Point pédagogique :</strong> montrer qu'on peut aussi écrire deux <code>printf()</code> séparés, et rappeler que <code>\n</code> force le retour à la ligne.
+    </div>
+  </article>
+
+  <article class="sol-card">
+    <div class="sol-header">
+      <h3>Exercice 2 — Saisie d'un entier et calcul du carré</h3>
+      <button class="btn btn-copy no-print" onclick="copyCode(this)">Copier</button>
+    </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int x = 0;
+
+    printf("Entrez un entier : ");
+    scanf("%d", &amp;x);
+
+    printf("x au carre = %d\n", x * x);
+    return 0;
+}</code></pre>
+    <div class="pedago">
+      <strong>Erreur fréquente :</strong> oubli du <code>&amp;</code> devant <code>x</code> dans <code>scanf</code> (provoque un crash / segmentation fault).
+    </div>
+  </article>
+
+  <article class="sol-card">
+    <div class="sol-header">
+      <h3>Exercice 3 — Loi d'Ohm et puissance électrique</h3>
+      <button class="btn btn-copy no-print" onclick="copyCode(this)">Copier</button>
+    </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    float R = 0.0f, I = 0.0f;
+    float U = 0.0f, P = 0.0f;
+
+    printf("&gt; Resistance en Ohms : ");
+    scanf("%f", &amp;R);
+
+    printf("&gt; Courant en Amperes : ");
+    scanf("%f", &amp;I);
+
+    U = R * I;
+    P = U * I;
+
+    printf("&gt; U = %.2f Volts\n", U);
+    printf("&gt; P = %.2f Watts\n", P);
+
+    return 0;
+}</code></pre>
+    <div class="pedago">
+      <strong>Point pédagogique :</strong> faire remarquer la saisie du séparateur décimal avec un point (<code>0.01</code> et non <code>0,01</code>) en C.
+    </div>
+  </article>
+
+  <!-- ==================== PARTIE 2 ==================== -->
+  <div class="part-banner">
+    <h2>Partie 2 — Conditions et boucles</h2>
+  </div>
+
+  <article class="sol-card">
+    <div class="sol-header">
+      <h3>Exercice 4 — Nombre pair ou impair (modulo <code>%</code>)</h3>
+      <button class="btn btn-copy no-print" onclick="copyCode(this)">Copier</button>
+    </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int n = 0;
+
+    printf("Entrez un entier : ");
+    scanf("%d", &amp;n);
+
+    if (n % 2 == 0) {
+        printf("%d est pair.\n", n);
+    } else {
+        printf("%d est impair.\n", n);
+    }
+
+    return 0;
+}</code></pre>
+    <div class="pedago">
+      <strong>Erreur fréquente :</strong> confusion entre <code>=</code> (affectation) et <code>==</code> (comparaison d'égalité).
+    </div>
+  </article>
+
+  <article class="sol-card">
+    <div class="sol-header">
+      <h3>Exercice 5 — Code couleur des résistances (<code>switch</code>)</h3>
+      <button class="btn btn-copy no-print" onclick="copyCode(this)">Copier</button>
+    </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int chiffre = 0;
+
+    printf("Entrez un chiffre : ");
+    scanf("%d", &amp;chiffre);
+
+    switch (chiffre) {
+        case 0: printf("0 correspond au code couleur noir.\n");   break;
+        case 1: printf("1 correspond au code couleur marron.\n"); break;
+        case 2: printf("2 correspond au code couleur rouge.\n");  break;
+        case 3: printf("3 correspond au code couleur orange.\n"); break;
+        case 4: printf("4 correspond au code couleur jaune.\n");  break;
+        case 5: printf("5 correspond au code couleur vert.\n");   break;
+        case 6: printf("6 correspond au code couleur bleu.\n");   break;
+        case 7: printf("7 correspond au code couleur violet.\n"); break;
+        case 8: printf("8 correspond au code couleur gris.\n");   break;
+        case 9: printf("9 correspond au code couleur blanc.\n");  break;
+        default:
+            printf("Erreur : veuillez saisir un chiffre entre 0 et 9.\n");
+            break;
+    }
+
+    return 0;
+}</code></pre>
+    <div class="pedago">
+      <strong>Erreur fréquente :</strong> oubli du mot-clé <code>break;</code> à la fin de chaque <code>case</code> (effet de cascade / <em>fall-through</em>).
+    </div>
+  </article>
+
+  <article class="sol-card">
+    <div class="sol-header">
+      <h3>Exercice 6 — Puissances de 2 (base du binaire)</h3>
+      <button class="btn btn-copy no-print" onclick="copyCode(this)">Copier</button>
+    </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int u = 1;
+    int n = 0;
+
+    while (u &lt;= 1024) {
+        printf("2^%d = %d\n", n, u);
+        u = u * 2;
+        n++;
+    }
+
+    return 0;
+}</code></pre>
+    <div class="pedago">
+      <strong>Point pédagogique :</strong> faire le lien avec le binaire en BTS CIEL : <code>2^8 = 256</code> (valeurs d'un octet non signé <code>0..255</code>) et <code>2^10 = 1024</code> (1 Kio et résolution d'un CAN 10 bits Arduino).
+    </div>
+  </article>
+
+  <!-- ==================== PARTIE 3 ==================== -->
+  <div class="part-banner">
+    <h2>Partie 3 — Fonctions et modularité</h2>
+  </div>
+
+  <article class="sol-card">
+    <div class="sol-header">
+      <h3>Exercice 7 — Fonction <code>puissanceWatt()</code></h3>
+      <button class="btn btn-copy no-print" onclick="copyCode(this)">Copier</button>
+    </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+// Prototype de la fonction
+float puissanceWatt(float U, float I);
+
+int main(void)
+{
+    float tension = 0.0f, courant = 0.0f, puissance = 0.0f;
+
+    printf("Entrez la tension (V) : ");
+    scanf("%f", &amp;tension);
+
+    printf("Entrez le courant (A) : ");
+    scanf("%f", &amp;courant);
+
+    puissance = puissanceWatt(tension, courant);
+    printf("La puissance est %.2f watts\n", puissance);
+
+    return 0;
+}
+
+float puissanceWatt(float U, float I)
+{
+    return U * I;
+}</code></pre>
+  </article>
+
+  <article class="sol-card">
+    <div class="sol-header">
+      <h3>Exercice 8 — Conversion capteur de température <code>cel2Far()</code></h3>
+      <button class="btn btn-copy no-print" onclick="copyCode(this)">Copier</button>
+    </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+float cel2Far(float c)
+{
+    return (c * 9.0f / 5.0f) + 32.0f;
+}
+
+int main(void)
+{
+    float tempC = 0.0f, tempF = 0.0f;
+
+    printf("&gt; Entrez la temperature en C : ");
+    scanf("%f", &amp;tempC);
+
+    tempF = cel2Far(tempC);
+    printf("&gt; %.1f C = %.1f F\n", tempC, tempF);
+
+    return 0;
+}</code></pre>
+    <div class="pedago">
+      <strong>Vérification rapide :</strong> pour <code>20 °C</code>, la fonction doit retourner <code>68.0 °F</code>. Si elle retourne <code>52.0 °F</code>, l'élève a écrit <code>9 / 5</code> (division entière = 1) au lieu de <code>9.0f / 5.0f</code>.
+    </div>
+  </article>
+
+  <article class="sol-card">
+    <div class="sol-header">
+      <h3>Exercice 9 — Fonction <code>isEven()</code> et boucle <code>do...while</code></h3>
+      <button class="btn btn-copy no-print" onclick="copyCode(this)">Copier</button>
+    </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int isEven(int n)
+{
+    if (n % 2 == 0) {
+        return 1;
+    } else {
+        return 0;
+    }
+    // Version concise possible : return (n % 2 == 0);
+}
+
+int main(void)
+{
+    int nombre = 0;
+
+    do {
+        printf("&gt; Entrez un entier : ");
+        scanf("%d", &amp;nombre);
+
+        if (isEven(nombre) == 1) {
+            printf("&gt; %d est pair\n\n", nombre);
+        } else {
+            printf("&gt; %d est impair\n\n", nombre);
+        }
+    } while (nombre != 0);
+
+    return 0;
+}</code></pre>
+    <div class="pedago">
+      <strong>Point pédagogique :</strong> la boucle <code>do...while</code> garantit au moins une exécution (utile pour les menus et saisies utilisateur) et affiche bien <code>0 est pair</code> avant de quitter.
+    </div>
+  </article>
+
+  <!-- ==================== BONUS ==================== -->
+  <div class="part-banner bonus-banner">
+    <h2>Bonus — Décodeur complet de résistance 3 bagues</h2>
+  </div>
+
+  <article class="sol-card" style="border-left: 4px solid var(--bonus-purple);">
+    <div class="sol-header">
+      <h3>Exercice Bonus — Extraction des 3 bagues + valeur la plus proche</h3>
+      <button class="btn btn-copy no-print" onclick="copyCode(this)">Copier</button>
+    </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+void afficherCouleur(int chiffre)
+{
+    switch (chiffre) {
+        case 0: printf("noir");   break;
+        case 1: printf("marron"); break;
+        case 2: printf("rouge");  break;
+        case 3: printf("orange"); break;
+        case 4: printf("jaune");  break;
+        case 5: printf("vert");   break;
+        case 6: printf("bleu");   break;
+        case 7: printf("violet"); break;
+        case 8: printf("gris");   break;
+        case 9: printf("blanc");  break;
+        default: printf("?");     break;
+    }
+}
+
+void afficherBagues(int base, int multiplicateur)
+{
+    int bague1 = base / 10;
+    int bague2 = base % 10;
+
+    afficherCouleur(bague1);
+    printf(" - ");
+    afficherCouleur(bague2);
+    printf(" - ");
+    afficherCouleur(multiplicateur);
+}
+
+int main(void)
+{
+    long long R = 0;
+
+    printf("Valeur de la resistance : ");
+    scanf("%lld", &amp;R);
+
+    if (R &lt; 10 || R &gt; 99000000000LL) {
+        printf("Valeur hors plage pour un codage standard 3 bagues (&gt;= 10 Ohms).\n");
+        return 0;
+    }
+
+    // Réduction de R vers une base à 2 chiffres (10..99) et un multiplicateur 10^m
+    long long temp = R;
+    long long puiss10 = 1;
+    int m = 0;
+    int exacte = 1;
+
+    while (temp &gt;= 100) {
+        if (temp % 10 != 0) {
+            exacte = 0; // Des chiffres significatifs non nuls sont perdus
+        }
+        temp /= 10;
+        puiss10 *= 10;
+        m++;
+    }
+
+    int base = (int)temp;
+
+    if (exacte) {
+        printf("Couleur des bagues : ");
+        afficherBagues(base, m);
+        printf("\n");
+    } else {
+        printf("Cette resistance n'est pas realisable\n");
+
+        // Comparaison entre la borne inférieure (base * 10^m) et supérieure ((base+1) * 10^m)
+        long long valInf = base * puiss10;
+        long long valSup = (base + 1) * puiss10;
+        long long proche = valInf;
+
+        if ((valSup - R) &lt; (R - valInf)) {
+            proche = valSup;
+            base++;
+            // Cas limite : 99 arrondi à 100 -&gt; devient 10 x 10^(m+1)
+            if (base == 100) {
+                base = 10;
+                m++;
+            }
+        }
+
+        printf("Voici la valeur la plus proche : %lld Ohms (", proche);
+        afficherBagues(base, m);
+        printf(")\n");
+    }
+
+    return 0;
+}</code></pre>
+    <div class="pedago">
+      <strong>Cas de tests recommandés :</strong>
+      <code>14000</code> &rarr; <code>marron - jaune - orange</code> ;
+      <code>12345</code> &rarr; non réalisable, proche <code>12000 Ohms (marron - rouge - orange)</code> ;
+      <code>12750</code> &rarr; non réalisable, proche <code>13000 Ohms (marron - orange - orange)</code> ;
+      <code>99600</code> &rarr; non réalisable, proche <code>100000 Ohms (marron - noir - jaune)</code>.
+    </div>
+  </article>
+
+  <footer>
+    BTS CIEL 1<sup>re</sup> Année &bull; Corrigé Enseignant — TP Initiation au Langage C (3h)
+  </footer>
+
+  <script>
+    function copyCode(btn) {
+      const card = btn.closest('.sol-card');
+      const code = card.querySelector('pre code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copié !';
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      });
+    }
+  </script>
+</body>
+</html>

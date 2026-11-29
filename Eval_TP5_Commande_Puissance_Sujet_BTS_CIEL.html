@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Évaluation BTS CIEL 1 — Commande / Puissance : Relais, Transistor 2N3904 &amp; LED de Puissance</title>
+  <style>
+    :root {
+      --primary: #0b3c5d;
+      --primary-dark: #072a42;
+      --secondary: #1d4ed8;
+      --accent: #0284c7;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --soft-blue: #eff6ff;
+      --soft-border: #bfdbfe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.48;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 20px 50px 20px;
+      font-size: 9.8pt;
+    }
+
+    @page {
+      size: A4;
+      margin: 1.1cm 1.2cm;
+    }
+
+    @media print {
+      body {
+        max-width: 100%;
+        padding: 0;
+        background: #ffffff;
+        color: #000000;
+        font-size: 9.2pt;
+      }
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; break-before: page; }
+      .avoid-break { page-break-inside: avoid; break-inside: avoid; }
+      header, .section-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-box, .data-box, .context-box, table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* Barre d'actions écran */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 9pt;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--primary);
+      font-family: inherit;
+    }
+    .nav-btn:hover { background: #e2e8f0; }
+
+    /* En-tête officiel */
+    .exam-sheet {
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 18px 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    @media print {
+      .exam-sheet { box-shadow: none; padding: 0; border-radius: 0; }
+    }
+
+    header.exam-header {
+      background: linear-gradient(135deg, #0b3c5d 0%, #164e78 100%);
+      color: #ffffff;
+      border-radius: 9px 9px 0 0;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header.exam-header h1 {
+      margin: 0 0 3px 0;
+      font-size: 14.5pt;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+    }
+    header.exam-header p {
+      margin: 0;
+      font-size: 9pt;
+      color: #dbeafe;
+    }
+    .badge-sujet {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: 0.4px;
+    }
+
+    /* Cartouche élève */
+    .student-box {
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 9px 9px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1fr 0.75fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .student-cell {
+      padding: 7px 10px;
+      border-right: 1px solid var(--border);
+      min-height: 52px;
+    }
+    .student-cell:last-child { border-right: none; text-align: center; }
+    .cell-label {
+      font-size: 7.4pt;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .note-line {
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+    .exam-meta {
+      background: #f8fafc;
+      padding: 7px 12px;
+      font-size: 8.6pt;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 14px;
+    }
+    .exam-meta .redac {
+      width: 100%;
+      color: #b45309;
+      font-weight: 600;
+    }
+
+    /* Mise en situation */
+    .context-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 9.2pt;
+    }
+    .context-box h2 {
+      margin: 0 0 5px 0;
+      font-size: 10pt;
+      color: var(--primary);
+    }
+    .context-box p { margin: 4px 0; }
+
+    /* Bandeaux de parties */
+    .section-bar {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 7px 14px;
+      margin: 16px 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 10.5pt;
+    }
+    .section-bar .pts-pill {
+      background: #0284c7;
+      color: #ffffff;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 8.6pt;
+      font-weight: 800;
+    }
+
+    /* Encadré données */
+    .data-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 8px 0 12px 0;
+      font-size: 8.9pt;
+    }
+
+    /* Questions */
+    .question {
+      margin: 10px 0 12px 0;
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    .q-title {
+      font-size: 9.4pt;
+      line-height: 1.45;
+    }
+    .q-num {
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .q-pts {
+      flex: 0 0 auto;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--primary);
+      font-size: 8pt;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .question ul {
+      margin: 4px 0 6px 0;
+      padding-left: 20px;
+      font-size: 9.1pt;
+    }
+    .question li { margin-bottom: 3px; }
+
+    /* Zones de réponse */
+    .answer-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 6px 10px;
+      margin-top: 5px;
+    }
+    .answer-hint {
+      font-size: 7.8pt;
+      color: #64748b;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+    .lines-2 {
+      height: 44px;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 20px,
+        #cbd5e1 20px,
+        #cbd5e1 21px
+      );
+    }
+    .lines-3 {
+      height: 65px;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 20px,
+        #cbd5e1 20px,
+        #cbd5e1 21px
+      );
+    }
+    .box-calc-sm { height: 64px; }
+    .box-calc-md { height: 82px; }
+    .box-calc-lg { height: 108px; }
+
+    /* Figure SVG */
+    .figure-wrap {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 10px 10px 8px 10px;
+      margin: 8px 0 12px 0;
+      text-align: center;
+    }
+    .figure-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .caption {
+      font-size: 8.3pt;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    /* Tableaux */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 8.8pt;
+    }
+    th, td {
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #e2e8f0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .comp-table td:first-child {
+      width: 30%;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+    .comp-table td:last-child { height: 34px; }
+    .ds-fill th, .ds-fill td { text-align: center; }
+    .ds-fill td { height: 34px; }
+
+    code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.6pt;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .frac {
+      display: inline-block;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 2px;
+      font-size: 9pt;
+    }
+    .frac > span { display: block; padding: 0 3px; line-height: 1.15; }
+    .frac span.num { border-bottom: 1px solid #0f172a; }
+
+    /* Annexe */
+    .annexe-header {
+      border-bottom: 2.5px solid var(--primary);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .annexe-header h2 {
+      margin: 0;
+      font-size: 12pt;
+      color: var(--primary);
+    }
+    .annexe-sub {
+      font-size: 8.4pt;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .annexe-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .annexe-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 9.6pt;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+    .annexe-grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .annexe-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .ds-table {
+      font-size: 8.1pt;
+      margin: 4px 0 8px 0;
+    }
+    .ds-table th, .ds-table td {
+      padding: 4px 6px;
+    }
+    .ds-table th {
+      background: #f1f5f9;
+      font-size: 7.8pt;
+      text-transform: uppercase;
+    }
+    .proteus-dialog {
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      background: #f8fafc;
+      font-size: 8pt;
+      overflow: hidden;
+      margin: 4px 0 8px 0;
+    }
+    .proteus-titlebar {
+      background: #e2e8f0;
+      padding: 4px 8px;
+      font-weight: 700;
+      color: #1e293b;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+    .proteus-body {
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 8px;
+    }
+    .proteus-field {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 2px 6px;
+      font-family: Consolas, monospace;
+      font-size: 7.9pt;
+    }
+    .proteus-field.hl {
+      border-color: #2563eb;
+      background: #eff6ff;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar no-print">
+  <div>
+    <a class="nav-btn" href="synthese_tp5_commande_puissance.html">← Synthèse TP 5</a>
+    <a class="nav-btn" href="index.html">🏠 Portail BTS CIEL 1</a>
+  </div>
+  <button class="nav-btn" onclick="window.print()">🖨️ Imprimer / Exporter en PDF</button>
+</div>
+
+<div class="exam-sheet">
+
+  <!-- EN-TÊTE -->
+  <header class="exam-header">
+    <div>
+      <h1>ÉVALUATION ÉCRITE — Interface Commande / Puissance</h1>
+      <p>BTS CIEL — Option B (Électronique et Réseaux) — 1<sup>re</sup> Année &bull; En lien avec la Synthèse TP 5</p>
+    </div>
+    <div class="badge-sujet">SUJET ÉLÈVE</div>
+  </header>
+
+  <div class="student-box">
+    <div class="student-grid">
+      <div class="student-cell">
+        <div class="cell-label">NOM</div>
+      </div>
+      <div class="student-cell">
+        <div class="cell-label">PRÉNOM</div>
+      </div>
+      <div class="student-cell">
+        <div class="cell-label">CLASSE / DATE</div>
+        <div style="font-size:9pt;">BTS CIEL 1B &nbsp;/&nbsp; ___/___/20___</div>
+      </div>
+      <div class="student-cell">
+        <div class="cell-label">NOTE FINALE</div>
+        <div class="note-line">____ / 20</div>
+      </div>
+    </div>
+    <div class="exam-meta">
+      <span>⏱️ <strong>Durée :</strong> 1 h 00</span>
+      <span>🖩 <strong>Calculatrice :</strong> Autorisée (mode examen)</span>
+      <span>📄 <strong>Documents :</strong> Interdits (Annexe technique fournie en fin de sujet)</span>
+      <span class="redac">✍️ Rédaction : Formule littérale &rarr; Application numérique &rarr; Unité</span>
+    </div>
+  </div>
+
+  <!-- MISE EN SITUATION -->
+  <div class="context-box">
+    <h2>🎯 Mise en situation — Éclairage de sécurité embarqué à LED de puissance</h2>
+    <p>
+      Un système de signalisation industrielle doit commander en <em>Tout ou Rien</em> un projecteur constitué d'une <strong>LED de puissance <code>D4</code> (<code>LUMILED</code>)</strong> alimentée sous une batterie dédiée <strong><code>BAT1 = 12 V</code></strong>. L'ordre d'allumage est émis par la broche numérique <strong><code>D2</code></strong> d'un microcontrôleur <strong>Arduino Nano</strong> (niveau logique haut <strong><code>5,0 V</code></strong>, courant maximal admissible <strong><code>20 mA</code></strong>) par l'intermédiaire d'un module <strong>Grove Relay</strong> intégrant un étage de commande à transistor NPN <strong><code>Q1</code> (<code>2N3904</code>)</strong>.
+    </p>
+    <p>
+      L'objectif de cette étude est de compléter et d'analyser le schéma structurel du montage, d'expliquer le rôle de chaque composant, de dimensionner le circuit de puissance (<code>R7</code>), puis de vérifier par le calcul la saturation du transistor <code>2N3904</code> à partir de sa datasheet constructeur.
+    </p>
+  </div>
+
+  <!-- ==================== PARTIE 1 ==================== -->
+  <div class="section-bar">
+    <span>PARTIE 1 — Analyse et Complétion du Schéma Électrique</span>
+    <span class="pts-pill">5 points</span>
+  </div>
+
+  <div class="figure-wrap avoid-break">
+    <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma structurel du module Grove Relay pilotant la LED de puissance D4 sous 12 V">
+      <rect width="860" height="320" rx="6" fill="#ffffff"/>
+
+      <!-- Indications de zones à nommer -->
+      <text x="275" y="18" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-style="italic" fill="#64748b">[ Zone à nommer et délimiter — Q1.1 ]</text>
+      <text x="705" y="18" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-style="italic" fill="#64748b">[ Zone à nommer et délimiter — Q1.1 ]</text>
+
+      <!-- Connecteur Arduino Grove D2 -->
+      <rect x="24" y="168" width="90" height="114" rx="8" fill="#0f172a"/>
+      <text x="58" y="218" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">D2</text>
+      <text x="58" y="234" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#94a3b8">Arduino</text>
+      <text x="58" y="246" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#94a3b8">(Grove)</text>
+      <text x="106" y="196" text-anchor="end" font-family="Consolas, monospace" font-size="8.5" fill="#e2e8f0">1</text>
+      <text x="106" y="218" text-anchor="end" font-family="Consolas, monospace" font-size="8.5" fill="#94a3b8">2</text>
+      <text x="106" y="240" text-anchor="end" font-family="Consolas, monospace" font-size="8.5" fill="#fde047">3</text>
+      <text x="106" y="264" text-anchor="end" font-family="Consolas, monospace" font-size="8.5" fill="#cbd5e1">4</text>
+      <text x="120" y="188" font-family="Consolas, monospace" font-size="8" fill="#334155">SIG</text>
+      <text x="120" y="217" font-family="Consolas, monospace" font-size="7.5" fill="#94a3b8">NC</text>
+      <text x="120" y="236" font-family="Consolas, monospace" font-size="8" fill="#334155">+5 V</text>
+      <text x="120" y="278" font-family="Consolas, monospace" font-size="8" font-weight="bold" fill="#334155">GND (0 V)</text>
+
+      <!-- Rail +5 V (V_CC) -->
+      <line x1="114" y1="240" x2="148" y2="240" stroke="#0f172a" stroke-width="2"/>
+      <line x1="148" y1="240" x2="148" y2="56" stroke="#0f172a" stroke-width="2"/>
+      <line x1="148" y1="56" x2="495" y2="56" stroke="#0f172a" stroke-width="2"/>
+      <text x="275" y="47" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="bold" fill="#0f172a">Rail +5 V (V_CC)</text>
+
+      <!-- Branche LED témoin : R1 (1 kΩ) + D1 -->
+      <line x1="148" y1="122" x2="195" y2="122" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="148" cy="122" r="3" fill="#0f172a"/>
+      <rect x="195" y="112" width="60" height="20" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="225" y="106" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0f172a">R1</text>
+      <text x="225" y="125" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0f172a">1 k&Omega;</text>
+      <line x1="255" y1="122" x2="288" y2="122" stroke="#0f172a" stroke-width="2"/>
+      <!-- LED D1 -->
+      <polygon points="288,112 288,132 308,122" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="308" y1="111" x2="308" y2="133" stroke="#0f172a" stroke-width="2"/>
+      <line x1="296" y1="106" x2="306" y2="96" stroke="#0f172a" stroke-width="1.3"/>
+      <polygon points="308,94 301,96 305,100" fill="#0f172a"/>
+      <line x1="304" y1="110" x2="314" y2="100" stroke="#0f172a" stroke-width="1.3"/>
+      <polygon points="316,98 309,100 313,104" fill="#0f172a"/>
+      <text x="298" y="146" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0f172a">D1 (LED témoin)</text>
+      <line x1="308" y1="122" x2="365" y2="122" stroke="#0f172a" stroke-width="2"/>
+      <line x1="365" y1="122" x2="365" y2="168" stroke="#0f172a" stroke-width="2"/>
+
+      <!-- Cadre D3 (DRL à dessiner) -->
+      <line x1="398" y1="56" x2="398" y2="75" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="398" cy="56" r="3" fill="#0f172a"/>
+      <rect x="372" y="75" width="52" height="58" rx="3" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <text x="398" y="101" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-weight="bold" fill="#475569">D3 (DRL)</text>
+      <text x="398" y="113" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#64748b">à dessiner</text>
+      <line x1="398" y1="133" x2="398" y2="146" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="398" cy="146" r="3" fill="#0f172a"/>
+
+      <!-- Bobine K1 -->
+      <line x1="495" y1="56" x2="495" y2="74" stroke="#0f172a" stroke-width="2"/>
+      <!-- 4 spires d'inductance -->
+      <path d="M 495 74 A 8 8 0 0 1 495 90 A 8 8 0 0 1 495 106 A 8 8 0 0 1 495 122 A 8 8 0 0 1 495 138" fill="none" stroke="#0f172a" stroke-width="2"/>
+      <line x1="495" y1="138" x2="495" y2="146" stroke="#0f172a" stroke-width="2"/>
+      <text x="495" y="160" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0f172a">Bobine K1</text>
+      <text x="495" y="171" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#64748b">(R_bob = 100 &Omega;)</text>
+
+      <!-- Collecteur commun (D1 + D3 + Bobine K1) -->
+      <line x1="365" y1="146" x2="495" y2="146" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="365" cy="146" r="3" fill="#0f172a"/>
+
+      <!-- Branche Base : SIG -> R_B (4,7 kΩ) -> Q1 -->
+      <line x1="114" y1="194" x2="202" y2="194" stroke="#0f172a" stroke-width="2"/>
+      <rect x="202" y="184" width="66" height="20" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="235" y="197" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0f172a">4,7 k&Omega;</text>
+      <text x="235" y="216" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#0f172a">R_B</text>
+      <line x1="268" y1="194" x2="342" y2="194" stroke="#0f172a" stroke-width="2"/>
+
+      <!-- Transistor NPN Q1 (2N3904) -->
+      <circle cx="355" cy="194" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      <line x1="346" y1="181" x2="346" y2="207" stroke="#0f172a" stroke-width="3"/>
+      <line x1="342" y1="194" x2="346" y2="194" stroke="#0f172a" stroke-width="2"/>
+      <line x1="346" y1="187" x2="365" y2="173" stroke="#0f172a" stroke-width="2"/>
+      <line x1="365" y1="173" x2="365" y2="168" stroke="#0f172a" stroke-width="2"/>
+      <line x1="346" y1="201" x2="365" y2="215" stroke="#0f172a" stroke-width="2"/>
+      <polygon points="365,215 356,213 360,206" fill="#0f172a"/>
+      <text x="325" y="176" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#0f172a">Q1</text>
+      <text x="325" y="186" text-anchor="end" font-family="Consolas, monospace" font-size="7.5" fill="#475569">2N3904</text>
+
+      <!-- Émetteur Q1 -> GND (0 V) -->
+      <line x1="365" y1="215" x2="365" y2="264" stroke="#0f172a" stroke-width="2"/>
+      <line x1="114" y1="264" x2="365" y2="264" stroke="#0f172a" stroke-width="2"/>
+
+      <!-- Contact du relais K1 (COM / NO / NC) -->
+      <!-- Liaison mécanique magnétique (pointillés fins entre bobine et palette) -->
+      <line x1="510" y1="106" x2="578" y2="106" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,4"/>
+
+      <!-- Borne NC (gauche) -->
+      <rect x="528" y="67" width="26" height="16" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="541" y="78" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b">?</text>
+      <circle cx="566" cy="75" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+
+      <!-- Borne NO (droite) -->
+      <circle cx="604" cy="75" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <rect x="615" y="67" width="26" height="16" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="628" y="78" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b">?</text>
+
+      <!-- Palette mobile + Borne COM (bas) -->
+      <line x1="585" y1="136" x2="603" y2="79" stroke="#0f172a" stroke-width="2.2"/>
+      <circle cx="585" cy="136" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <rect x="550" y="128" width="26" height="16" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="563" y="139" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b">?</text>
+
+      <!-- CIRCUIT DE PUISSANCE 12 V : BAT1 (+ en haut -> COM), NO -> R7 -> D4 -> BAT1 (- en bas) -->
+      <!-- Liaison NO -> R7 -->
+      <line x1="604" y1="71" x2="604" y2="52" stroke="#0f172a" stroke-width="2"/>
+      <line x1="604" y1="52" x2="735" y2="52" stroke="#0f172a" stroke-width="2"/>
+      <line x1="735" y1="52" x2="735" y2="74" stroke="#0f172a" stroke-width="2"/>
+
+      <!-- Résistance R7 -->
+      <rect x="725" y="74" width="20" height="58" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="754" y="94" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#0f172a">R7</text>
+      <text x="754" y="107" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#334155">= _____ &Omega;</text>
+      <text x="754" y="118" font-family="Segoe UI, sans-serif" font-size="7.5" font-style="italic" fill="#64748b">(à compléter)</text>
+
+      <!-- Liaison R7 -> LED D4 -->
+      <line x1="735" y1="132" x2="735" y2="160" stroke="#0f172a" stroke-width="2"/>
+      <!-- LED de puissance D4 (LUMILED, anode en haut, cathode en bas) -->
+      <polygon points="723,160 747,160 735,182" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="722" y1="182" x2="748" y2="182" stroke="#0f172a" stroke-width="2.2"/>
+      <line x1="752" y1="166" x2="764" y2="156" stroke="#0f172a" stroke-width="1.4"/>
+      <polygon points="766,154 759,156 763,160" fill="#0f172a"/>
+      <line x1="754" y1="176" x2="766" y2="166" stroke="#0f172a" stroke-width="1.4"/>
+      <polygon points="768,164 761,166 765,170" fill="#0f172a"/>
+      <text x="772" y="166" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#0f172a">D4</text>
+      <text x="772" y="177" font-family="Consolas, monospace" font-size="8" fill="#334155">LUMILED</text>
+      <text x="772" y="188" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#64748b">V_F = 6,74 V</text>
+
+      <!-- Retour D4 -> pôle négatif BAT1 -->
+      <line x1="735" y1="182" x2="735" y2="264" stroke="#0f172a" stroke-width="2"/>
+      <line x1="585" y1="264" x2="735" y2="264" stroke="#0f172a" stroke-width="2"/>
+
+      <!-- Batterie BAT1 12 V (pôle + en haut vers COM, pôle - en bas vers cathode D4) -->
+      <line x1="585" y1="140" x2="585" y2="196" stroke="#0f172a" stroke-width="2"/>
+      <line x1="567" y1="196" x2="603" y2="196" stroke="#0f172a" stroke-width="2"/>
+      <line x1="576" y1="208" x2="594" y2="208" stroke="#0f172a" stroke-width="4"/>
+      <line x1="585" y1="208" x2="585" y2="264" stroke="#0f172a" stroke-width="2"/>
+      <text x="610" y="196" font-family="Segoe UI, sans-serif" font-size="10" font-weight="bold" fill="#0f172a">+</text>
+      <text x="611" y="213" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">&minus;</text>
+      <text x="625" y="201" font-family="Segoe UI, sans-serif" font-size="9" font-weight="bold" fill="#0f172a">BAT1</text>
+      <text x="625" y="213" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#334155">12 V</text>
+
+      <!-- Bandeau bas du schéma -->
+      <rect x="24" y="294" width="812" height="20" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="430" y="307" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-weight="600" fill="#475569">À compléter sur ce schéma : Zones Commande/Puissance &amp; Isolation &bull; Diode D3 &bull; Broches B/C/E &amp; A/K &bull; Bornes COM/NO/NC &bull; Tensions &amp; Courants &bull; Valeur de R7</text>
+    </svg>
+    <div class="caption">Figure 1 — Schéma structurel du module Grove Relay pilotant la LED de puissance <code>D4</code> (<code>LUMILED</code>) sous 12 V (à compléter directement ci-dessus).</div>
+  </div>
+
+  <div class="question">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q1.1 —</span> Sur la <strong>Figure 1</strong>, encadrer et nommer la <strong>Partie Commande (5 V)</strong> et la <strong>Partie Puissance (12 V)</strong>, puis tracer en pointillés la frontière d'<strong>isolation galvanique</strong>.</div>
+      <span class="q-pts">1 pt</span>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q1.2 —</span> Compléter les symboles et repères directement sur la <strong>Figure 1</strong> :</div>
+      <span class="q-pts">1,5 pt</span>
+    </div>
+    <ul>
+      <li>Dessiner dans le cadre prévu aux bornes de la bobine <code>K1</code> le symbole de la <strong>diode de roue libre <code>D3</code></strong> dans le bon sens de branchement.</li>
+      <li>Repérer les électrodes <strong>Anode (<code>A</code>)</strong> et <strong>Cathode (<code>K</code>)</strong> sur <code>D3</code>, <code>D1</code> et <code>D4</code>.</li>
+      <li>Repérer les trois broches <strong>Base (<code>B</code>)</strong>, <strong>Collecteur (<code>C</code>)</strong> et <strong>Émetteur (<code>E</code>)</strong> sur le transistor NPN <code>Q1</code>.</li>
+      <li>Identifier les trois bornes du contact du relais <code>K1</code> dans les cadres <code>?</code> : <code>COM</code>, <code>NO</code> et <code>NC</code>.</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q1.3 —</span> Flécher proprement sur la <strong>Figure 1</strong> les grandeurs suivantes lorsque la commande est active (<code>D2 = 1</code>, contact fermé), en respectant impérativement la <strong>convention récepteur</strong> pour tous les récepteurs :</div>
+      <span class="q-pts">2,5 pts</span>
+    </div>
+    <ul>
+      <li><strong>Maille de commande (Base) :</strong> tension <i>U<sub>cmd</sub></i>, courant <i>I<sub>B</sub></i>, tension <i>U<sub>RB</sub></i> et tension <i>V<sub>BE,sat</sub></i>.</li>
+      <li><strong>Maille collecteur / bobine :</strong> courants <i>I<sub>bob</sub></i>, <i>I<sub>LED</sub></i>, <i>I<sub>C</sub></i>, tensions <i>U<sub>bob</sub></i> et <i>V<sub>CE,sat</sub></i>, ainsi que le sens du courant de recirculation <i>I<sub>RL</sub></i> dans <code>D3</code> à la coupure (en pointillés).</li>
+      <li><strong>Maille de puissance (12 V) :</strong> tension <i>U<sub>BAT1</sub></i>, courant <i>I<sub>F</sub></i>, tension <i>U<sub>R7</sub></i> et tension directe <i>V<sub>F</sub></i> de <code>D4</code>. <em>(Vous reporterez la valeur normalisée de <code>R7</code> sur le schéma après la Partie 3.)</em></li>
+    </ul>
+  </div>
+
+  <!-- ==================== PARTIE 2 ==================== -->
+  <div class="section-bar">
+    <span>PARTIE 2 — Rôle des Composants et Analyse Fonctionnelle</span>
+    <span class="pts-pill">5 points</span>
+  </div>
+
+  <div class="question avoid-break">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q2.1 —</span> Compléter le tableau ci-dessous en précisant le <strong>rôle fonctionnel exact</strong> de chaque composant (ou ensemble) dans ce montage.</div>
+      <span class="q-pts">2 pts</span>
+    </div>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Composant / Ensemble</th>
+          <th>Rôle précis dans le circuit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Résistance de base <code>R<sub>B</sub></code> (4,7 k&Omega;)</td><td></td></tr>
+        <tr><td>Transistor NPN <code>Q1</code> (<code>2N3904</code>)</td><td></td></tr>
+        <tr><td>Branche <code>R1</code> (1 k&Omega;) + LED <code>D1</code></td><td></td></tr>
+        <tr><td>Relais <code>K1</code> (bobine + contact NO)</td><td></td></tr>
+        <tr><td>Résistance de puissance <code>R7</code></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="question avoid-break">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q2.2 —</span> <strong>Étude de la protection inductive par la diode de roue libre <code>D3</code> :</strong></div>
+      <span class="q-pts">2 pts</span>
+    </div>
+    <p style="margin:4px 0;"><strong>a)</strong> Expliquer le phénomène physique qui se produit aux bornes de la bobine de <code>K1</code> lors du blocage brutal du transistor <code>Q1</code> (rappeler la formule de la tension d'auto-induction). Citer la grandeur limite de la datasheet du <code>2N3904</code> (Annexe) qui serait dépassée sans <code>D3</code> et indiquer la conséquence pour <code>Q1</code>.</p>
+    <div class="answer-box"><div class="lines-3"></div></div>
+
+    <p style="margin:8px 0 4px 0;"><strong>b)</strong> Indiquer l'état électrique de la diode <code>D3</code> (<em>bloquée</em> ou <em>passante</em>) lorsque <code>Q1</code> est saturé (état ON), puis à l'instant de la coupure (état OFF). Calculer la valeur maximale à laquelle la tension collecteur <i>V<sub>CE</sub></i> est alors écrêtée (avec <i>V<sub>F,D3</sub> = 0,7 V</i>).</p>
+    <div class="answer-box"><div class="lines-2"></div></div>
+
+    <p style="margin:8px 0 4px 0;"><strong>c)</strong> Que se passerait-il lors de l'activation du relais si la diode <code>D3</code> était soudée <strong>à l'envers</strong> (Anode au <code>+5 V</code> et Cathode au Collecteur) ?</p>
+    <div class="answer-box"><div class="lines-2"></div></div>
+  </div>
+
+  <div class="question avoid-break">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q2.3 —</span> <strong>Esprit critique — Architecture du circuit de puissance :</strong></div>
+      <span class="q-pts">1 pt</span>
+    </div>
+    <p style="margin:4px 0;"><strong>a)</strong> Pourquoi le pôle négatif de <code>BAT1</code> (12 V) n'est-il <strong>pas relié</strong> au <code>GND</code> de l'Arduino Nano ? Quel avantage majeur du relais perdrait-on si on ajoutait un fil entre les deux ?</p>
+    <div class="answer-box"><div class="lines-2"></div></div>
+
+    <p style="margin:8px 0 4px 0;"><strong>b)</strong> Pourquoi n'est-il <strong>pas nécessaire</strong> d'ajouter une diode de roue libre aux bornes de la LED <code>D4</code> dans le circuit de puissance (contrairement au moteur CC étudié en TP 5) ?</p>
+    <div class="answer-box"><div class="lines-2"></div></div>
+  </div>
+
+  <!-- ==================== PARTIE 3 (SIMPLIFIÉE & RACCOURCIE) ==================== -->
+  <div class="section-bar">
+    <span>PARTIE 3 — Dimensionnement du Circuit de Puissance (<code>D4</code> &amp; <code>R7</code>)</span>
+    <span class="pts-pill">5 points</span>
+  </div>
+
+  <div class="data-box">
+    <strong>Données du circuit de puissance :</strong>
+    <i>U<sub>BAT1</sub> = 12,0 V</i> &nbsp;|&nbsp;
+    LED <code>D4</code> (<code>LUMILED</code>) : <i>V<sub>F</sub> = 6,74 V</i> (Annexe), courant direct maximal admissible <i>I<sub>F,max</sub> = 350 mA</i> &nbsp;|&nbsp;
+    Contact NO fermé supposé idéal (<i>U<sub>contact</sub> &approx; 0 V</i>) &nbsp;|&nbsp;
+    Série E12 : <code>10 &Omega; ; 12 &Omega; ; 15 &Omega; ; 18 &Omega; ; 22 &Omega; ; 27 &Omega;</code> &nbsp;|&nbsp;
+    Calibres de puissance en stock : <code>0,25 W ; 0,5 W ; 1 W ; 3 W ; 5 W</code>.
+  </div>
+
+  <div class="question avoid-break">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q3.1 —</span> En vous appuyant sur le fléchage de la <strong>Figure 1</strong> (contact NO fermé), écrire la <strong>loi des mailles</strong> pour calculer la tension <i>U<sub>R7</sub></i> aux bornes de <code>R7</code>, puis en déduire par la <strong>loi d'Ohm</strong> la valeur théorique minimale <i>R<sub>7,th</sub></i> permettant de ne pas dépasser <i>I<sub>F,max</sub> = 350 mA</i>.</div>
+      <span class="q-pts">2 pts</span>
+    </div>
+    <div class="answer-box box-calc-md">
+      <div class="answer-hint">Loi des mailles, calcul de U_R7, puis loi d'Ohm et calcul de R_7,th :</div>
+    </div>
+  </div>
+
+  <div class="question avoid-break">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q3.2 —</span> Choisir dans la série E12 la valeur normalisée <strong>immédiatement supérieure</strong> afin de sécuriser la LED <code>D4</code> (reporter cette valeur sur la <strong>Figure 1</strong>), puis calculer le courant réel <i>I<sub>F,réel</sub></i> obtenu.</div>
+      <span class="q-pts">1,5 pt</span>
+    </div>
+    <div class="answer-box box-calc-sm">
+      <div class="answer-hint">Valeur E12 retenue et calcul de I_F,réel :</div>
+    </div>
+  </div>
+
+  <div class="question avoid-break">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q3.3 —</span> Calculer la <strong>puissance électrique <i>P<sub>R7</sub></i></strong> dissipée par effet Joule dans la résistance <code>R7</code> (avec sa valeur normalisée) et choisir un calibre de puissance adapté parmi ceux en stock.</div>
+      <span class="q-pts">1,5 pt</span>
+    </div>
+    <div class="answer-box box-calc-sm">
+      <div class="answer-hint">Formule de puissance, calcul numérique et choix du calibre :</div>
+    </div>
+  </div>
+
+  <!-- ==================== PARTIE 4 (SIMPLIFIÉE & RACCOURCIE) ==================== -->
+  <div class="section-bar">
+    <span>PARTIE 4 — Étude et Saturation du Transistor <code>Q1</code> (<code>2N3904</code>)</span>
+    <span class="pts-pill">5 points</span>
+  </div>
+
+  <div class="data-box">
+    <strong>Données de la partie commande :</strong>
+    <i>V<sub>CC</sub> = 5,0 V</i> &nbsp;|&nbsp;
+    Commande Arduino Nano sur <code>D2</code> : <i>U<sub>cmd</sub> = 5,0 V</i> &nbsp;|&nbsp;
+    Bobine <code>K1</code> : <i>R<sub>bob</sub> = 100 &Omega;</i> &nbsp;|&nbsp;
+    Courant de la branche LED témoin : <i>I<sub>LED</sub> &approx; 3 mA</i> &nbsp;|&nbsp;
+    Résistance de base d'origine : <i>R<sub>B</sub> = 4,7 k&Omega;</i> &nbsp;|&nbsp;
+    <i>V<sub>BE,sat</sub> &approx; 0,7 V</i> &nbsp;|&nbsp;
+    Datasheet <code>2N3904</code> en Annexe.
+  </div>
+
+  <div class="question avoid-break">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q4.1 —</span> <strong>Lecture datasheet :</strong> à partir de l'extrait de la datasheet Philips <code>2N3904</code> (Annexe), compléter le tableau ci-dessous.</div>
+      <span class="q-pts">1 pt</span>
+    </div>
+    <table class="ds-fill">
+      <thead>
+        <tr>
+          <th><i>I<sub>C,max</sub></i> (DC)</th>
+          <th><i>V<sub>CEO</sub></i> (max)</th>
+          <th><i>h<sub>FE,min</sub></i><br><span style="font-weight:400; font-size:7.8pt;">(à <i>I<sub>C</sub> = 50 mA</i>)</span></th>
+          <th><i>V<sub>CE,sat</sub></i> (max)<br><span style="font-weight:400; font-size:7.8pt;">(à <i>I<sub>C</sub> = 50 mA</i>)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="question avoid-break">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q4.2 —</span> <strong>Courant collecteur <i>I<sub>C</sub></i> :</strong> en supposant <code>Q1</code> saturé (avec <i>V<sub>CE,sat</sub></i> relevé en Q4.1), calculer le courant <i>I<sub>bob</sub></i> dans la bobine de <code>K1</code> (loi des mailles + loi d'Ohm). En déduire le courant collecteur total <i>I<sub>C</sub> = I<sub>bob</sub> + I<sub>LED</sub></i> et vérifier que le <code>2N3904</code> supporte ce courant.</div>
+      <span class="q-pts">1,5 pt</span>
+    </div>
+    <div class="answer-box box-calc-md">
+      <div class="answer-hint">Calculs de I_bob, I_C et vérification vis-à-vis de I_C,max :</div>
+    </div>
+  </div>
+
+  <div class="question avoid-break">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q4.3 —</span> <strong>Vérification de la saturation avec <i>R<sub>B</sub> = 4,7 k&Omega;</i> :</strong></div>
+      <span class="q-pts">2 pts</span>
+    </div>
+    <ul>
+      <li>Calculer le courant de base minimal théorique <i>I<sub>B,min</sub> = <span class="frac"><span class="num">I<sub>C</sub></span><span class="den">h<sub>FE,min</sub></span></span></i> nécessaire à la saturation.</li>
+      <li>Par la loi des mailles puis la loi d'Ohm sur l'entrée de commande, calculer le courant de base réel <i>I<sub>B</sub></i> circulant dans <i>R<sub>B</sub> = 4,7 k&Omega;</i>.</li>
+      <li>Conclure : le transistor <code>Q1</code> est-il saturé ?</li>
+    </ul>
+    <div class="answer-box box-calc-lg">
+      <div class="answer-hint">Calculs de I_B,min, I_B réel et conclusion sur la saturation :</div>
+    </div>
+  </div>
+
+  <div class="question avoid-break">
+    <div class="q-head">
+      <div class="q-title"><span class="q-num">Q4.4 —</span> <strong>Question rapide :</strong> la marge de saturation étant très faible, faudrait-il <strong>augmenter</strong> ou <strong>diminuer</strong> la valeur de <i>R<sub>B</sub></i> pour assurer une saturation plus franche ? Justifier en une phrase.</div>
+      <span class="q-pts">0,5 pt</span>
+    </div>
+    <div class="answer-box"><div class="lines-2"></div></div>
+  </div>
+
+  <!-- ==================== ANNEXE TECHNIQUE ==================== -->
+  <div class="page-break"></div>
+
+  <div class="annexe-header">
+    <h2>📑 ANNEXE TECHNIQUE — Extraits Constructeur &amp; Données Composants</h2>
+    <span class="annexe-sub">Feuille détachable — À consulter pour les Parties 2, 3 et 4</span>
+  </div>
+
+  <div class="annexe-card">
+    <h3>1. Datasheet Constructeur — Philips Semiconductors <code>2N3904</code> (NPN switching transistor)</h3>
+    <div class="annexe-grid-2">
+      <div>
+        <div style="font-size:8pt; font-weight:800; color:#334155; margin-bottom:2px;">LIMITING VALUES (Absolute Maximum Rating System, IEC 134)</div>
+        <table class="ds-table">
+          <thead>
+            <tr><th>Symbol</th><th>Parameter</th><th>Conditions</th><th>Max.</th><th>Unit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>V<sub>CBO</sub></strong></td><td>collector-base voltage</td><td>open emitter</td><td style="text-align:center;">60</td><td style="text-align:center;">V</td></tr>
+            <tr><td><strong>V<sub>CEO</sub></strong></td><td>collector-emitter voltage</td><td>open base</td><td style="text-align:center;">40</td><td style="text-align:center;">V</td></tr>
+            <tr><td><strong>V<sub>EBO</sub></strong></td><td>emitter-base voltage</td><td>open collector</td><td style="text-align:center;">6</td><td style="text-align:center;">V</td></tr>
+            <tr><td><strong>I<sub>C</sub></strong></td><td>collector current (DC)</td><td style="text-align:center;">&mdash;</td><td style="text-align:center;">200</td><td style="text-align:center;">mA</td></tr>
+            <tr><td><strong>I<sub>CM</sub></strong></td><td>peak collector current</td><td style="text-align:center;">&mdash;</td><td style="text-align:center;">300</td><td style="text-align:center;">mA</td></tr>
+            <tr><td><strong>I<sub>BM</sub></strong></td><td>peak base current</td><td style="text-align:center;">&mdash;</td><td style="text-align:center;">100</td><td style="text-align:center;">mA</td></tr>
+            <tr><td><strong>P<sub>tot</sub></strong></td><td>total power dissipation</td><td>T<sub>amb</sub> &le; 25 &deg;C</td><td style="text-align:center;">500</td><td style="text-align:center;">mW</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <div style="font-size:8pt; font-weight:800; color:#334155; margin-bottom:2px;">PINNING — Boîtier TO-92 (SOT54) — Philips Fig. 1</div>
+        <table class="ds-table">
+          <thead>
+            <tr><th style="width:24%; text-align:center;">Pin</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td style="text-align:center; font-weight:800;">1</td><td>collector (C)</td></tr>
+            <tr><td style="text-align:center; font-weight:800;">2</td><td>base (B)</td></tr>
+            <tr><td style="text-align:center; font-weight:800;">3</td><td>emitter (E)</td></tr>
+          </tbody>
+        </table>
+        <div style="border:1px solid #cbd5e1; border-radius:6px; padding:6px; background:#f8fafc; text-align:center;">
+          <svg viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg" style="max-width:260px; height:auto;">
+            <!-- Vue dessous TO-92 -->
+            <path d="M 38 14 A 24 24 0 0 0 38 62 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+            <circle cx="30" cy="24" r="2.2" fill="#0f172a"/>
+            <circle cx="30" cy="38" r="2.2" fill="#0f172a"/>
+            <circle cx="30" cy="52" r="2.2" fill="#0f172a"/>
+            <text x="45" y="27" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold">1</text>
+            <text x="45" y="41" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold">2</text>
+            <text x="45" y="55" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold">3</text>
+            <text x="34" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#475569">Vue dessous</text>
+
+            <!-- Boîtier TO-92 -->
+            <rect x="92" y="20" width="32" height="36" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+            <line x1="124" y1="26" x2="152" y2="26" stroke="#0f172a" stroke-width="1.6"/>
+            <line x1="124" y1="38" x2="152" y2="38" stroke="#0f172a" stroke-width="1.6"/>
+            <line x1="124" y1="50" x2="152" y2="50" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="120" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#475569">Boîtier TO-92 (SOT54)</text>
+
+            <!-- Symbole NPN -->
+            <line x1="195" y1="38" x2="214" y2="38" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="214" y1="22" x2="214" y2="54" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="214" y1="30" x2="236" y2="14" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="214" y1="46" x2="236" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="236,62 227,60 231,53" fill="#0f172a"/>
+            <text x="187" y="41" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold">2</text>
+            <text x="242" y="16" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold">1</text>
+            <text x="242" y="66" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold">3</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:8pt; font-weight:800; color:#334155; margin:6px 0 2px 0;">CHARACTERISTICS (T<sub>amb</sub> = 25 &deg;C)</div>
+    <table class="ds-table">
+      <thead>
+        <tr><th>Symbol</th><th>Parameter</th><th>Conditions</th><th style="text-align:center;">Min.</th><th style="text-align:center;">Max.</th><th style="text-align:center;">Unit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td rowspan="5"><strong>h<sub>FE</sub></strong></td><td rowspan="5">DC current gain</td><td>V<sub>CE</sub> = 1 V ; I<sub>C</sub> = 0,1 mA</td><td style="text-align:center;">60</td><td style="text-align:center;">&mdash;</td><td style="text-align:center;">&mdash;</td></tr>
+        <tr><td>V<sub>CE</sub> = 1 V ; I<sub>C</sub> = 1 mA</td><td style="text-align:center;">80</td><td style="text-align:center;">&mdash;</td><td style="text-align:center;">&mdash;</td></tr>
+        <tr><td>V<sub>CE</sub> = 1 V ; I<sub>C</sub> = 10 mA</td><td style="text-align:center;">100</td><td style="text-align:center;">300</td><td style="text-align:center;">&mdash;</td></tr>
+        <tr><td>V<sub>CE</sub> = 1 V ; I<sub>C</sub> = 50 mA</td><td style="text-align:center;"><strong>60</strong></td><td style="text-align:center;">&mdash;</td><td style="text-align:center;">&mdash;</td></tr>
+        <tr><td>V<sub>CE</sub> = 1 V ; I<sub>C</sub> = 100 mA</td><td style="text-align:center;">30</td><td style="text-align:center;">&mdash;</td><td style="text-align:center;">&mdash;</td></tr>
+        <tr><td rowspan="2"><strong>V<sub>CEsat</sub></strong></td><td rowspan="2">collector-emitter saturation voltage</td><td>I<sub>C</sub> = 10 mA ; I<sub>B</sub> = 1 mA</td><td style="text-align:center;">&mdash;</td><td style="text-align:center;">200</td><td style="text-align:center;">mV</td></tr>
+        <tr><td>I<sub>C</sub> = 50 mA ; I<sub>B</sub> = 5 mA</td><td style="text-align:center;">&mdash;</td><td style="text-align:center;"><strong>200</strong></td><td style="text-align:center;">mV</td></tr>
+        <tr><td rowspan="2"><strong>V<sub>BEsat</sub></strong></td><td rowspan="2">base-emitter saturation voltage</td><td>I<sub>C</sub> = 10 mA ; I<sub>B</sub> = 1 mA</td><td style="text-align:center;">&mdash;</td><td style="text-align:center;">850</td><td style="text-align:center;">mV</td></tr>
+        <tr><td>I<sub>C</sub> = 50 mA ; I<sub>B</sub> = 5 mA</td><td style="text-align:center;">&mdash;</td><td style="text-align:center;">950</td><td style="text-align:center;">mV</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="annexe-bottom-grid">
+    <div class="annexe-card" style="margin-bottom:0;">
+      <h3>2. Propriétés Proteus — LED de puissance <code>D4</code> (<code>LUMILED</code>)</h3>
+      <div class="proteus-dialog">
+        <div class="proteus-titlebar">
+          <span>Edit Component — D4 (LUMILED)</span>
+          <span>&times;</span>
+        </div>
+        <div class="proteus-body">
+          <div>Part Reference :</div><div class="proteus-field">D4</div>
+          <div>Part Value :</div><div class="proteus-field">LUMILED</div>
+          <div>LISA Model File :</div><div class="proteus-field">LUMILED</div>
+          <div><strong>Forward Voltage :</strong></div><div class="proteus-field hl">6.74 V</div>
+        </div>
+      </div>
+      <p style="margin:6px 0 0 0; font-size:8.6pt;">
+        <strong>Tension directe (<em>Forward Voltage</em>) :</strong> <i>V<sub>F</sub> = 6,74 V</i> &nbsp;|&nbsp;
+        <strong>Courant max :</strong> <i>I<sub>F,max</sub> = 350 mA</i>
+      </p>
+    </div>
+
+    <div class="annexe-card" style="margin-bottom:0;">
+      <h3>3. Données complémentaires &amp; Série normalisée E12</h3>
+      <ul style="margin:4px 0 0 0; padding-left:18px; font-size:8.5pt;">
+        <li><strong>Arduino Nano (<code>D2</code>) :</strong> niveau haut <i>U<sub>cmd</sub> = 5,0 V</i> ; courant max par broche <i>I<sub>GPIO,max</sub> = 20 mA</i>.</li>
+        <li><strong>Relais <code>K1</code> :</strong> bobine 5 V (<i>R<sub>bob</sub> = 100 &Omega;</i>) ; contact sec 10 A / 250 V AC (30 V DC).</li>
+        <li><strong>Diode rapide <code>D3</code> (<code>1N4148</code>) :</strong> seuil <i>V<sub>F,D3</sub> = 0,7 V</i> ; <i>V<sub>RRM</sub> = 100 V</i> ; <i>I<sub>FRM</sub> = 450 mA</i>.</li>
+        <li><strong>LED témoin <code>D1</code> :</strong> tension de seuil <i>V<sub>F,D1</sub> = 2,0 V</i> ; <i>R<sub>1</sub> = 1 k&Omega;</i> (<i>I<sub>LED</sub> &approx; 3 mA</i>).</li>
+        <li><strong>Série normalisée E12 :</strong> <code>1,0 ; 1,2 ; 1,5 ; 1,8 ; 2,2 ; 2,7 ; 3,3 ; 3,9 ; 4,7 ; 5,6 ; 6,8 ; 8,2</code> (&times;10, &times;100, &times;1000).</li>
+        <li><strong>Calibres de puissance disponibles :</strong> <code>0,25 W ; 0,5 W ; 1 W ; 3 W ; 5 W</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>BTS CIEL Option B — 1<sup>re</sup> Année &bull; Évaluation TP 5 (Commande / Puissance)</span>
+    <span>Sujet Élève &bull; Barème total : 20 points</span>
+  </div>
+
+</div>
+</body>
+</html>
