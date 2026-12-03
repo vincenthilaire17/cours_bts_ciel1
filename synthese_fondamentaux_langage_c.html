@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Fiche Synthèse — Les Fondamentaux du Langage C — BTS CIEL 1</title>
+  <style>
+    :root {
+      --primary: #0b3c5d;
+      --primary-light: #e0f2fe;
+      --secondary: #00979d;
+      --secondary-dark: #006468;
+      --warn-red: #b91c1c;
+      --warn-bg: #fef2f2;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.48;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 20px 50px 20px;
+    }
+
+    @page {
+      margin: 0.8cm;
+      size: A4 portrait;
+    }
+
+    @media print {
+      body {
+        max-width: 100%;
+        padding: 0;
+        font-size: 8.1pt;
+        line-height: 1.32;
+        background: #ffffff;
+        color: #000000;
+      }
+      .no-print { display: none !important; }
+      .hero {
+        padding: 10px 14px !important;
+        margin-bottom: 8px !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hero h1 { font-size: 13pt !important; }
+      .card {
+        padding: 8px 11px !important;
+        margin-bottom: 7px !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .card-title { margin-bottom: 6px !important; padding-bottom: 4px !important; }
+      .card-title h2 { font-size: 9.8pt !important; }
+      .grid-2 { gap: 8px !important; }
+      pre {
+        padding: 6px 9px !important;
+        font-size: 7.4pt !important;
+        margin: 4px 0 !important;
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      table th, table td { padding: 3px 5px !important; font-size: 7.6pt !important; }
+      .pitfalls { padding: 7px 10px !important; margin-top: 7px !important; }
+      footer { margin-top: 6px !important; padding-top: 5px !important; }
+    }
+
+    /* Barre de navigation */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .back-link {
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 9pt;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+    }
+    .back-link:hover { background: #e2e8f0; }
+
+    .btn-print {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 9pt;
+      font-weight: 700;
+      font-family: inherit;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+    }
+    .btn-print:hover { opacity: 0.92; }
+
+    /* En-tête */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #12567a 60%, var(--secondary-dark) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(11, 60, 93, 0.14);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 8pt;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .badge-cyan { background: #ccfbf1; color: #0f766e; border-color: transparent; }
+    .hero h1 { margin: 0 0 4px 0; font-size: 1.5rem; }
+    .hero p { margin: 0; color: #e0f2fe; font-size: 0.94rem; }
+
+    /* Cartes et grilles */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .card.c2 { border-top-color: var(--secondary); }
+    .card.c3 { border-top-color: #7c3aed; }
+    .card.c4 { border-top-color: #d97706; }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .card-title h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+    .td-pill {
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    code {
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 8px 0;
+      border-radius: 7px;
+      padding: 11px 13px;
+      overflow-x: auto;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      border-left: 4px solid var(--secondary);
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 4px 0;
+      font-size: 0.86rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    ul { margin: 6px 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+
+    /* Encadré pièges classiques */
+    .pitfalls {
+      background: var(--warn-bg);
+      border: 1px solid #fecaca;
+      border-left: 5px solid var(--warn-red);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-top: 14px;
+    }
+    .pitfalls h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.02rem;
+      color: var(--warn-red);
+    }
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .pitfall-grid { grid-template-columns: 1fr; }
+    }
+    .pitfall-item strong { color: #991b1b; }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 8.2pt;
+      color: var(--text-muted);
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar no-print">
+    <div class="nav-links">
+      <a href="index.html" class="back-link">&larr; Accueil BTS CIEL</a>
+      <a href="TP_Initiation_Langage_C_BTS_CIEL.html" class="back-link">Accéder au TP C (3h)</a>
+    </div>
+    <button class="btn-print" onclick="window.print()">Imprimer la fiche (1 page A4)</button>
+  </div>
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="badge">BTS CIEL — 1<sup>re</sup> Année</span>
+      <span class="badge badge-cyan">Fiche Mémo Synthèse</span>
+      <span class="badge">TD 1 &bull; TD 2 &bull; TD 3</span>
+    </div>
+    <h1>Les Fondamentaux du Langage C</h1>
+    <p>L'essentiel à retenir : structure d'un programme, variables, entrées/sorties, conditions, boucles et fonctions.</p>
+  </header>
+
+  <!-- 1. BASES -->
+  <section class="card">
+    <div class="card-title">
+      <h2>1. Structure d'un programme, types de variables et entrées/sorties</h2>
+      <span class="td-pill">TD 1</span>
+    </div>
+    <div class="grid-2">
+      <div>
+<pre><code>#include &lt;stdio.h&gt;   // printf() et scanf()
+
+int main(void) {
+    int n = 0;       // Entier signé
+    float u = 3.3f;  // Réel simple précision
+
+    printf("Entrez un entier : ");
+    scanf("%d", &amp;n);                     // Saisie (&amp; obligatoire)
+    printf("n = %d, u = %.2f\n", n, u);  // \n = saut de ligne
+
+    return 0;        // Fin normale
+}</code></pre>
+        <ul>
+          <li><strong>Opérateurs arithmétiques :</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> <em>(modulo = reste entier)</em>.</li>
+          <li><strong>Taille mémoire :</strong> vérifiable à tout moment avec <code>sizeof(type)</code>. Le modificateur <code>unsigned</code> double la plage positive (ex. <code>unsigned char</code> : <code>0..255</code>).</li>
+        </ul>
+      </div>
+      <div>
+        <table>
+          <thead>
+            <tr><th>Type</th><th>Usage</th><th>Mémoire*</th><th>Format</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>char</code></td><td>Caractère / petit entier</td><td><strong>1 octet</strong> (8 bits)</td><td><code>%c</code> / <code>%d</code></td></tr>
+            <tr><td><code>short</code></td><td>Entier court</td><td><strong>2 octets</strong> (16 bits)</td><td><code>%hd</code></td></tr>
+            <tr><td><code>int</code></td><td>Entier standard</td><td><strong>4 octets</strong> (32 bits)</td><td><code>%d</code></td></tr>
+            <tr><td><code>long long</code></td><td>Très grand entier</td><td><strong>8 octets</strong> (64 bits)</td><td><code>%lld</code></td></tr>
+            <tr><td><code>float</code></td><td>Réel simple précision</td><td><strong>4 octets</strong> (32 bits)</td><td><code>%f</code> / <code>%.2f</code></td></tr>
+            <tr><td><code>double</code></td><td>Réel double précision</td><td><strong>8 octets</strong> (64 bits)</td><td><code>%lf</code></td></tr>
+          </tbody>
+        </table>
+        <p style="margin:4px 0 0 0; font-size:0.78rem; color:#64748b;">
+          <em>* Tailles usuelles sur PC (32/64 bits). Sur microcontrôleur 8 bits (Arduino Uno/Nano), <code>int</code> occupe 2 octets.</em>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CONDITIONS -->
+  <section class="card c2">
+    <div class="card-title">
+      <h2>2. Structures conditionnelles</h2>
+      <span class="td-pill">TD 2</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <strong>Test <code>if / else if / else</code></strong>
+<pre><code>if (x &gt; 10) {
+    // Exécuté si x &gt; 10
+} else if (x == 10) {
+    // Exécuté si x vaut 10
+} else {
+    // Sinon (bloc else facultatif)
+}</code></pre>
+      </div>
+      <div>
+        <strong>Choix multiple <code>switch / case</code></strong>
+<pre><code>switch (chiffre) {
+    case 0: printf("Noir");   break;
+    case 1: printf("Marron"); break;
+    default: printf("Invalide"); break;
+}</code></pre>
+        <p style="margin:6px 0 0 0; font-size:0.86rem;">
+          <strong>Comparateurs :</strong>
+          <code>==</code> (égal), <code>!=</code> (différent), <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.<br />
+          <strong>Logiques :</strong> <code>&amp;&amp;</code> (ET), <code>||</code> (OU), <code>!</code> (NON).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BOUCLES -->
+  <section class="card c3">
+    <div class="card-title">
+      <h2>3. Structures répétitives (boucles)</h2>
+      <span class="td-pill">TD 2</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <strong>Boucle <code>for</code> (nombre d'itérations connu)</strong>
+<pre><code>// for (init ; condition ; incrémentation)
+for (int i = 0; i &lt; 10; i++) {
+    printf("%d\n", i); // Affiche 0 à 9
+}</code></pre>
+      </div>
+      <div>
+        <table>
+          <thead>
+            <tr><th>Boucle</th><th>Test</th><th>Exécutions &amp; usage</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>for (init; test; pas)</code></td>
+              <td>En <strong>début</strong></td>
+              <td><strong>0 à N</strong> — compteur connu</td>
+            </tr>
+            <tr>
+              <td><code>while (test) { ... }</code></td>
+              <td>En <strong>début</strong></td>
+              <td><strong>0 à N</strong> — condition d'arrêt</td>
+            </tr>
+            <tr>
+              <td><code>do { ... } while (test);</code></td>
+              <td>En <strong>fin</strong></td>
+              <td><strong>&ge; 1 fois</strong> — saisie / menu</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FONCTIONS -->
+  <section class="card c4">
+    <div class="card-title">
+      <h2>4. Fonctions et bibliothèques</h2>
+      <span class="td-pill">TD 3</span>
+    </div>
+    <div class="grid-2">
+      <div>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;            // Ex. pow(x, y)
+
+int somme(int a, int b);     // 1. Prototype (avant main)
+
+int main(void) {
+    int r = somme(5, 2);     // 2. Appel de la fonction
+    printf("5 + 2 = %d\n", r);
+    return 0;
+}
+
+int somme(int a, int b) {    // 3. Implémentation
+    return a + b;            // Retourne une seule valeur
+}</code></pre>
+      </div>
+      <div>
+        <ul>
+          <li><strong>Rôle :</strong> découper le programme en blocs réutilisables et lisibles.</li>
+          <li><strong>Paramètres :</strong> une fonction peut recevoir <code>0</code> (<code>void</code>), <code>1</code> ou plusieurs paramètres typés.</li>
+          <li><strong>Retour :</strong> une fonction retourne <strong>au plus une valeur</strong> via <code>return</code> (ou <code>void</code> si elle ne renvoie rien).</li>
+          <li><strong>Bibliothèques standard :</strong>
+            <code>&lt;stdio.h&gt;</code> (<code>printf</code>, <code>scanf</code>),
+            <code>&lt;math.h&gt;</code> (<code>pow</code>, <code>sqrt</code>, <code>M_PI</code>).
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PIÈGES CLASSIQUES -->
+  <section class="pitfalls">
+    <h2>Les 4 pièges classiques à éviter en C</h2>
+    <div class="pitfall-grid">
+      <div class="pitfall-item">
+        <strong>1. Oublier <code>&amp;</code> dans <code>scanf</code> :</strong> toujours écrire <code>scanf("%d", &amp;x);</code> (jamais <code>x</code> seul).
+      </div>
+      <div class="pitfall-item">
+        <strong>2. Confondre <code>=</code> et <code>==</code> :</strong> <code>x = 10</code> affecte ; <code>if (x == 10)</code> compare.
+      </div>
+      <div class="pitfall-item">
+        <strong>3. Division entière :</strong> <code>5 / 9</code> vaut <code>0</code> ! Écrire <code>5.0 / 9.0</code> pour un résultat décimal.
+      </div>
+      <div class="pitfall-item">
+        <strong>4. Point-virgule oublié :</strong> obligatoire après <code>while (test);</code> d'un <code>do...while</code> et en fin de prototype.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    BTS CIEL 1<sup>re</sup> Année &bull; Synthèse Langage C (TD 1 à TD 3) &bull; Fiche Mémo A4
+  </footer>
+
+</body>
+</html>

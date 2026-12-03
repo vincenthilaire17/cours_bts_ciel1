@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>TP Initiation au Langage C — Bases, Structures de Contrôle &amp; Fonctions — BTS CIEL (3h)</title>
+  <style>
+    :root {
+      --primary: #0b3c5d;
+      --primary-light: #e0f2fe;
+      --secondary: #00979d;
+      --secondary-dark: #006468;
+      --accent: #d97706;
+      --accent-bg: #fffbeb;
+      --tip-blue: #0284c7;
+      --tip-bg: #f0f9ff;
+      --warn-red: #dc2626;
+      --warn-bg: #fef2f2;
+      --bonus-purple: #7c3aed;
+      --bonus-bg: #f5f3ff;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.58;
+      color: var(--text-main);
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 20px 70px 20px;
+    }
+
+    @page {
+      margin: 1.3cm;
+      size: A4;
+    }
+
+    @media print {
+      body {
+        max-width: 100%;
+        padding: 0;
+        font-size: 9.5pt;
+        color: #000;
+        background: #fff;
+      }
+      .no-print { display: none !important; }
+      .exercise-card, .hero, .part-banner {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .exercise-card, pre, table, .callout { page-break-inside: avoid; }
+      h1, h2, h3 { page-break-after: avoid; }
+      .terminal { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+      .code-block { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+    }
+
+    /* Barre supérieure collante */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 9.5pt;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+    }
+    .back-link:hover { background: #e2e8f0; }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 9pt;
+      font-weight: 600;
+      color: #334155;
+    }
+    .progress-track {
+      width: 150px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      transition: width 0.25s ease;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 9pt;
+      font-weight: 700;
+      font-family: inherit;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #ffffff;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    /* En-tête principal */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #12567a 60%, var(--secondary-dark) 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(11, 60, 93, 0.16);
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge-light { background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-cyan { background: #ccfbf1; color: #0f766e; }
+
+    .hero h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0;
+      color: #e0f2fe;
+      font-size: 1rem;
+    }
+
+    /* Plan de séance */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .roadmap-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--secondary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .roadmap-item.p2 { border-top-color: var(--primary); }
+    .roadmap-item.p3 { border-top-color: var(--accent); }
+    .roadmap-item.pb { border-top-color: var(--bonus-purple); }
+    .roadmap-time {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .roadmap-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0;
+      font-size: 1rem;
+    }
+    .roadmap-desc {
+      font-size: 9pt;
+      color: #475569;
+      margin: 0;
+    }
+
+    /* Bandeaux de parties */
+    .part-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--primary-light);
+      border-left: 6px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin: 30px 0 16px 0;
+    }
+    .part-banner.bonus-banner {
+      background: var(--bonus-bg);
+      border-left-color: var(--bonus-purple);
+    }
+    .part-banner h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+    .part-banner.bonus-banner h2 {
+      color: var(--bonus-purple);
+    }
+    .part-duration {
+      font-size: 9pt;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid #bae6fd;
+    }
+
+    /* Cartes d'exercices */
+    .exercise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease;
+    }
+    .exercise-card.done {
+      border-color: #86efac;
+      background: #fcfffd;
+    }
+    .exercise-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .exercise-title-wrap h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--primary);
+    }
+    .exercise-tags {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .tag-ciel {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      user-select: none;
+    }
+    .check-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: #16a34a;
+      cursor: pointer;
+    }
+
+    /* Code & Terminal */
+    code {
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+      font-size: 0.92em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 12px 0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-left: 4px solid var(--secondary);
+    }
+    .terminal {
+      background: #1e293b;
+      color: #f8fafc;
+      border-left: 4px solid #38bdf8;
+    }
+    .terminal-label {
+      display: inline-block;
+      font-size: 7.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-top: 8px;
+      margin-bottom: -6px;
+    }
+
+    /* Formules */
+    .formula {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      color: var(--primary);
+    }
+
+    /* Encadrés */
+    .callout {
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin: 12px 0 4px 0;
+      font-size: 0.93rem;
+    }
+    .callout-tip {
+      background: var(--tip-bg);
+      border-left: 4px solid var(--tip-blue);
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-red);
+    }
+    .callout strong { color: var(--primary); }
+    .callout-warn strong { color: #b91c1c; }
+
+    /* Tableau code couleur résistances */
+    table.color-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    table.color-table th, table.color-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    table.color-table th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 4px;
+      border: 1px solid rgba(0,0,0,0.25);
+    }
+
+    ol, ul { padding-left: 22px; margin: 8px 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 8.8pt;
+      color: var(--text-muted);
+      border-top: 1px solid #e2e8f0;
+      padding-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre de navigation et progression -->
+  <div class="top-bar no-print">
+    <div class="top-bar-left">
+      <a href="index.html" class="back-link">&larr; Accueil BTS CIEL</a>
+      <div class="progress-wrap">
+        <span id="progress-text">0 / 9 exercices</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-outline" onclick="resetProgress()">Réinitialiser</button>
+      <button class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+    </div>
+  </div>
+
+  <!-- En-tête -->
+  <header class="hero">
+    <div class="hero-badges">
+      <span class="badge badge-light">BTS CIEL — 1<sup>re</sup> Année</span>
+      <span class="badge badge-amber">Durée : 3h00</span>
+      <span class="badge badge-cyan">Langage C — Tronc Commun</span>
+    </div>
+    <h1>Initiation au Langage C : Bases, Structures de Contrôle &amp; Fonctions</h1>
+    <p>Synthèse pratique appliquée à l'électronique, au binaire et aux capteurs : de <code>printf</code>/<code>scanf</code> jusqu'à la programmation modulaire par fonctions.</p>
+  </header>
+
+  <!-- Plan de séance -->
+  <section class="roadmap">
+    <div class="roadmap-item">
+      <div class="roadmap-time">Partie 1 &bull; ~40 min</div>
+      <div class="roadmap-title">Bases &amp; Calculs</div>
+      <p class="roadmap-desc">Compilation, <code>printf</code>/<code>scanf</code>, types <code>int</code>/<code>float</code> et loi d'Ohm.</p>
+    </div>
+    <div class="roadmap-item p2">
+      <div class="roadmap-time">Partie 2 &bull; ~1h00</div>
+      <div class="roadmap-title">Conditions &amp; Boucles</div>
+      <p class="roadmap-desc"><code>if/else</code>, modulo <code>%</code>, <code>switch</code> (résistances) et puissances de 2.</p>
+    </div>
+    <div class="roadmap-item p3">
+      <div class="roadmap-time">Partie 3 &bull; ~55 min</div>
+      <div class="roadmap-title">Fonctions</div>
+      <p class="roadmap-desc">Paramètres, <code>return</code>, conversion capteur °C/°F et boucle <code>do...while</code>.</p>
+    </div>
+    <div class="roadmap-item pb">
+      <div class="roadmap-time">Bonus &bull; Pour aller plus loin</div>
+      <div class="roadmap-title">Décodeur 3 Bagues</div>
+      <p class="roadmap-desc">Conversion complète d'une résistance en couleurs + valeur la plus proche.</p>
+    </div>
+  </section>
+
+  <!-- ==================== PARTIE 1 ==================== -->
+  <div class="part-banner">
+    <h2>Partie 1 — Premiers pas, variables et calculs</h2>
+    <span class="part-duration">Durée conseillée : 40 min</span>
+  </div>
+
+  <!-- Exercice 1 -->
+  <article class="exercise-card" id="card-ex1">
+    <div class="exercise-header">
+      <div class="exercise-title-wrap">
+        <h3>Exercice 1 — Premier programme et retours à la ligne</h3>
+        <div class="exercise-tags">
+          <span class="tag">printf</span>
+          <span class="tag">Compilation</span>
+          <span class="tag">\n</span>
+        </div>
+      </div>
+      <label class="check-label no-print"><input type="checkbox" class="ex-check" data-id="ex1" /> Terminé</label>
+    </div>
+    <ol>
+      <li>En suivant les instructions de l'enseignant, compilez et exécutez le programme ci-dessous :</li>
+    </ol>
+<pre class="code-block"><code>// Bibliothèque standard d'entrées/sorties (printf, scanf)
+#include &lt;stdio.h&gt;
+
+// Programme principal
+int main(void)
+{
+    printf("Hello World !");
+    return 0;
+}</code></pre>
+    <ol start="2">
+      <li>Modifiez le programme pour afficher <code>Hello</code> et <code>World</code> sur <strong>deux lignes</strong> :</li>
+    </ol>
+    <div class="terminal-label">Affichage attendu</div>
+<pre class="terminal">&gt; Hello
+&gt; World</pre>
+  </article>
+
+  <!-- Exercice 2 -->
+  <article class="exercise-card" id="card-ex2">
+    <div class="exercise-header">
+      <div class="exercise-title-wrap">
+        <h3>Exercice 2 — Saisie d'un entier et calcul</h3>
+        <div class="exercise-tags">
+          <span class="tag">int</span>
+          <span class="tag">scanf</span>
+          <span class="tag">%d</span>
+        </div>
+      </div>
+      <label class="check-label no-print"><input type="checkbox" class="ex-check" data-id="ex2" /> Terminé</label>
+    </div>
+    <p>Écrire un programme qui déclare une variable entière <code>x</code>, demande à l'utilisateur de saisir sa valeur au clavier, puis affiche le carré de <code>x</code> :</p>
+    <div class="terminal-label">Exemple d'exécution</div>
+<pre class="terminal">Entrez un entier : 3
+x au carre = 9</pre>
+    <div class="callout callout-tip">
+      <strong>Astuce :</strong> n'oubliez pas l'opérateur d'adresse <code>&amp;</code> devant la variable dans <code>scanf("%d", &amp;x);</code>.
+    </div>
+  </article>
+
+  <!-- Exercice 3 -->
+  <article class="exercise-card" id="card-ex3">
+    <div class="exercise-header">
+      <div class="exercise-title-wrap">
+        <h3>Exercice 3 — Loi d'Ohm et puissance électrique</h3>
+        <div class="exercise-tags">
+          <span class="tag tag-ciel">Application BTS CIEL</span>
+          <span class="tag">float</span>
+          <span class="tag">%f / %.2f</span>
+        </div>
+      </div>
+      <label class="check-label no-print"><input type="checkbox" class="ex-check" data-id="ex3" /> Terminé</label>
+    </div>
+    <p>Écrire un programme qui demande à l'utilisateur de saisir une valeur de résistance <code>R</code> (en Ohms) et un courant <code>I</code> (en Ampères), puis calcule et affiche la tension <code>U</code> et la puissance <code>P</code> aux bornes de la résistance.</p>
+    <div class="formula">U = R &times; I &nbsp;&nbsp;&nbsp;&nbsp;et&nbsp;&nbsp;&nbsp;&nbsp; P = U &times; I</div>
+    <div class="terminal-label">Exemple d'exécution</div>
+<pre class="terminal">&gt; Resistance en Ohms : 4700
+&gt; Courant en Amperes : 0.01
+&gt; U = 47.00 Volts
+&gt; P = 0.47 Watts</pre>
+    <div class="callout callout-tip">
+      <strong>Astuce :</strong> utilisez le type <code>float</code> pour les nombres décimaux. Le spécificateur <code>%.2f</code> dans <code>printf</code> permet de limiter l'affichage à 2 chiffres après la virgule.
+    </div>
+  </article>
+
+  <!-- ==================== PARTIE 2 ==================== -->
+  <div class="part-banner">
+    <h2>Partie 2 — Conditions et boucles</h2>
+    <span class="part-duration">Durée conseillée : 1h00</span>
+  </div>
+
+  <!-- Exercice 4 -->
+  <article class="exercise-card" id="card-ex4">
+    <div class="exercise-header">
+      <div class="exercise-title-wrap">
+        <h3>Exercice 4 — Nombre pair ou impair (modulo <code>%</code>)</h3>
+        <div class="exercise-tags">
+          <span class="tag">if / else</span>
+          <span class="tag">Opérateur %</span>
+        </div>
+      </div>
+      <label class="check-label no-print"><input type="checkbox" class="ex-check" data-id="ex4" /> Terminé</label>
+    </div>
+    <p>En C, l'opérateur modulo <code>%</code> retourne le reste de la division entière entre deux entiers (par exemple, <code>20 % 3</code> vaut <code>2</code> car 20 = 6 &times; 3 + 2).</p>
+    <p>Écrire un programme qui demande un entier à l'utilisateur et affiche s'il est <strong>pair</strong> ou <strong>impair</strong> :</p>
+    <div class="terminal-label">Exemples d'exécution</div>
+<pre class="terminal">Entrez un entier : 5
+5 est impair.
+
+Entrez un entier : 1258
+1258 est pair.</pre>
+  </article>
+
+  <!-- Exercice 5 -->
+  <article class="exercise-card" id="card-ex5">
+    <div class="exercise-header">
+      <div class="exercise-title-wrap">
+        <h3>Exercice 5 — Code couleur des résistances</h3>
+        <div class="exercise-tags">
+          <span class="tag tag-ciel">Application BTS CIEL</span>
+          <span class="tag">switch / case</span>
+          <span class="tag">default</span>
+        </div>
+      </div>
+      <label class="check-label no-print"><input type="checkbox" class="ex-check" data-id="ex5" /> Terminé</label>
+    </div>
+    <p>Écrire un programme qui demande à l'utilisateur de saisir un chiffre entre <code>0</code> et <code>9</code> et affiche la couleur correspondante du code couleur des résistances à l'aide d'une instruction <code>switch...case</code>. Si la saisie est en dehors de 0..9, afficher un message d'erreur grâce au cas <code>default</code>.</p>
+
+    <table class="color-table">
+      <thead>
+        <tr>
+          <th>Chiffre</th>
+          <th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Couleur</strong></td>
+          <td><span class="swatch" style="background:#111827;"></span>Noir</td>
+          <td><span class="swatch" style="background:#78350f;"></span>Marron</td>
+          <td><span class="swatch" style="background:#dc2626;"></span>Rouge</td>
+          <td><span class="swatch" style="background:#ea580c;"></span>Orange</td>
+          <td><span class="swatch" style="background:#eab308;"></span>Jaune</td>
+          <td><span class="swatch" style="background:#16a34a;"></span>Vert</td>
+          <td><span class="swatch" style="background:#2563eb;"></span>Bleu</td>
+          <td><span class="swatch" style="background:#7c3aed;"></span>Violet</td>
+          <td><span class="swatch" style="background:#6b7280;"></span>Gris</td>
+          <td><span class="swatch" style="background:#ffffff;"></span>Blanc</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="terminal-label">Exemples d'exécution</div>
+<pre class="terminal">Entrez un chiffre : 4
+4 correspond au code couleur jaune.
+
+Entrez un chiffre : 1
+1 correspond au code couleur marron.</pre>
+  </article>
+
+  <!-- Exercice 6 -->
+  <article class="exercise-card" id="card-ex6">
+    <div class="exercise-header">
+      <div class="exercise-title-wrap">
+        <h3>Exercice 6 — Puissances de 2 (base du binaire)</h3>
+        <div class="exercise-tags">
+          <span class="tag tag-ciel">Application BTS CIEL</span>
+          <span class="tag">while / for</span>
+          <span class="tag">Suite récurrente</span>
+        </div>
+      </div>
+      <label class="check-label no-print"><input type="checkbox" class="ex-check" data-id="ex6" /> Terminé</label>
+    </div>
+    <p>En informatique et en électronique numérique, les puissances de 2 donnent le poids des bits et les capacités mémoire (octets, kilo-octets, adressage). Elles suivent la suite :</p>
+    <div class="formula">U<sub>0</sub> = 1 &nbsp;&nbsp;&nbsp;&nbsp;et&nbsp;&nbsp;&nbsp;&nbsp; U<sub>n+1</sub> = 2 &times; U<sub>n</sub></div>
+    <p>Écrire un programme qui calcule et affiche cette suite tant que la valeur est inférieure ou égale à <code>1024</code>, en affichant l'exposant <code>n</code> :</p>
+    <div class="terminal-label">Affichage attendu</div>
+<pre class="terminal">2^0 = 1
+2^1 = 2
+2^2 = 4
+2^3 = 8
+...
+2^10 = 1024</pre>
+  </article>
+
+  <!-- ==================== PARTIE 3 ==================== -->
+  <div class="part-banner">
+    <h2>Partie 3 — Fonctions et modularité</h2>
+    <span class="part-duration">Durée conseillée : 55 min</span>
+  </div>
+
+  <!-- Exercice 7 -->
+  <article class="exercise-card" id="card-ex7">
+    <div class="exercise-header">
+      <div class="exercise-title-wrap">
+        <h3>Exercice 7 — Fonction de calcul de puissance électrique</h3>
+        <div class="exercise-tags">
+          <span class="tag tag-ciel">Application BTS CIEL</span>
+          <span class="tag">Fonction</span>
+          <span class="tag">return</span>
+        </div>
+      </div>
+      <label class="check-label no-print"><input type="checkbox" class="ex-check" data-id="ex7" /> Terminé</label>
+    </div>
+    <ol>
+      <li>Écrire une fonction <code>float puissanceWatt(float U, float I)</code> qui reçoit une tension <code>U</code> et un courant <code>I</code>, puis retourne la puissance consommée (<code>P = U * I</code>).</li>
+      <li>Écrire le programme principal <code>main()</code> qui demande la tension et le courant à l'utilisateur, appelle <code>puissanceWatt()</code> et affiche le résultat :</li>
+    </ol>
+    <div class="terminal-label">Exemple d'exécution</div>
+<pre class="terminal">Entrez la tension (V) : 3.3
+Entrez le courant (A) : 0.8
+La puissance est 2.64 watts</pre>
+  </article>
+
+  <!-- Exercice 8 -->
+  <article class="exercise-card" id="card-ex8">
+    <div class="exercise-header">
+      <div class="exercise-title-wrap">
+        <h3>Exercice 8 — Conversion capteur de température (°C &rarr; °F)</h3>
+        <div class="exercise-tags">
+          <span class="tag tag-ciel">Application BTS CIEL</span>
+          <span class="tag">float</span>
+          <span class="tag">Division flottante</span>
+        </div>
+      </div>
+      <label class="check-label no-print"><input type="checkbox" class="ex-check" data-id="ex8" /> Terminé</label>
+    </div>
+    <ol>
+      <li>Écrire une fonction <code>float cel2Far(float c)</code> qui convertit une température en degrés Celsius vers Fahrenheit :</li>
+    </ol>
+    <div class="formula">&deg;F = (&deg;C &times; 9 / 5) + 32</div>
+    <ol start="2">
+      <li>Écrire le programme principal qui demande une température en &deg;C à l'utilisateur et affiche la température convertie en &deg;F :</li>
+    </ol>
+    <div class="terminal-label">Exemple d'exécution</div>
+<pre class="terminal">&gt; Entrez la temperature en C : 20
+&gt; 20.0 C = 68.0 F</pre>
+    <div class="callout callout-warn">
+      <strong>Attention (piège classique en C) :</strong> une division entre deux entiers donne un entier ! Ainsi <code>9 / 5</code> vaut <code>1</code> et non <code>1.8</code>. Écrivez impérativement <code>9.0f / 5.0f</code> (ou <code>1.8f</code>).
+    </div>
+  </article>
+
+  <!-- Exercice 9 -->
+  <article class="exercise-card" id="card-ex9">
+    <div class="exercise-header">
+      <div class="exercise-title-wrap">
+        <h3>Exercice 9 — Fonction booléenne et boucle de répétition</h3>
+        <div class="exercise-tags">
+          <span class="tag">int isEven(int n)</span>
+          <span class="tag">do...while</span>
+        </div>
+      </div>
+      <label class="check-label no-print"><input type="checkbox" class="ex-check" data-id="ex9" /> Terminé</label>
+    </div>
+    <ol>
+      <li>Écrire une fonction <code>int isEven(int n)</code> qui retourne <code>1</code> si l'entier <code>n</code> est pair, et <code>0</code> sinon.</li>
+      <li>Écrire un programme principal qui demande à l'utilisateur de saisir un entier puis affiche s'il est pair ou impair en appelant <code>isEven()</code>. Le programme répète la demande (boucle <code>do...while</code>) jusqu'à ce que l'utilisateur saisisse <code>0</code> :</li>
+    </ol>
+    <div class="terminal-label">Exemple d'exécution</div>
+<pre class="terminal">&gt; Entrez un entier : 12
+&gt; 12 est pair
+
+&gt; Entrez un entier : 9
+&gt; 9 est impair
+
+&gt; Entrez un entier : 0
+&gt; 0 est pair</pre>
+  </article>
+
+  <!-- ==================== BONUS ==================== -->
+  <div class="part-banner bonus-banner">
+    <h2>Bonus (pour les plus rapides) — Décodeur de résistance 3 bagues</h2>
+    <span class="part-duration" style="color:var(--bonus-purple); border-color:#ddd6fe;">Synthèse BTS CIEL</span>
+  </div>
+
+  <article class="exercise-card" id="card-bonus" style="border-left: 4px solid var(--bonus-purple);">
+    <div class="exercise-header">
+      <div class="exercise-title-wrap">
+        <h3>Exercice Bonus — De la valeur en Ohms aux 3 bagues couleur</h3>
+        <div class="exercise-tags">
+          <span class="tag tag-ciel">Application BTS CIEL</span>
+          <span class="tag">void afficherCouleur(int)</span>
+          <span class="tag">Boucles + Modulo</span>
+        </div>
+      </div>
+      <label class="check-label no-print"><input type="checkbox" class="ex-check" data-id="bonus" /> Terminé</label>
+    </div>
+    <ol>
+      <li>Transformez votre <strong>Exercice 5</strong> en une fonction <code>void afficherCouleur(int chiffre)</code> qui affiche le nom de la couleur correspondant à un chiffre de <code>0</code> à <code>9</code> (sans retour à la ligne).</li>
+      <li>Écrire un programme qui demande à l'utilisateur de saisir une valeur de résistance (supérieure ou égale à <code>10</code> &Omega;) et affiche les 3 bagues correspondantes en appelant <code>afficherCouleur()</code> :</li>
+    </ol>
+    <div class="terminal-label">Exemple — Valeur exacte</div>
+<pre class="terminal">Valeur de la resistance : 14000
+Couleur des bagues : marron - jaune - orange</pre>
+    <ol start="3">
+      <li>Complétez le programme pour qu'il détecte si la valeur exacte n'est pas codable sur 3 bagues (ex. <code>12345</code>) et propose la <strong>valeur la plus proche</strong> :</li>
+    </ol>
+    <div class="terminal-label">Exemple — Valeur non réalisable</div>
+<pre class="terminal">Valeur de la resistance : 12345
+Cette resistance n'est pas realisable
+Voici la valeur la plus proche : 12000 Ohms (marron - rouge - orange)</pre>
+  </article>
+
+  <footer>
+    BTS CIEL 1<sup>re</sup> Année &bull; TP Initiation au Langage C (3h) &bull; Synthèse TP1–TP3
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'tp_init_c_bts_ciel_progress_v1';
+    const checks = document.querySelectorAll('.ex-check');
+    const coreIds = ['ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8','ex9'];
+
+    function loadProgress() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+      checks.forEach(cb => {
+        cb.checked = !!saved[cb.dataset.id];
+        updateCardStyle(cb);
+      });
+      updateBar();
+    }
+
+    function saveProgress() {
+      const data = {};
+      checks.forEach(cb => { data[cb.dataset.id] = cb.checked; });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    function updateCardStyle(cb) {
+      const card = cb.closest('.exercise-card');
+      if (card) card.classList.toggle('done', cb.checked);
+    }
+
+    function updateBar() {
+      let count = 0;
+      checks.forEach(cb => {
+        if (coreIds.includes(cb.dataset.id) && cb.checked) count++;
+      });
+      const pct = Math.round((count / coreIds.length) * 100);
+      document.getElementById('progress-text').textContent = `${count} / ${coreIds.length} exercices`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    function resetProgress() {
+      checks.forEach(cb => { cb.checked = false; updateCardStyle(cb); });
+      saveProgress();
+      updateBar();
+    }
+
+    checks.forEach(cb => {
+      cb.addEventListener('change', () => {
+        updateCardStyle(cb);
+        saveProgress();
+        updateBar();
+      });
+    });
+
+    loadProgress();
+  </script>
+</body>
+</html>
