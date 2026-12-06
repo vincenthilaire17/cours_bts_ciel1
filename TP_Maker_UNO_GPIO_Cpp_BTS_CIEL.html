@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TP Cytron Maker UNO — Entrées/Sorties &amp; C++ (Arduino IDE 2) — BTS CIEL 1 (2×3h)</title>
+  <style>
+    :root {
+      --primary: #0b3c5d;
+      --secondary: #00979d;
+      --secondary-dark: #006468;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --accent: #d97706;
+      --accent-bg: #fffbeb;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg-page); color: var(--text-main); }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 20px 64px 20px;
+    }
+
+    @page { margin: 1.2cm; size: A4; }
+    @media print {
+      body { max-width: 100%; padding: 0; font-size: 9.5pt; background: #fff; color: #000; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: avoid; }
+      pre, table, .svg-box, .callout, .fig-grid { page-break-inside: avoid; }
+      h1, h2, h3 { page-break-after: avoid; }
+    }
+
+    /* Barre supérieure collante */
+    .top-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      font-weight: 700; color: var(--primary); text-decoration: none; font-size: 9pt;
+      padding: 5px 10px; border-radius: 6px; background: #f1f5f9; border: 1px solid var(--border);
+    }
+    .back-link:hover { background: #e2e8f0; }
+    .progress-wrap { display: flex; align-items: center; gap: 8px; font-size: 9pt; font-weight: 600; color: #334155; }
+    .progress-track { width: 130px; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--purple), var(--secondary)); transition: width 0.25s ease; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+      border: none; border-radius: 6px; padding: 6px 12px; font-size: 8.8pt; font-weight: 700;
+      text-decoration: none; color: #fff; background: var(--primary);
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-teal { background: var(--secondary); }
+    .btn-purple { background: var(--purple); }
+
+    /* En-tête héro */
+    .hero {
+      background: linear-gradient(135deg, #0b3c5d 0%, #3b1d7a 55%, #007d82 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(11,60,93,0.16);
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 8.5pt; font-weight: 700; background: rgba(255,255,255,0.18); color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .hero h1 { margin: 0 0 8px 0; font-size: 1.65rem; line-height: 1.22; }
+    .hero p { margin: 0; color: #e2e8f0; font-size: 0.98rem; }
+    .hero-img {
+      width: 100%; max-height: 300px; object-fit: cover;
+      border-radius: 10px; margin-top: 16px; border: 2px solid rgba(255,255,255,0.25);
+      background: #fff;
+    }
+
+    /* Bandeau de séance */
+    .session-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      background: linear-gradient(90deg, var(--primary), var(--purple));
+      color: #fff; padding: 11px 18px; border-radius: 10px; margin: 28px 0 14px 0;
+    }
+    .session-banner.s2 { background: linear-gradient(90deg, #006468, #0b3c5d); }
+    .session-banner h2 { margin: 0; font-size: 1.18rem; color: #fff; border: none; padding: 0; }
+    .session-time { font-size: 0.88rem; font-weight: 700; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 999px; }
+
+    /* Cartes d'étapes */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.12rem;
+      color: var(--primary);
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      border-bottom: 2px solid #e2e8f0; padding-bottom: 7px;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--purple); color: #fff; font-size: 0.9rem; font-weight: 800; flex-shrink: 0;
+    }
+    .step-num.s2 { background: var(--secondary); }
+    .time-pill {
+      margin-left: auto; font-size: 0.8rem; font-weight: 700;
+      background: var(--accent-bg); color: #92400e; border: 1px solid #fcd34d;
+      padding: 2px 9px; border-radius: 999px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--secondary);
+      background: #f0fdfa;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 0.93rem;
+    }
+    .callout.docs {
+      border-left-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .callout.warn {
+      border-left-color: var(--red);
+      background: var(--red-bg);
+    }
+    .callout.purple {
+      border-left-color: var(--purple);
+      background: var(--purple-bg);
+    }
+    .callout strong.label { display: inline-block; margin-bottom: 2px; }
+
+    /* Grilles & Figures */
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    figure {
+      margin: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 10px; text-align: center;
+    }
+    figure img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+    figcaption { font-size: 0.84rem; color: var(--text-muted); margin-top: 7px; }
+
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .svg-box svg { max-width: 100%; height: auto; }
+    .svg-caption { font-size: 0.84rem; color: var(--text-muted); margin-top: 6px; }
+
+    /* Tableaux */
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+    th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Code */
+    code {
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      background: #f1f5f9; color: #0f172a;
+      padding: 1px 5px; border-radius: 4px; font-size: 0.88em;
+    }
+    pre {
+      background: #0f172a; color: #e2e8f0;
+      padding: 13px 15px; border-radius: 9px; overflow-x: auto;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 0.85rem; line-height: 1.48; margin: 10px 0;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .cm { color: #94a3b8; font-style: italic; }
+    .todo { color: #fbbf24; font-weight: 700; }
+    .kw { color: #38bdf8; font-weight: 600; }
+    .fn { color: #a78bfa; }
+    .num { color: #34d399; }
+    .str { color: #fb7185; }
+
+    /* Checklist interactive */
+    .check-row {
+      display: flex; align-items: flex-start; gap: 9px;
+      margin: 7px 0; padding: 6px 10px; border-radius: 7px; background: #f8fafc;
+      border: 1px solid #e2e8f0; cursor: pointer; font-size: 0.92rem;
+    }
+    .check-row:hover { background: #f1f5f9; }
+    .check-row input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--secondary); cursor: pointer; }
+    .check-row.done { background: var(--green-bg); border-color: #bbf7d0; text-decoration: line-through; color: #475569; }
+
+    ul.compact { margin: 6px 0 8px 0; padding-left: 20px; }
+    ul.compact li { margin: 4px 0; }
+    a { color: #0369a1; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+
+    .res-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .res-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
+      background: #f1f5f9; color: var(--primary); border: 1px solid #cbd5e1; text-decoration: none;
+    }
+    .res-pill:hover { background: #e0f2fe; border-color: #38bdf8; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Barre supérieure -->
+  <div class="top-bar no-print">
+    <div class="top-left">
+      <a class="back-link" href="index.html">← Accueil BTS CIEL</a>
+      <div class="progress-wrap">
+        <span>Avancement :</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText">0%</span>
+      </div>
+    </div>
+    <div class="top-left">
+      <a class="btn btn-teal" href="https://docs.arduino.cc/programming/" target="_blank" rel="noopener">📘 Docs C++ Arduino</a>
+      <a class="btn btn-purple" href="images/maker_uno_schematic_v1_2.pdf" target="_blank" rel="noopener">📄 Datasheet Maker UNO</a>
+      <button class="btn" onclick="window.print()">🖨️ Imprimer / PDF</button>
+    </div>
+  </div>
+
+  <!-- En-tête Héro -->
+  <header class="hero">
+    <div class="hero-badges">
+      <span class="badge">BTS CIEL — 1re Année</span>
+      <span class="badge">Durée : 2 × 3h00 (6h)</span>
+      <span class="badge">Cytron Maker UNO (ATmega328P)</span>
+      <span class="badge">C++ • Arduino IDE 2 &amp; Cloud</span>
+    </div>
+    <h1>Entrées/Sorties Microcontrôleur en C++ sur Cytron Maker UNO</h1>
+    <p>Passer du MicroPython (Raspberry Pi Pico) au C++ embarqué : GPIO, <code>INPUT_PULLUP</code> / Pull-Down, entrées analogiques, <strong>Serial Plotter</strong>, <strong>PWM + transistor 2N2222</strong>, capteurs et <strong>Machine à États Finis</strong>.</p>
+    <img class="hero-img" src="images/illus_maker_uno_lab.jpg" alt="Illustration du banc de TP Cytron Maker UNO, breadboard, capteurs et Serial Plotter" />
+  </header>
+
+  <!-- Bloc Matériel, Ressources & Consignes -->
+  <section class="card">
+    <h3>📦 Matériel, Ressources &amp; Compte Rendu</h3>
+    <div class="fig-grid">
+      <div>
+        <ul class="compact">
+          <li><strong>Carte :</strong> Cytron <strong>Maker UNO</strong> (compatible Arduino UNO Rev3, 5 V, LEDs indicateurs D2–D13, bouton programmable, buzzer).</li>
+          <li><strong>Breadboard &amp; composants :</strong> boutons poussoirs, résistances (220 Ω, 1 kΩ, 10 kΩ), LEDs, potentiomètre, transistors NPN <strong>2N2222</strong>.</li>
+          <li><strong>Capteurs :</strong> <a href="https://www.kubii.com/fr/kits-de-composants/2032-kit-de-37-capteurs-pour-arduino-kubii-3272496008922.html" target="_blank" rel="noopener">Kit 37 capteurs Kubii</a> (photorésistance LDR, joystick, capteur son/obstacle, LED RGB...).</li>
+        </ul>
+        <div class="callout docs">
+          <strong class="label">📝 Compte rendu (Google Classroom)</strong><br>
+          Toutes vos réponses, extraits de code commentés et captures d'écran (Cloud Sketch, Serial Plotter, montage) sont à consigner au fil du TP dans le <strong>Document Réponse du Classroom</strong>.
+        </div>
+        <div class="res-pills">
+          <a class="res-pill" href="https://docs.arduino.cc/programming/" target="_blank" rel="noopener">📘 Référence C++ Arduino</a>
+          <a class="res-pill" href="https://docs.arduino.cc/hardware/uno-rev3/#tutorials" target="_blank" rel="noopener">🛠️ Tutoriels UNO Rev3</a>
+          <a class="res-pill" href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter/" target="_blank" rel="noopener">📈 Guide Serial Plotter</a>
+          <a class="res-pill" href="images/maker_uno_schematic_v1_2.pdf" target="_blank" rel="noopener">⚡ Schéma Maker UNO (PDF)</a>
+        </div>
+      </div>
+      <figure>
+        <img src="images/maker_uno_presentation.jpg" alt="Présentation des éléments intégrés sur la carte Cytron Maker UNO" />
+        <figcaption>Carte Cytron Maker UNO : LEDs indicateurs (L2–L13), bouton programmable et buzzer piézo.</figcaption>
+      </figure>
+    </div>
+
+    <!-- Mémo Express MicroPython -> C++ -->
+    <table>
+      <thead>
+        <tr>
+          <th>Fonction</th>
+          <th>MicroPython (Pico — vu)</th>
+          <th>C++ Arduino (Maker UNO — 5 V)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Configurer une broche</td><td><code>Pin(13, Pin.OUT)</code> / <code>Pin.PULL_UP</code></td><td><code>pinMode(13, OUTPUT);</code> / <code>pinMode(2, INPUT_PULLUP);</code></td></tr>
+        <tr><td>Lire / Écrire numérique</td><td><code>p.value()</code> / <code>p.value(1)</code></td><td><code>digitalRead(2)</code> / <code>digitalWrite(13, HIGH);</code></td></tr>
+        <tr><td>Lire une tension (CAN)</td><td><code>adc.read_u16()</code> (0–65535)</td><td><code>analogRead(A0)</code> (<strong>10 bits : 0 à 1023</strong>)</td></tr>
+        <tr><td>Sortie PWM</td><td><code>pwm.duty_u16(...)</code></td><td><code>analogWrite(9, val);</code> (<strong>8 bits : 0 à 255</strong>, broches <code>~</code>)</td></tr>
+        <tr><td>Temporisation / Affichage</td><td><code>sleep_ms(500)</code> / <code>print(x)</code></td><td><code>delay(500);</code> / <code>Serial.println(x);</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SÉANCE 1 -->
+  <!-- ===================================================================== -->
+  <div class="session-banner">
+    <h2>SÉANCE 1 — Arduino Cloud, Datasheet, GPIO Numériques, Boucles &amp; Fonctions</h2>
+    <span class="session-time">⏱️ 3h00</span>
+  </div>
+
+  <!-- ÉTAPE 1 -->
+  <section class="card">
+    <h3><span class="step-num">1</span> Compte Arduino Cloud (<code>@palissy.fr</code>) &amp; New Cloud Sketch <span class="time-pill">25 min</span></h3>
+    <div class="fig-grid">
+      <div>
+        <p>Vos programmes seront sauvegardés dans le cloud pour les retrouver sur n'importe quel poste :</p>
+        <ol class="compact">
+          <li>Créer un compte sur <a href="https://cloud.arduino.cc/" target="_blank" rel="noopener">cloud.arduino.cc</a> avec votre adresse <strong><code>@palissy.fr</code></strong>.</li>
+          <li>Ouvrir <strong>Arduino IDE 2</strong> installé sur le PC, cliquer sur l'icône <strong>Sketchbook</strong> (colonne de gauche) puis sur l'onglet <strong>Cloud</strong> et vous connecter.</li>
+          <li>Cliquer sur <strong><code>NEW CLOUD SKETCH</code></strong> en bas de la fenêtre pour créer votre premier programme : <code>TP_MakerUNO_S1_Blink</code>.</li>
+          <li>Brancher la Maker UNO en micro-USB et sélectionner la carte <strong>Arduino Uno</strong> + le port COM correspondant.</li>
+        </ol>
+        <label class="check-row"><input type="checkbox" data-id="s1_e1"> <span><strong>Docs Classroom (Q1) :</strong> Coller une capture d'écran de l'IDE connecté affichant votre premier Cloud Sketch.</span></label>
+      </div>
+      <figure>
+        <img src="images/arduino_ide2_new_cloud_sketch.jpg" alt="Création d'un New Cloud Sketch dans Arduino IDE 2" />
+        <figcaption>Arduino IDE 2.1+ : créer un sketch cloud directement depuis l'onglet Cloud du Sketchbook.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 2 -->
+  <section class="card">
+    <h3><span class="step-num">2</span> Datasheet Maker UNO, Blink &amp; Boucles <code>for</code> sur LEDs indicateurs <span class="time-pill">55 min</span></h3>
+
+    <p><strong>A. Analyse du schéma électrique (Datasheet)</strong> — Ouvrir le <a href="images/maker_uno_schematic_v1_2.pdf" target="_blank" rel="noopener">schéma Maker UNO Rev 1.2 (PDF)</a> (aperçu ci-dessous) et répondre dans le <strong>Docs Classroom</strong> :</p>
+    <figure style="margin-bottom:12px;">
+      <a href="images/maker_uno_schematic_v1_2.pdf" target="_blank" rel="noopener">
+        <img src="images/maker_uno_schematic_v1_2.png" alt="Schéma électrique Cytron Maker UNO Rev 1.2" style="max-height:290px;" />
+      </a>
+      <figcaption>Schéma électrique Maker UNO Rev 1.2 (cliquer pour ouvrir le PDF en haute résolution).</figcaption>
+    </figure>
+    <label class="check-row"><input type="checkbox" data-id="s1_e2a"> <span><strong>Docs Classroom (Q2) :</strong> Sur quelle broche est câblé le bouton programmable <code>S3</code> ? Est-il relié au <code>GND</code> ou au <code>VCC</code> ? Quelle est la valeur de <code>R9</code> ? Quel mode <code>pinMode()</code> faut-il donc utiliser ?</span></label>
+    <label class="check-row"><input type="checkbox" data-id="s1_e2b"> <span><strong>Docs Classroom (Q3) :</strong> Sur quelles broches sont reliées les LEDs indicateurs (<code>L2</code> à <code>L13</code>) ? Sur quelle broche est relié le buzzer <code>LS1</code> ?</span></label>
+
+    <p style="margin-top:14px;"><strong>B. Clignotement (<em>Blink</em>) &amp; Chenillard à boucle <code>for</code> + Fonction</strong> — S'appuyer sur <a href="https://docs.arduino.cc/programming/" target="_blank" rel="noopener">docs.arduino.cc/programming</a>.</p>
+
+    <!-- SVG Boucle for sur LEDs Maker UNO -->
+    <div class="svg-box">
+      <svg viewBox="0 0 760 155" width="740" aria-label="Boucle for sur les LEDs indicateurs de la Maker UNO">
+        <rect x="10" y="10" width="740" height="135" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="30" y="34" font-size="13" font-weight="700" fill="#0b3c5d">Boucle for (int i = 3; i &lt;= 13; i++) → Pilotage séquentiel des LEDs intégrées (L3 à L13)</text>
+        <!-- Bandeau violet Maker UNO -->
+        <rect x="30" y="50" width="700" height="54" rx="8" fill="#4c1d95"/>
+        <text x="44" y="81" font-size="11" font-weight="700" fill="#ddd6fe">D2 (S3)</text>
+        <circle cx="96" cy="77" r="9" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+        <!-- LEDs L3..L13 -->
+        <g font-size="10" font-weight="700" text-anchor="middle">
+          <circle cx="150" cy="77" r="10" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/><text x="150" y="61" fill="#e0f2fe">L3</text>
+          <circle cx="205" cy="77" r="10" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/><text x="205" y="61" fill="#e0f2fe">L4</text>
+          <circle cx="260" cy="77" r="10" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/><text x="260" y="61" fill="#e0f2fe">L5</text>
+          <circle cx="315" cy="77" r="10" fill="#fbbf24" stroke="#fef3c7" stroke-width="3"/><text x="315" y="61" fill="#fde68a">L6 (i=6)</text>
+          <circle cx="370" cy="77" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><text x="370" y="61" fill="#cbd5e1">L7</text>
+          <circle cx="425" cy="77" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><text x="425" y="61" fill="#cbd5e1">L8</text>
+          <circle cx="480" cy="77" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><text x="480" y="61" fill="#cbd5e1">L9</text>
+          <circle cx="535" cy="77" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><text x="535" y="61" fill="#cbd5e1">L10</text>
+          <circle cx="590" cy="77" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><text x="590" y="61" fill="#cbd5e1">L11</text>
+          <circle cx="645" cy="77" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><text x="645" y="61" fill="#cbd5e1">L12</text>
+          <circle cx="700" cy="77" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><text x="700" y="61" fill="#cbd5e1">L13</text>
+        </g>
+        <!-- Flèche sens -->
+        <line x1="150" y1="122" x2="690" y2="122" stroke="#00979d" stroke-width="2.5" stroke-dasharray="6,4"/>
+        <polygon points="695,122 685,116 685,128" fill="#00979d"/>
+        <text x="420" y="138" font-size="11" font-weight="600" fill="#006468" text-anchor="middle">Sens aller (i++) puis sens retour (i--) — D2 est réservée au bouton S3</text>
+      </svg>
+    </div>
+
+    <p>Créer un Cloud Sketch <code>TP_MakerUNO_S1_Chenillard</code> à partir du code partiel ci-dessous :</p>
+<pre><code><span class="kw">const int</span> LED_DEBUT = <span class="num">3</span>;  <span class="todo">// TODO 1 : Commenter le rôle de "const int"</span>
+<span class="kw">const int</span> LED_FIN   = <span class="num">13</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="cm">// Configuration des 11 LEDs indicateurs en sortie via une boucle for</span>
+  <span class="kw">for</span> (<span class="kw">int</span> i = LED_DEBUT; i &lt;= LED_FIN; i++) {
+    <span class="fn">pinMode</span>(i, OUTPUT);  <span class="todo">// TODO 2 : Commenter cette ligne</span>
+  }
+}
+
+<span class="cm">// Fonction réalisant un aller-retour lumineux</span>
+<span class="kw">void</span> <span class="fn">chenillard</span>(<span class="kw">int</span> delaiMs) {
+  <span class="kw">for</span> (<span class="kw">int</span> i = LED_DEBUT; i &lt;= LED_FIN; i++) {
+    <span class="fn">digitalWrite</span>(i, HIGH);
+    <span class="fn">delay</span>(delaiMs);
+    <span class="fn">digitalWrite</span>(i, LOW);
+  }
+  <span class="todo">// TODO 3 : Ajouter la seconde boucle for pour le retour (de LED_FIN à LED_DEBUT)</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="fn">chenillard</span>(<span class="num">80</span>); <span class="todo">// TODO 4 : Commenter ce que représente le paramètre 80</span>
+}</code></pre>
+
+    <div class="callout purple">
+      <strong>💡 Astuce Maker UNO :</strong> Si le buzzer bipe quand <code>L8</code> s'allume, basculez le petit interrupteur <strong>Slide Switch</strong> (en haut à gauche de la carte) sur <em>Mute</em>.
+    </div>
+    <label class="check-row"><input type="checkbox" data-id="s1_e2c"> <span><strong>Docs Classroom (Q4) :</strong> Coller votre code complet et commenté, et expliquer en 2 lignes l'intérêt de la boucle <code>for</code> et de la fonction <code>chenillard()</code>.</span></label>
+  </section>
+
+  <!-- ÉTAPE 3 -->
+  <section class="card">
+    <h3><span class="step-num">3</span> Boutons <code>INPUT_PULLUP</code> vs Pull-Down, <code>if/else</code>, <code>while</code> &amp; <code>do...while</code> <span class="time-pill">1h15</span></h3>
+
+    <p><strong>Objectif :</strong> Comparer les deux façons de câbler un bouton poussoir (voir tutoriel <em>Button</em> &amp; <em>DigitalInputPullup</em>) et pratiquer les structures conditionnelles et boucles.</p>
+
+    <!-- SVG Pull-Up vs Pull-Down -->
+    <div class="svg-box">
+      <svg viewBox="0 0 760 215" width="740" aria-label="Comparaison câblage INPUT_PULLUP et Pull-Down externe">
+        <!-- Gauche : INPUT_PULLUP -->
+        <rect x="10" y="10" width="355" height="195" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+        <text x="188" y="32" font-size="13" font-weight="700" fill="#5b21b6" text-anchor="middle">1. INPUT_PULLUP interne (Bouton S3 sur D2)</text>
+        <!-- MCU interne -->
+        <rect x="30" y="48" width="125" height="115" rx="6" fill="#fff" stroke="#7c3aed" stroke-dasharray="4,3"/>
+        <text x="92" y="64" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">Interne ATmega328P</text>
+        <text x="92" y="80" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">+5V</text>
+        <line x1="92" y1="84" x2="92" y2="96" stroke="#dc2626" stroke-width="2"/>
+        <rect x="83" y="96" width="18" height="32" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+        <text x="58" y="116" font-size="9.5" fill="#78350f">R_pu</text>
+        <line x1="92" y1="128" x2="92" y2="145" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="92" cy="145" r="3.5" fill="#1e293b"/>
+        <line x1="92" y1="145" x2="185" y2="145" stroke="#1e293b" stroke-width="2"/>
+        <rect x="142" y="135" width="28" height="18" rx="3" fill="#6d28d9"/>
+        <text x="156" y="148" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">D2</text>
+        <!-- R9 + S3 externe -->
+        <rect x="185" y="138" width="32" height="14" fill="#e2e8f0" stroke="#475569"/>
+        <text x="201" y="133" font-size="9.5" fill="#334155" text-anchor="middle">R9 1kΩ</text>
+        <line x1="217" y1="145" x2="245" y2="145" stroke="#1e293b" stroke-width="2"/>
+        <line x1="245" y1="145" x2="245" y2="122" stroke="#1e293b" stroke-width="2"/>
+        <line x1="245" y1="122" x2="262" y2="105" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="245" cy="122" r="3" fill="#0f172a"/>
+        <circle cx="245" cy="100" r="3" fill="#0f172a"/>
+        <text x="275" y="116" font-size="10.5" font-weight="700" fill="#5b21b6">S3</text>
+        <line x1="245" y1="100" x2="245" y2="85" stroke="#1e293b" stroke-width="2"/>
+        <!-- GND -->
+        <line x1="233" y1="85" x2="257" y2="85" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="237" y1="90" x2="253" y2="90" stroke="#1e293b" stroke-width="2"/>
+        <text x="245" y="77" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">GND</text>
+        <!-- Légende logique -->
+        <text x="188" y="182" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">Repos = HIGH (1)  |  Appuyé = LOW (0)</text>
+        <text x="188" y="196" font-size="9.5" fill="#64748b" text-anchor="middle">Logique inversée (active à l'état BAS)</text>
+
+        <!-- Droite : PULL-DOWN externe -->
+        <rect x="395" y="10" width="355" height="195" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+        <text x="572" y="32" font-size="13" font-weight="700" fill="#006468" text-anchor="middle">2. INPUT + Pull-Down externe (Breadboard sur D4)</text>
+        <!-- +5V -> Bouton -> D4 -> R 10k -> GND -->
+        <text x="480" y="60" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">+5V</text>
+        <line x1="480" y1="65" x2="480" y2="82" stroke="#dc2626" stroke-width="2"/>
+        <circle cx="480" cy="82" r="3" fill="#0f172a"/>
+        <line x1="480" y1="82" x2="498" y2="98" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="480" cy="104" r="3" fill="#0f172a"/>
+        <text x="515" y="95" font-size="10.5" font-weight="700" fill="#006468">BP ext.</text>
+        <line x1="480" y1="104" x2="480" y2="122" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="480" cy="116" r="3.5" fill="#1e293b"/>
+        <!-- Vers D4 -->
+        <line x1="480" y1="116" x2="625" y2="116" stroke="#00979d" stroke-width="2.2"/>
+        <rect x="625" y="105" width="38" height="22" rx="4" fill="#00979d"/>
+        <text x="644" y="120" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">D4</text>
+        <!-- Résistance 10k vers GND -->
+        <rect x="471" y="122" width="18" height="32" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+        <text x="516" y="142" font-size="10" font-weight="700" fill="#78350f">10 kΩ</text>
+        <line x1="480" y1="154" x2="480" y2="164" stroke="#1e293b" stroke-width="2"/>
+        <line x1="468" y1="164" x2="492" y2="164" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="473" y1="169" x2="487" y2="169" stroke="#1e293b" stroke-width="2"/>
+        <text x="452" y="168" font-size="9.5" font-weight="700" fill="#334155">GND</text>
+        <!-- Légende logique -->
+        <text x="572" y="182" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">Repos = LOW (0)  |  Appuyé = HIGH (1)</text>
+        <text x="572" y="196" font-size="9.5" fill="#64748b" text-anchor="middle">Logique directe (active à l'état HAUT)</text>
+      </svg>
+    </div>
+
+    <p><strong>Montage breadboard :</strong> Câbler un bouton poussoir externe en <strong>Pull-Down (10 kΩ)</strong> sur <code>D4</code>, et une LED externe (avec sa résistance de 220 Ω ou 330 Ω) sur <code>D5</code>.</p>
+
+    <p><strong>Programme (Cloud Sketch <code>TP_MakerUNO_S1_Boutons</code>) :</strong> Compléter et commenter le code partiel ci-dessous pour tester <code>if / else</code>, <code>while</code> et <code>do ... while</code>.</p>
+<pre><code><span class="kw">const int</span> BTN_CARTE = <span class="num">2</span>;  <span class="cm">// S3 embarqué (INPUT_PULLUP)</span>
+<span class="kw">const int</span> BTN_EXT   = <span class="num">4</span>;  <span class="cm">// Bouton breadboard (Pull-Down 10 kΩ)</span>
+<span class="kw">const int</span> LED_EXT   = <span class="num">5</span>;
+<span class="kw">const int</span> LED_INFO  = <span class="num">13</span>;
+
+<span class="kw">void</span> <span class="fn">attenteValidation</span>() {
+  <span class="cm">// Clignote AU MOINS UNE FOIS tant que BTN_EXT n'est pas appuyé</span>
+  <span class="kw">do</span> {
+    <span class="fn">digitalWrite</span>(LED_EXT, HIGH); <span class="fn">delay</span>(<span class="num">150</span>);
+    <span class="fn">digitalWrite</span>(LED_EXT, LOW);  <span class="fn">delay</span>(<span class="num">150</span>);
+  } <span class="kw">while</span> (<span class="todo">/* TODO 1 : condition d'attente sur BTN_EXT */</span>);
+}
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">Serial.begin</span>(<span class="num">9600</span>);
+  <span class="fn">pinMode</span>(BTN_CARTE, INPUT_PULLUP); <span class="todo">// TODO 2 : Commenter</span>
+  <span class="fn">pinMode</span>(BTN_EXT,   INPUT);        <span class="todo">// TODO 3 : Commenter</span>
+  <span class="fn">pinMode</span>(LED_EXT,   OUTPUT);
+  <span class="fn">pinMode</span>(LED_INFO,  OUTPUT);
+  <span class="fn">Serial.println</span>(<span class="str">"Appuyez sur le bouton externe pour demarrer..."</span>);
+  <span class="fn">attenteValidation</span>();
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">bool</span> appuiCarte = (<span class="fn">digitalRead</span>(BTN_CARTE) == LOW);
+  <span class="kw">bool</span> appuiExt   = (<span class="fn">digitalRead</span>(BTN_EXT)   == HIGH);
+
+  <span class="cm">// 1) Boucle while : tant que S3 est maintenu, clignoter vite L13 et compter</span>
+  <span class="kw">int</span> compteur = <span class="num">0</span>;
+  <span class="kw">while</span> (<span class="fn">digitalRead</span>(BTN_CARTE) == LOW) {
+    <span class="fn">digitalWrite</span>(LED_INFO, !digitalRead(LED_INFO));
+    compteur++;
+    <span class="fn">Serial.println</span>(compteur);
+    <span class="fn">delay</span>(<span class="num">100</span>);
+  }
+
+  <span class="cm">// 2) Test if / else if / else sur l'état des boutons</span>
+  <span class="kw">if</span> (appuiExt) {
+    <span class="fn">digitalWrite</span>(LED_EXT, HIGH);
+  } <span class="kw">else</span> {
+    <span class="todo">// TODO 4 : Éteindre LED_EXT et LED_INFO</span>
+  }
+}</code></pre>
+
+    <label class="check-row"><input type="checkbox" data-id="s1_e3a"> <span><strong>Docs Classroom (Q5) :</strong> Compléter un tableau comparatif <code>INPUT_PULLUP</code> vs <code>Pull-Down</code> (état repos, état appuyé, composants nécessaires).</span></label>
+    <label class="check-row"><input type="checkbox" data-id="s1_e3b"> <span><strong>Docs Classroom (Q6) :</strong> Expliquer la différence entre <code>while</code> et <code>do ... while</code> à partir de la fonction <code>attenteValidation()</code>.</span></label>
+  </section>
+
+  <!-- ÉTAPE 4 (Mini-défi S1) -->
+  <section class="card">
+    <h3><span class="step-num">4</span> Défi Fin de Séance 1 — Bargraphe à Fonction <span class="time-pill">30 min</span></h3>
+    <p>Écrire une fonction <code>void afficherBargraphe(int nbLeds)</code> qui allume les <code>nbLeds</code> premières LEDs (de <code>L3</code> à <code>L13</code>) et éteint les autres grâce à une boucle <code>for</code> + un test <code>if / else</code>.</p>
+    <ul class="compact">
+      <li>Chaque appui sur <code>S3</code> incrémente un niveau de <code>0</code> à <code>11</code> (retour à 0 après 11).</li>
+      <li>Sauvegarder le sketch dans votre Arduino Cloud sous le nom <code>TP_MakerUNO_S1_Bargraphe</code>.</li>
+    </ul>
+    <label class="check-row"><input type="checkbox" data-id="s1_e4"> <span><strong>Docs Classroom (Q7) :</strong> Coller le code de votre fonction <code>afficherBargraphe()</code>.</span></label>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SÉANCE 2 -->
+  <!-- ===================================================================== -->
+  <div class="session-banner s2">
+    <h2>SÉANCE 2 — Analogique, Serial Plotter, PWM + Transistor 2N2222 &amp; Machine à États</h2>
+    <span class="session-time">⏱️ 3h00</span>
+  </div>
+
+  <!-- ÉTAPE 5 -->
+  <section class="card">
+    <h3><span class="step-num s2">5</span> Entrées Analogiques (Potentiomètre + Kit 37 Capteurs) &amp; Serial Plotter <span class="time-pill">45 min</span></h3>
+
+    <div class="fig-grid">
+      <div>
+        <p><strong>Objectifs :</strong></p>
+        <ul class="compact">
+          <li>Câbler un <strong>potentiomètre</strong> sur <code>A0</code> (extrêmes sur <code>5V</code> et <code>GND</code>, curseur sur <code>A0</code>).</li>
+          <li>Câbler un <strong>capteur analogique du kit 37 capteurs</strong> sur <code>A1</code> (ex. : module <strong>photorésistance LDR</strong>, thermistance ou joystick).</li>
+          <li>Visualiser les deux grandeurs en temps réel dans le <a href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter/" target="_blank" rel="noopener"><strong>Traceur Série (Serial Plotter)</strong></a> de l'IDE 2 (<em>Outils → Traceur série</em>).</li>
+          <li>Afficher en parallèle le niveau du potentiomètre sur les LEDs <code>L3..L13</code> grâce à <code>map()</code> et votre fonction <code>afficherBargraphe()</code>.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="images/kit_37_capteurs_kubii.png" alt="Kit de 37 capteurs Kubii pour Arduino" style="max-height:190px;" />
+        <figcaption>Kit 37 capteurs Kubii : repérer le module photorésistance (LDR) ou un capteur analogique 3 broches (<code>S</code>, <code>+</code>, <code>-</code>).</figcaption>
+      </figure>
+    </div>
+
+    <p><strong>Cloud Sketch <code>TP_MakerUNO_S2_AnalogPlotter</code> :</strong></p>
+<pre><code><span class="kw">const int</span> PIN_POT     = A0;
+<span class="kw">const int</span> PIN_CAPTEUR = A1;
+
+<span class="cm">// Convertit une mesure brute CAN (0..1023) en tension (0.0..5.0 V)</span>
+<span class="kw">float</span> <span class="fn">lireTension</span>(<span class="kw">int</span> broche) {
+  <span class="kw">int</span> brut = <span class="fn">analogRead</span>(broche); <span class="todo">// TODO 1 : Commenter la plage de valeurs de "brut"</span>
+  <span class="kw">return</span> brut * (<span class="num">5.0</span> / <span class="num">1023.0</span>);
+}
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">Serial.begin</span>(<span class="num">9600</span>); <span class="todo">// TODO 2 : Commenter le rôle de 9600</span>
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">3</span>; i &lt;= <span class="num">13</span>; i++) <span class="fn">pinMode</span>(i, OUTPUT);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">int</span> valPot     = <span class="fn">analogRead</span>(PIN_POT);
+  <span class="kw">int</span> valCapteur = <span class="fn">analogRead</span>(PIN_CAPTEUR);
+
+  <span class="cm">// Format compatible Serial Plotter IDE 2 : "Nom1:val1,Nom2:val2"</span>
+  <span class="fn">Serial.print</span>(<span class="str">"Potentiometre:"</span>); <span class="fn">Serial.print</span>(valPot);
+  <span class="fn">Serial.print</span>(<span class="str">","</span>);
+  <span class="fn">Serial.print</span>(<span class="str">"Capteur:"</span>);       <span class="fn">Serial.println</span>(valCapteur);
+
+  <span class="kw">int</span> nbLeds = <span class="fn">map</span>(valPot, <span class="num">0</span>, <span class="num">1023</span>, <span class="num">0</span>, <span class="num">11</span>); <span class="todo">// TODO 3 : Commenter map()</span>
+  <span class="todo">// TODO 4 : Appeler afficherBargraphe(nbLeds)</span>
+  <span class="fn">delay</span>(<span class="num">50</span>);
+}</code></pre>
+
+    <label class="check-row"><input type="checkbox" data-id="s2_e5"> <span><strong>Docs Classroom (Q8) :</strong> Coller une capture du <strong>Serial Plotter</strong> montrant les 2 courbes en action (tourner le potentiomètre et masquer/éclairer le capteur) + indiquer le capteur utilisé.</span></label>
+  </section>
+
+  <!-- ÉTAPE 6 -->
+  <section class="card">
+    <h3><span class="step-num s2">6</span> Signal PWM (<code>analogWrite</code>) &amp; Commande par Transistor NPN <code>2N2222</code> <span class="time-pill">45 min</span></h3>
+
+    <p><strong>Pourquoi un transistor ?</strong> Une broche de l'ATmega328P fournit au maximum ~20 mA. Le transistor NPN <strong><code>2N2222</code></strong> joue le rôle d'interrupteur électronique commandé en <strong>PWM</strong> (broches marquées <code>~</code> : 3, 5, 6, 9, 10, 11) pour piloter une charge plus gourmande (LED haute luminosité, bandeau, buzzer, moteur...).</p>
+
+    <!-- SVG PWM + Transistor 2N2222 -->
+    <div class="svg-box">
+      <svg viewBox="0 0 760 225" width="740" aria-label="Signal PWM et schéma de câblage transistor NPN 2N2222">
+        <!-- Gauche : Signal PWM -->
+        <rect x="10" y="10" width="335" height="205" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="177" y="32" font-size="13" font-weight="700" fill="#0b3c5d" text-anchor="middle">1. Signal PWM — analogWrite(9, val)</text>
+
+        <!-- 25% -->
+        <text x="24" y="64" font-size="10.5" font-weight="700" fill="#006468">25% (64)</text>
+        <polyline points="90,72 90,50 118,50 118,72 200,72 200,50 228,50 228,72 310,72" fill="none" stroke="#00979d" stroke-width="2.5"/>
+        <!-- 50% -->
+        <text x="24" y="114" font-size="10.5" font-weight="700" fill="#6d28d9">50% (128)</text>
+        <polyline points="90,122 90,100 145,100 145,122 200,122 200,100 255,100 255,122 310,122" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+        <!-- 75% -->
+        <text x="24" y="164" font-size="10.5" font-weight="700" fill="#d97706">75% (191)</text>
+        <polyline points="90,172 90,150 172,150 172,172 200,172 200,150 282,150 282,172 310,172" fill="none" stroke="#d97706" stroke-width="2.5"/>
+        <text x="177" y="198" font-size="10" fill="#475569" text-anchor="middle">Valeur 0 → 0 V (éteint)  |  Valeur 255 → 5 V (100%)</text>
+
+        <!-- Droite : Schéma 2N2222 -->
+        <rect x="365" y="10" width="385" height="205" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+        <text x="557" y="32" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">2. Étage de commutation NPN 2N2222</text>
+
+        <!-- Broche ~D9 -> RB 1k -> Base -->
+        <rect x="385" y="122" width="44" height="22" rx="4" fill="#00979d"/>
+        <text x="407" y="137" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">~D9</text>
+        <line x1="429" y1="133" x2="455" y2="133" stroke="#1e293b" stroke-width="2"/>
+        <rect x="455" y="126" width="42" height="14" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+        <text x="476" y="120" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="middle">R_B = 1 kΩ</text>
+        <line x1="497" y1="133" x2="538" y2="133" stroke="#1e293b" stroke-width="2"/>
+        <text x="525" y="127" font-size="10" font-weight="700" fill="#1e293b">B</text>
+
+        <!-- Symbole Transistor NPN -->
+        <circle cx="554" cy="133" r="21" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="544" y1="120" x2="544" y2="146" stroke="#1e293b" stroke-width="3"/>
+        <line x1="544" y1="126" x2="564" y2="112" stroke="#1e293b" stroke-width="2"/>
+        <line x1="544" y1="140" x2="564" y2="154" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="564,154 555,152 559,145" fill="#1e293b"/>
+        <text x="582" y="137" font-size="10.5" font-weight="700" fill="#92400e">2N2222</text>
+
+        <!-- Collecteur -> LED -> 220R -> +5V -->
+        <line x1="564" y1="112" x2="564" y2="96" stroke="#1e293b" stroke-width="2"/>
+        <text x="576" y="110" font-size="10" font-weight="700" fill="#1e293b">C</text>
+        <!-- LED -->
+        <polygon points="554,82 574,82 564,96" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+        <line x1="554" y1="96" x2="574" y2="96" stroke="#15803d" stroke-width="2"/>
+        <text x="598" y="92" font-size="9.5" font-weight="700" fill="#15803d">LED</text>
+        <line x1="564" y1="82" x2="564" y2="74" stroke="#1e293b" stroke-width="2"/>
+        <!-- R 220 -->
+        <rect x="556" y="52" width="16" height="22" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+        <text x="598" y="66" font-size="9.5" font-weight="700" fill="#78350f">220 Ω</text>
+        <line x1="564" y1="52" x2="564" y2="44" stroke="#dc2626" stroke-width="2"/>
+        <text x="564" y="42" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">+5V</text>
+
+        <!-- Émetteur -> GND -->
+        <line x1="564" y1="154" x2="564" y2="176" stroke="#1e293b" stroke-width="2"/>
+        <text x="576" y="166" font-size="10" font-weight="700" fill="#1e293b">E</text>
+        <line x1="552" y1="176" x2="576" y2="176" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="557" y1="181" x2="571" y2="181" stroke="#1e293b" stroke-width="2"/>
+        <text x="564" y="196" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">GND</text>
+
+        <!-- Brochage TO-92 -->
+        <rect x="640" y="62" width="96" height="120" rx="8" fill="#fff" stroke="#cbd5e1"/>
+        <text x="688" y="79" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">Boîtier TO-92</text>
+        <path d="M663,115 A25,20 0 0,1 713,115 Z" fill="#1e293b"/>
+        <rect x="663" y="115" width="50" height="8" fill="#334155"/>
+        <text x="688" y="110" font-size="8.5" fill="#fff" text-anchor="middle">Face plate</text>
+        <line x1="670" y1="123" x2="670" y2="152" stroke="#64748b" stroke-width="2.5"/>
+        <line x1="688" y1="123" x2="688" y2="152" stroke="#64748b" stroke-width="2.5"/>
+        <line x1="706" y1="123" x2="706" y2="152" stroke="#64748b" stroke-width="2.5"/>
+        <text x="670" y="167" font-size="10.5" font-weight="700" fill="#0b3c5d" text-anchor="middle">E</text>
+        <text x="688" y="167" font-size="10.5" font-weight="700" fill="#0b3c5d" text-anchor="middle">B</text>
+        <text x="706" y="167" font-size="10.5" font-weight="700" fill="#0b3c5d" text-anchor="middle">C</text>
+        <text x="688" y="178" font-size="8" fill="#64748b" text-anchor="middle">(vérifier réf.)</text>
+      </svg>
+    </div>
+
+    <div class="callout warn">
+      <strong>⚠️ Vérification brochage :</strong> Sur un <code>2N2222A</code> en boîtier TO-92 face plate devant soi, l'ordre est <strong>E–B–C</strong> (sur certains <code>P2N2222A</code> c'est C–B–E : vérifiez la référence gravée). Ne jamais relier la Base directement à la broche sans la résistance de <strong>1 kΩ</strong> !
+    </div>
+
+    <p><strong>Travail demandé (Cloud Sketch <code>TP_MakerUNO_S2_PWM</code>) :</strong></p>
+    <ol class="compact">
+      <li>Câbler l'étage à transistor <code>2N2222</code> sur la broche <code>~D9</code>.</li>
+      <li>Écrire une fonction <code>void rampePWM(int broche, int pasMs)</code> (inspirée du tutoriel <em>Fade</em>) qui fait varier la luminosité de 0 à 255 puis de 255 à 0 avec deux boucles <code>for</code>.</li>
+      <li>Piloter ensuite le PWM proportionnellement au potentiomètre <code>A0</code> (<code>map(valPot, 0, 1023, 0, 255)</code>).</li>
+    </ol>
+    <label class="check-row"><input type="checkbox" data-id="s2_e6"> <span><strong>Docs Classroom (Q9) :</strong> Quel est le rôle de <code>R_B</code> (1 kΩ) ? À quel pourcentage de rapport cyclique correspond <code>analogWrite(9, 128)</code> ?</span></label>
+  </section>
+
+  <!-- ÉTAPE 7 -->
+  <section class="card">
+    <h3><span class="step-num s2">7</span> Application Finale — Système Intelligent par Machine à États Finis (FSM) <span class="time-pill">1h30</span></h3>
+
+    <p><strong>Objectif :</strong> Assembler tout ce que vous avez vu dans une application propre structurée en <strong>Machine à États Finis</strong> : un <strong>Éclairage Intelligent (Maker-SmartLight)</strong> piloté par le bouton <code>S3</code> (<code>D2</code>), le potentiomètre (<code>A0</code>), le capteur analogique du kit 37 capteurs (<code>A1</code>), le transistor PWM <code>2N2222</code> (<code>~D9</code>) et les LEDs indicateurs (<code>L3..L13</code>).</p>
+
+    <!-- SVG Diagramme FSM -->
+    <div class="svg-box">
+      <svg viewBox="0 0 760 190" width="740" aria-label="Diagramme de la machine à états finis à 4 états">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b3c5d"/>
+          </marker>
+        </defs>
+        <!-- État 0 : VEILLE -->
+        <rect x="18" y="34" width="150" height="82" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+        <text x="93" y="57" font-size="12" font-weight="800" fill="#1e293b" text-anchor="middle">0 : VEILLE</text>
+        <text x="93" y="76" font-size="10" fill="#475569" text-anchor="middle">PWM (~D9) = 0</text>
+        <text x="93" y="92" font-size="10" fill="#475569" text-anchor="middle">LED L3 clignote</text>
+
+        <!-- État 1 : MANUEL -->
+        <rect x="208" y="34" width="155" height="82" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="285" y="57" font-size="12" font-weight="800" fill="#0369a1" text-anchor="middle">1 : MANUEL</text>
+        <text x="285" y="76" font-size="10" fill="#0c4a6e" text-anchor="middle">PWM = Potentiomètre</text>
+        <text x="285" y="92" font-size="10" fill="#0c4a6e" text-anchor="middle">Bargraphe L3..L13</text>
+
+        <!-- État 2 : AUTO -->
+        <rect x="403" y="34" width="155" height="82" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+        <text x="480" y="57" font-size="12" font-weight="800" fill="#15803d" text-anchor="middle">2 : AUTO (Capteur)</text>
+        <text x="480" y="76" font-size="10" fill="#14532d" text-anchor="middle">Seuil = Potentiomètre</text>
+        <text x="480" y="92" font-size="10" fill="#14532d" text-anchor="middle">PWM piloté par A1</text>
+
+        <!-- État 3 : TEST -->
+        <rect x="598" y="34" width="144" height="82" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="670" y="57" font-size="12" font-weight="800" fill="#6d28d9" text-anchor="middle">3 : TEST</text>
+        <text x="670" y="76" font-size="10" fill="#4c1d95" text-anchor="middle">Chenillard (for)</text>
+        <text x="670" y="92" font-size="10" fill="#4c1d95" text-anchor="middle">+ Rampe PWM</text>
+
+        <!-- Transitions -->
+        <line x1="168" y1="75" x2="205" y2="75" stroke="#0b3c5d" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="186" y="67" font-size="9.5" font-weight="700" fill="#0b3c5d" text-anchor="middle">S3</text>
+
+        <line x1="363" y1="75" x2="400" y2="75" stroke="#0b3c5d" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="381" y="67" font-size="9.5" font-weight="700" fill="#0b3c5d" text-anchor="middle">S3</text>
+
+        <line x1="558" y1="75" x2="595" y2="75" stroke="#0b3c5d" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="576" y="67" font-size="9.5" font-weight="700" fill="#0b3c5d" text-anchor="middle">S3</text>
+
+        <!-- Boucle retour 3 -> 0 -->
+        <path d="M 670 116 L 670 162 L 93 162 L 93 120" fill="none" stroke="#0b3c5d" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="381" y="155" font-size="10" font-weight="700" fill="#0b3c5d" text-anchor="middle">Appui bouton S3 (D2) → Retour VEILLE</text>
+      </svg>
+      <div class="svg-caption">Machine à États Finis (FSM) : chaque appui sur le bouton programmable S3 fait passer à l'état suivant.</div>
+    </div>
+
+    <p><strong>Squelette à compléter (Cloud Sketch <code>TP_MakerUNO_S2_FSM</code>) :</strong></p>
+<pre><code><span class="kw">const int</span> BTN_MODE    = <span class="num">2</span>;  <span class="cm">// S3 (INPUT_PULLUP)</span>
+<span class="kw">const int</span> PIN_PWM     = <span class="num">9</span>;  <span class="cm">// Base du 2N2222 (via 1 kΩ)</span>
+<span class="kw">const int</span> PIN_POT     = A0;
+<span class="kw">const int</span> PIN_CAPTEUR = A1;
+
+<span class="kw">enum</span> Etat { VEILLE, MANUEL, AUTO, TEST }; <span class="todo">// TODO 1 : Commenter "enum"</span>
+Etat etatCourant = VEILLE;
+<span class="kw">int</span>  dernierBouton = HIGH;
+
+<span class="kw">bool</span> <span class="fn">detecterAppui</span>() {
+  <span class="kw">int</span> lecture = <span class="fn">digitalRead</span>(BTN_MODE);
+  <span class="kw">bool</span> frontDescendant = (dernierBouton == HIGH &amp;&amp; lecture == LOW);
+  dernierBouton = lecture;
+  <span class="kw">if</span> (frontDescendant) <span class="fn">delay</span>(<span class="num">40</span>); <span class="cm">// Anti-rebond simple</span>
+  <span class="kw">return</span> frontDescendant;
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">int</span> valPot     = <span class="fn">analogRead</span>(PIN_POT);
+  <span class="kw">int</span> valCapteur = <span class="fn">analogRead</span>(PIN_CAPTEUR);
+  <span class="kw">int</span> pwmOut     = <span class="num">0</span>;
+
+  <span class="cm">// 1) Gestion des transitions sur appui S3</span>
+  <span class="kw">if</span> (<span class="fn">detecterAppui</span>()) {
+    etatCourant = (Etat)((etatCourant + <span class="num">1</span>) % <span class="num">4</span>); <span class="todo">// TODO 2 : Commenter cette ligne</span>
+  }
+
+  <span class="cm">// 2) Actions selon l'état courant</span>
+  <span class="kw">switch</span> (etatCourant) {
+    <span class="kw">case</span> VEILLE:
+      pwmOut = <span class="num">0</span>;
+      <span class="todo">// TODO 3 : Éteindre bargraphe et faire clignoter L3</span>
+      <span class="kw">break</span>;
+
+    <span class="kw">case</span> MANUEL:
+      pwmOut = <span class="fn">map</span>(valPot, <span class="num">0</span>, <span class="num">1023</span>, <span class="num">0</span>, <span class="num">255</span>);
+      <span class="todo">// TODO 4 : Afficher le bargraphe proportionnel sur L3..L13</span>
+      <span class="kw">break</span>;
+
+    <span class="kw">case</span> AUTO:
+      <span class="cm">// Si la mesure capteur passe sous le seuil (valPot), allumer la charge PWM</span>
+      <span class="kw">if</span> (valCapteur &lt; valPot) {
+        pwmOut = <span class="num">220</span>; <span class="cm">// Bonus : rendre pwmOut proportionnel à l'écart !</span>
+      } <span class="kw">else</span> {
+        pwmOut = <span class="num">0</span>;
+      }
+      <span class="kw">break</span>;
+
+    <span class="kw">case</span> TEST:
+      <span class="todo">// TODO 5 : Appeler chenillard() ou rampePWM()</span>
+      <span class="kw">break</span>;
+  }
+
+  <span class="fn">analogWrite</span>(PIN_PWM, pwmOut);
+
+  <span class="cm">// 3) Supervision sur Serial Plotter</span>
+  <span class="fn">Serial.print</span>(<span class="str">"Etat:"</span>);    <span class="fn">Serial.print</span>(etatCourant * <span class="num">100</span>);
+  <span class="fn">Serial.print</span>(<span class="str">",Capteur:"</span>);<span class="fn">Serial.print</span>(valCapteur);
+  <span class="fn">Serial.print</span>(<span class="str">",Seuil:"</span>);  <span class="fn">Serial.print</span>(valPot);
+  <span class="fn">Serial.print</span>(<span class="str">",PWM:"</span>);    <span class="fn">Serial.println</span>(pwmOut);
+  <span class="fn">delay</span>(<span class="num">40</span>);
+}</code></pre>
+
+    <div class="callout docs">
+      <strong class="label">🏁 Livrables finaux dans le Document Réponse (Google Classroom)</strong>
+      <label class="check-row"><input type="checkbox" data-id="s2_e7a"> <span><strong>Q10 :</strong> Code complet et commenté de votre Cloud Sketch <code>TP_MakerUNO_S2_FSM</code> (avec <code>setup()</code> et vos fonctions).</span></label>
+      <label class="check-row"><input type="checkbox" data-id="s2_e7b"> <span><strong>Q11 :</strong> Capture du <strong>Serial Plotter</strong> montrant le changement d'état et la réaction du PWM en mode <code>MANUEL</code> puis <code>AUTO</code>.</span></label>
+      <label class="check-row"><input type="checkbox" data-id="s2_e7c"> <span><strong>Q12 :</strong> Photo de votre montage breadboard final (Maker UNO + potentiomètre + capteur + transistor 2N2222).</span></label>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'tp_maker_uno_bts_ciel_v1';
+      const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+      const fill = document.getElementById('progressFill');
+      const text = document.getElementById('progressText');
+
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+        catch { return {}; }
+      }
+      function saveState(state) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+      function updateUI() {
+        const done = boxes.filter(b => b.checked).length;
+        const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+        if (fill) fill.style.width = pct + '%';
+        if (text) text.textContent = pct + '%';
+        boxes.forEach(b => b.closest('.check-row')?.classList.toggle('done', b.checked));
+      }
+
+      const state = loadState();
+      boxes.forEach(b => {
+        b.checked = !!state[b.dataset.id];
+        b.addEventListener('change', () => {
+          state[b.dataset.id] = b.checked;
+          saveState(state);
+          updateUI();
+        });
+      });
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
