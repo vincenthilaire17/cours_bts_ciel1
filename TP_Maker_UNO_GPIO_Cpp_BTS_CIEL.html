@@ -273,7 +273,7 @@
         <ul class="compact">
           <li><strong>Carte :</strong> Cytron <strong>Maker UNO</strong> (compatible Arduino UNO Rev3, 5 V, LEDs indicateurs D2–D13, bouton programmable, buzzer).</li>
           <li><strong>Breadboard &amp; composants :</strong> boutons poussoirs, résistances (220 Ω, 1 kΩ, 10 kΩ), LEDs, potentiomètre, transistors NPN <strong>2N2222</strong>.</li>
-          <li><strong>Capteurs :</strong> <a href="https://www.kubii.com/fr/kits-de-composants/2032-kit-de-37-capteurs-pour-arduino-kubii-3272496008922.html" target="_blank" rel="noopener">Kit 37 capteurs Kubii</a> (photorésistance LDR, joystick, capteur son/obstacle, LED RGB...).</li>
+          <li><strong>Capteurs :</strong> <a href="https://www.kubii.com/fr/kits-de-composants/2032-kit-de-37-capteurs-pour-arduino-kubii-3272496008922.html" target="_blank" rel="noopener">Kit 37 capteurs Kubii</a> — documentation et schémas officiels sur <a href="https://sensorkit.joy-it.net/en/" target="_blank" rel="noopener">sensorkit.joy-it.net/en</a>.</li>
         </ul>
         <div class="callout docs">
           <strong class="label">📝 Compte rendu (Google Classroom)</strong><br>
@@ -283,6 +283,7 @@
           <a class="res-pill" href="https://docs.arduino.cc/programming/" target="_blank" rel="noopener">📘 Référence C++ Arduino</a>
           <a class="res-pill" href="https://docs.arduino.cc/hardware/uno-rev3/#tutorials" target="_blank" rel="noopener">🛠️ Tutoriels UNO Rev3</a>
           <a class="res-pill" href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter/" target="_blank" rel="noopener">📈 Guide Serial Plotter</a>
+          <a class="res-pill" href="https://sensorkit.joy-it.net/en/" target="_blank" rel="noopener">🔌 Doc Kit 37 Capteurs (Joy-IT)</a>
           <a class="res-pill" href="images/maker_uno_schematic_v1_2.pdf" target="_blank" rel="noopener">⚡ Schéma Maker UNO (PDF)</a>
         </div>
       </div>
@@ -562,20 +563,44 @@
   <section class="card">
     <h3><span class="step-num s2">5</span> Entrées Analogiques (Potentiomètre + Kit 37 Capteurs) &amp; Serial Plotter <span class="time-pill">45 min</span></h3>
 
-    <div class="fig-grid">
-      <div>
-        <p><strong>Objectifs :</strong></p>
-        <ul class="compact">
-          <li>Câbler un <strong>potentiomètre</strong> sur <code>A0</code> (extrêmes sur <code>5V</code> et <code>GND</code>, curseur sur <code>A0</code>).</li>
-          <li>Câbler un <strong>capteur analogique du kit 37 capteurs</strong> sur <code>A1</code> (ex. : module <strong>photorésistance LDR</strong>, thermistance ou joystick).</li>
-          <li>Visualiser les deux grandeurs en temps réel dans le <a href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter/" target="_blank" rel="noopener"><strong>Traceur Série (Serial Plotter)</strong></a> de l'IDE 2 (<em>Outils → Traceur série</em>).</li>
-          <li>Afficher en parallèle le niveau du potentiomètre sur les LEDs <code>L3..L13</code> grâce à <code>map()</code> et votre fonction <code>afficherBargraphe()</code>.</li>
-        </ul>
-      </div>
+    <p><strong>Objectifs :</strong></p>
+    <ul class="compact">
+      <li>Câbler un <strong>potentiomètre</strong> sur <code>A0</code> (extrêmes sur <code>5V</code> et <code>GND</code>, curseur sur <code>A0</code>).</li>
+      <li>Câbler le module <strong>photorésistance <a href="https://sensorkit.joy-it.net/en/sensors/ky-018" target="_blank" rel="noopener">KY-018</a></strong> (ou un autre capteur analogique du kit documenté sur <a href="https://sensorkit.joy-it.net/en/" target="_blank" rel="noopener"><strong>sensorkit.joy-it.net/en</strong></a>) sur <code>A1</code> (broche <code>S</code> → <code>A1</code>, broche centrale <code>+</code> → <code>5V</code>, broche <code>-</code> → <code>GND</code>).</li>
+      <li>Visualiser les deux grandeurs en temps réel dans le <a href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter/" target="_blank" rel="noopener"><strong>Traceur Série (Serial Plotter)</strong></a> de l'IDE 2 (<em>Outils → Traceur série</em>).</li>
+      <li>Afficher en parallèle le niveau du potentiomètre sur les LEDs <code>L3..L13</code> grâce à <code>map()</code> et votre fonction <code>afficherBargraphe()</code>.</li>
+    </ul>
+
+    <!-- Illustrations officielles Joy-IT SensorKit (KY-018) -->
+    <div class="fig-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
       <figure>
-        <img src="images/kit_37_capteurs_kubii.png" alt="Kit de 37 capteurs Kubii pour Arduino" style="max-height:190px;" />
-        <figcaption>Kit 37 capteurs Kubii : repérer le module photorésistance (LDR) ou un capteur analogique 3 broches (<code>S</code>, <code>+</code>, <code>-</code>).</figcaption>
+        <img src="images/joyit/KY-018.png" alt="Module photorésistance KY-018 (Joy-IT SensorKit)" style="max-height:155px;" />
+        <figcaption><strong>KY-018</strong> (Photorésistance LDR + 10 kΩ)<br><a href="https://sensorkit.joy-it.net/en/sensors/ky-018" target="_blank" rel="noopener">Fiche Joy-IT KY-018 ↗</a></figcaption>
       </figure>
+      <figure>
+        <img src="images/joyit/018-ARD.svg" alt="Schéma de câblage Arduino KY-018 (Joy-IT)" style="max-height:155px;" />
+        <figcaption>Câblage Arduino (source : Joy-IT).<br><em>Dans ce TP, relier <code>S</code> sur <code>A1</code>.</em></figcaption>
+      </figure>
+      <figure>
+        <img src="images/joyit/KY-018-LDR-Kurve-EN.svg" alt="Courbe caractéristique LDR KY-018 (Joy-IT)" style="max-height:155px;" />
+        <figcaption>Courbe caractéristique LDR : la résistance chute quand la lumière augmente.</figcaption>
+      </figure>
+    </div>
+
+    <!-- Autres capteurs analogiques du kit (doc Joy-IT) -->
+    <div class="callout purple" style="padding:10px 14px;">
+      <strong>🔌 Autres capteurs analogiques du kit au choix</strong> (consulter <a href="https://sensorkit.joy-it.net/en/" target="_blank" rel="noopener">sensorkit.joy-it.net/en</a> pour le brochage) :
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; align-items:center;">
+        <a href="https://sensorkit.joy-it.net/en/sensors/ky-013" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:7px; background:#fff; padding:5px 10px; border-radius:8px; border:1px solid #ddd6fe; text-decoration:none; font-size:0.85rem;">
+          <img src="images/joyit/KY-013.png" alt="KY-013" style="height:34px; width:auto;" /> <span><strong>KY-013</strong> Température NTC</span>
+        </a>
+        <a href="https://sensorkit.joy-it.net/en/sensors/ky-023" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:7px; background:#fff; padding:5px 10px; border-radius:8px; border:1px solid #ddd6fe; text-decoration:none; font-size:0.85rem;">
+          <img src="images/joyit/KY-023.png" alt="KY-023" style="height:34px; width:auto;" /> <span><strong>KY-023</strong> Joystick XY</span>
+        </a>
+        <a href="https://sensorkit.joy-it.net/en/sensors/ky-037" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:7px; background:#fff; padding:5px 10px; border-radius:8px; border:1px solid #ddd6fe; text-decoration:none; font-size:0.85rem;">
+          <img src="images/joyit/KY-037.png" alt="KY-037" style="height:34px; width:auto;" /> <span><strong>KY-037</strong> Capteur de son</span>
+        </a>
+      </div>
     </div>
 
     <p><strong>Cloud Sketch <code>TP_MakerUNO_S2_AnalogPlotter</code> :</strong></p>
@@ -709,7 +734,7 @@
   <section class="card">
     <h3><span class="step-num s2">7</span> Application Finale — Système Intelligent par Machine à États Finis (FSM) <span class="time-pill">1h30</span></h3>
 
-    <p><strong>Objectif :</strong> Assembler tout ce que vous avez vu dans une application propre structurée en <strong>Machine à États Finis</strong> : un <strong>Éclairage Intelligent (Maker-SmartLight)</strong> piloté par le bouton <code>S3</code> (<code>D2</code>), le potentiomètre (<code>A0</code>), le capteur analogique du kit 37 capteurs (<code>A1</code>), le transistor PWM <code>2N2222</code> (<code>~D9</code>) et les LEDs indicateurs (<code>L3..L13</code>).</p>
+    <p><strong>Objectif :</strong> Assembler tout ce que vous avez vu dans une application propre structurée en <strong>Machine à États Finis</strong> : un <strong>Éclairage Intelligent (Maker-SmartLight)</strong> piloté par le bouton <code>S3</code> (<code>D2</code>), le potentiomètre (<code>A0</code>), le module <strong><a href="https://sensorkit.joy-it.net/en/sensors/ky-018" target="_blank" rel="noopener">KY-018</a></strong> (ou autre capteur analogique du kit sur <a href="https://sensorkit.joy-it.net/en/" target="_blank" rel="noopener">sensorkit.joy-it.net/en</a>, broche <code>A1</code>), le transistor PWM <code>2N2222</code> (<code>~D9</code>) et les LEDs indicateurs (<code>L3..L13</code>).</p>
 
     <!-- SVG Diagramme FSM -->
     <div class="svg-box">
