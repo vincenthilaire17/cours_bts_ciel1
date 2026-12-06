@@ -420,104 +420,128 @@
 
   <!-- ÉTAPE 3 -->
   <section class="card">
-    <h3><span class="step-num">3</span> Boutons <code>INPUT_PULLUP</code> vs Pull-Down, <code>if/else</code>, <code>while</code> &amp; <code>do...while</code> <span class="time-pill">1h15</span></h3>
+    <h3><span class="step-num">3</span> Boutons : <code>INPUT_PULLUP</code>, Pull-Up &amp; Pull-Down externes, <code>if/else</code>, <code>while</code> &amp; <code>do...while</code> <span class="time-pill">1h15</span></h3>
 
-    <p><strong>Objectif :</strong> Comparer les deux façons de câbler un bouton poussoir (voir tutoriel <em>Button</em> &amp; <em>DigitalInputPullup</em>) et pratiquer les structures conditionnelles et boucles.</p>
+    <p><strong>Objectif :</strong> Comparer les <strong>3 façons de câbler un bouton poussoir</strong> (voir tutoriels <em>Button</em> &amp; <em>DigitalInputPullup</em>) et pratiquer les structures conditionnelles et boucles.</p>
 
-    <!-- SVG Pull-Up vs Pull-Down -->
+    <!-- SVG Comparaison 3 montages boutons -->
     <div class="svg-box">
-      <svg viewBox="0 0 760 215" width="740" aria-label="Comparaison câblage INPUT_PULLUP et Pull-Down externe">
-        <!-- Gauche : INPUT_PULLUP -->
-        <rect x="10" y="10" width="355" height="195" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
-        <text x="188" y="32" font-size="13" font-weight="700" fill="#5b21b6" text-anchor="middle">1. INPUT_PULLUP interne (Bouton S3 sur D2)</text>
-        <!-- MCU interne -->
-        <rect x="30" y="48" width="125" height="115" rx="6" fill="#fff" stroke="#7c3aed" stroke-dasharray="4,3"/>
-        <text x="92" y="64" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">Interne ATmega328P</text>
-        <text x="92" y="80" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">+5V</text>
-        <line x1="92" y1="84" x2="92" y2="96" stroke="#dc2626" stroke-width="2"/>
-        <rect x="83" y="96" width="18" height="32" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-        <text x="58" y="116" font-size="9.5" fill="#78350f">R_pu</text>
-        <line x1="92" y1="128" x2="92" y2="145" stroke="#1e293b" stroke-width="2"/>
-        <circle cx="92" cy="145" r="3.5" fill="#1e293b"/>
-        <line x1="92" y1="145" x2="185" y2="145" stroke="#1e293b" stroke-width="2"/>
-        <rect x="142" y="135" width="28" height="18" rx="3" fill="#6d28d9"/>
-        <text x="156" y="148" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">D2</text>
-        <!-- R9 + S3 externe -->
-        <rect x="185" y="138" width="32" height="14" fill="#e2e8f0" stroke="#475569"/>
-        <text x="201" y="133" font-size="9.5" fill="#334155" text-anchor="middle">R9 1kΩ</text>
-        <line x1="217" y1="145" x2="245" y2="145" stroke="#1e293b" stroke-width="2"/>
-        <line x1="245" y1="145" x2="245" y2="122" stroke="#1e293b" stroke-width="2"/>
-        <line x1="245" y1="122" x2="262" y2="105" stroke="#0f172a" stroke-width="2.5"/>
-        <circle cx="245" cy="122" r="3" fill="#0f172a"/>
-        <circle cx="245" cy="100" r="3" fill="#0f172a"/>
-        <text x="275" y="116" font-size="10.5" font-weight="700" fill="#5b21b6">S3</text>
-        <line x1="245" y1="100" x2="245" y2="85" stroke="#1e293b" stroke-width="2"/>
-        <!-- GND -->
-        <line x1="233" y1="85" x2="257" y2="85" stroke="#1e293b" stroke-width="2.5"/>
-        <line x1="237" y1="90" x2="253" y2="90" stroke="#1e293b" stroke-width="2"/>
-        <text x="245" y="77" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">GND</text>
-        <!-- Légende logique -->
-        <text x="188" y="182" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">Repos = HIGH (1)  |  Appuyé = LOW (0)</text>
-        <text x="188" y="196" font-size="9.5" fill="#64748b" text-anchor="middle">Logique inversée (active à l'état BAS)</text>
+      <svg viewBox="0 0 840 225" width="820" aria-label="Comparaison câblage INPUT_PULLUP interne, Pull-Up externe et Pull-Down externe">
+        <!-- 1. INPUT_PULLUP interne -->
+        <rect x="8" y="10" width="268" height="205" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+        <text x="142" y="31" font-size="11.5" font-weight="700" fill="#5b21b6" text-anchor="middle">1. INPUT_PULLUP interne (S3 → D2)</text>
+        <rect x="20" y="45" width="102" height="120" rx="6" fill="#fff" stroke="#7c3aed" stroke-dasharray="4,3"/>
+        <text x="71" y="60" font-size="9" font-weight="700" fill="#6d28d9" text-anchor="middle">Interne ATmega</text>
+        <text x="71" y="75" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">+5V</text>
+        <line x1="71" y1="79" x2="71" y2="91" stroke="#dc2626" stroke-width="2"/>
+        <rect x="63" y="91" width="16" height="30" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+        <text x="41" y="110" font-size="9" fill="#78350f">R_pu</text>
+        <line x1="71" y1="121" x2="71" y2="142" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="71" cy="142" r="3" fill="#1e293b"/>
+        <line x1="71" y1="142" x2="152" y2="142" stroke="#1e293b" stroke-width="2"/>
+        <rect x="110" y="132" width="26" height="18" rx="3" fill="#6d28d9"/>
+        <text x="123" y="145" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">D2</text>
+        <!-- R9 + S3 -->
+        <rect x="152" y="135" width="28" height="14" fill="#e2e8f0" stroke="#475569"/>
+        <text x="166" y="130" font-size="8.5" fill="#334155" text-anchor="middle">R9 1kΩ</text>
+        <line x1="180" y1="142" x2="205" y2="142" stroke="#1e293b" stroke-width="2"/>
+        <line x1="205" y1="142" x2="205" y2="122" stroke="#1e293b" stroke-width="2"/>
+        <line x1="205" y1="122" x2="220" y2="106" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="205" cy="122" r="2.8" fill="#0f172a"/>
+        <circle cx="205" cy="100" r="2.8" fill="#0f172a"/>
+        <text x="234" y="115" font-size="10" font-weight="700" fill="#5b21b6">S3</text>
+        <line x1="205" y1="100" x2="205" y2="82" stroke="#1e293b" stroke-width="2"/>
+        <line x1="194" y1="82" x2="216" y2="82" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="198" y1="87" x2="212" y2="87" stroke="#1e293b" stroke-width="2"/>
+        <text x="205" y="75" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">GND</text>
+        <text x="142" y="187" font-size="10" font-weight="700" fill="#1e293b" text-anchor="middle">Repos = HIGH (1) | Appuyé = LOW (0)</text>
+        <text x="142" y="202" font-size="9" fill="#64748b" text-anchor="middle">0 résistance externe (logique inversée)</text>
 
-        <!-- Droite : PULL-DOWN externe -->
-        <rect x="395" y="10" width="355" height="195" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
-        <text x="572" y="32" font-size="13" font-weight="700" fill="#006468" text-anchor="middle">2. INPUT + Pull-Down externe (Breadboard sur D4)</text>
-        <!-- +5V -> Bouton -> D4 -> R 10k -> GND -->
-        <text x="480" y="60" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">+5V</text>
-        <line x1="480" y1="65" x2="480" y2="82" stroke="#dc2626" stroke-width="2"/>
-        <circle cx="480" cy="82" r="3" fill="#0f172a"/>
-        <line x1="480" y1="82" x2="498" y2="98" stroke="#0f172a" stroke-width="2.5"/>
-        <circle cx="480" cy="104" r="3" fill="#0f172a"/>
-        <text x="515" y="95" font-size="10.5" font-weight="700" fill="#006468">BP ext.</text>
-        <line x1="480" y1="104" x2="480" y2="122" stroke="#1e293b" stroke-width="2"/>
-        <circle cx="480" cy="116" r="3.5" fill="#1e293b"/>
+        <!-- 2. Pull-Up externe -->
+        <rect x="286" y="10" width="268" height="205" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+        <text x="420" y="31" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">2. INPUT + Pull-Up externe (BP1 → D6)</text>
+        <text x="360" y="57" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">+5V</text>
+        <line x1="360" y1="62" x2="360" y2="74" stroke="#dc2626" stroke-width="2"/>
+        <!-- Résistance 10k en haut -->
+        <rect x="352" y="74" width="16" height="30" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+        <text x="392" y="93" font-size="9.5" font-weight="700" fill="#78350f">10 kΩ</text>
+        <line x1="360" y1="104" x2="360" y2="124" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="360" cy="114" r="3.2" fill="#1e293b"/>
+        <!-- Vers D6 -->
+        <line x1="360" y1="114" x2="465" y2="114" stroke="#d97706" stroke-width="2.2"/>
+        <rect x="465" y="103" width="34" height="22" rx="4" fill="#d97706"/>
+        <text x="482" y="118" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">D6</text>
+        <!-- Bouton en bas vers GND -->
+        <circle cx="360" cy="124" r="2.8" fill="#0f172a"/>
+        <line x1="360" y1="124" x2="376" y2="140" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="360" cy="146" r="2.8" fill="#0f172a"/>
+        <text x="396" y="140" font-size="10" font-weight="700" fill="#92400e">BP1</text>
+        <line x1="360" y1="146" x2="360" y2="160" stroke="#1e293b" stroke-width="2"/>
+        <line x1="348" y1="160" x2="372" y2="160" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="353" y1="165" x2="367" y2="165" stroke="#1e293b" stroke-width="2"/>
+        <text x="332" y="164" font-size="9" font-weight="700" fill="#334155">GND</text>
+        <text x="420" y="187" font-size="10" font-weight="700" fill="#1e293b" text-anchor="middle">Repos = HIGH (1) | Appuyé = LOW (0)</text>
+        <text x="420" y="202" font-size="9" fill="#64748b" text-anchor="middle">Résistance 10 kΩ au +5V (logique inversée)</text>
+
+        <!-- 3. Pull-Down externe -->
+        <rect x="564" y="10" width="268" height="205" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+        <text x="698" y="31" font-size="11.5" font-weight="700" fill="#006468" text-anchor="middle">3. INPUT + Pull-Down externe (BP2 → D4)</text>
+        <text x="638" y="57" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">+5V</text>
+        <line x1="638" y1="62" x2="638" y2="76" stroke="#dc2626" stroke-width="2"/>
+        <!-- Bouton en haut -->
+        <circle cx="638" cy="76" r="2.8" fill="#0f172a"/>
+        <line x1="638" y1="76" x2="654" y2="92" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="638" cy="98" r="2.8" fill="#0f172a"/>
+        <text x="674" y="90" font-size="10" font-weight="700" fill="#006468">BP2</text>
+        <line x1="638" y1="98" x2="638" y2="122" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="638" cy="112" r="3.2" fill="#1e293b"/>
         <!-- Vers D4 -->
-        <line x1="480" y1="116" x2="625" y2="116" stroke="#00979d" stroke-width="2.2"/>
-        <rect x="625" y="105" width="38" height="22" rx="4" fill="#00979d"/>
-        <text x="644" y="120" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">D4</text>
-        <!-- Résistance 10k vers GND -->
-        <rect x="471" y="122" width="18" height="32" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-        <text x="516" y="142" font-size="10" font-weight="700" fill="#78350f">10 kΩ</text>
-        <line x1="480" y1="154" x2="480" y2="164" stroke="#1e293b" stroke-width="2"/>
-        <line x1="468" y1="164" x2="492" y2="164" stroke="#1e293b" stroke-width="2.5"/>
-        <line x1="473" y1="169" x2="487" y2="169" stroke="#1e293b" stroke-width="2"/>
-        <text x="452" y="168" font-size="9.5" font-weight="700" fill="#334155">GND</text>
-        <!-- Légende logique -->
-        <text x="572" y="182" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">Repos = LOW (0)  |  Appuyé = HIGH (1)</text>
-        <text x="572" y="196" font-size="9.5" fill="#64748b" text-anchor="middle">Logique directe (active à l'état HAUT)</text>
+        <line x1="638" y1="112" x2="743" y2="112" stroke="#00979d" stroke-width="2.2"/>
+        <rect x="743" y="101" width="34" height="22" rx="4" fill="#00979d"/>
+        <text x="760" y="116" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">D4</text>
+        <!-- Résistance 10k en bas vers GND -->
+        <rect x="630" y="122" width="16" height="30" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+        <text x="672" y="141" font-size="9.5" font-weight="700" fill="#78350f">10 kΩ</text>
+        <line x1="638" y1="152" x2="638" y2="160" stroke="#1e293b" stroke-width="2"/>
+        <line x1="626" y1="160" x2="650" y2="160" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="631" y1="165" x2="645" y2="165" stroke="#1e293b" stroke-width="2"/>
+        <text x="610" y="164" font-size="9" font-weight="700" fill="#334155">GND</text>
+        <text x="698" y="187" font-size="10" font-weight="700" fill="#1e293b" text-anchor="middle">Repos = LOW (0) | Appuyé = HIGH (1)</text>
+        <text x="698" y="202" font-size="9" fill="#64748b" text-anchor="middle">Résistance 10 kΩ au GND (logique directe)</text>
       </svg>
     </div>
 
-    <p><strong>Montage breadboard :</strong> Câbler un bouton poussoir externe en <strong>Pull-Down (10 kΩ)</strong> sur <code>D4</code>, et une LED externe (avec sa résistance de 220 Ω ou 330 Ω) sur <code>D5</code>.</p>
+    <p><strong>Montage breadboard :</strong> Câbler un 1<sup>er</sup> bouton externe <code>BP1</code> en <strong>Pull-Up externe (10 kΩ au +5V)</strong> sur <code>D6</code>, un 2<sup>e</sup> bouton externe <code>BP2</code> en <strong>Pull-Down externe (10 kΩ au GND)</strong> sur <code>D4</code>, et une LED externe (avec sa résistance de 220 Ω ou 330 Ω) sur <code>D5</code>.</p>
 
-    <p><strong>Programme (Cloud Sketch <code>TP_MakerUNO_S1_Boutons</code>) :</strong> Compléter et commenter le code partiel ci-dessous pour tester <code>if / else</code>, <code>while</code> et <code>do ... while</code>.</p>
-<pre><code><span class="kw">const int</span> BTN_CARTE = <span class="num">2</span>;  <span class="cm">// S3 embarqué (INPUT_PULLUP)</span>
-<span class="kw">const int</span> BTN_EXT   = <span class="num">4</span>;  <span class="cm">// Bouton breadboard (Pull-Down 10 kΩ)</span>
-<span class="kw">const int</span> LED_EXT   = <span class="num">5</span>;
-<span class="kw">const int</span> LED_INFO  = <span class="num">13</span>;
+    <p><strong>Programme (Cloud Sketch <code>TP_MakerUNO_S1_Boutons</code>) :</strong> Compléter et commenter le code partiel ci-dessous pour tester les 3 boutons avec <code>if / else if / else</code>, <code>while</code> et <code>do ... while</code>.</p>
+<pre><code><span class="kw">const int</span> BTN_CARTE      = <span class="num">2</span>;  <span class="cm">// S3 embarqué (INPUT_PULLUP interne)</span>
+<span class="kw">const int</span> BTN_PULLDOWN   = <span class="num">4</span>;  <span class="cm">// BP2 breadboard (Pull-Down externe 10 kΩ)</span>
+<span class="kw">const int</span> BTN_PULLUP_EXT = <span class="num">6</span>;  <span class="cm">// BP1 breadboard (Pull-Up externe 10 kΩ)</span>
+<span class="kw">const int</span> LED_EXT        = <span class="num">5</span>;
+<span class="kw">const int</span> LED_INFO       = <span class="num">13</span>;
 
 <span class="kw">void</span> <span class="fn">attenteValidation</span>() {
-  <span class="cm">// Clignote AU MOINS UNE FOIS tant que BTN_EXT n'est pas appuyé</span>
+  <span class="cm">// Clignote AU MOINS UNE FOIS tant que BTN_PULLDOWN (BP2) n'est pas appuyé</span>
   <span class="kw">do</span> {
     <span class="fn">digitalWrite</span>(LED_EXT, HIGH); <span class="fn">delay</span>(<span class="num">150</span>);
     <span class="fn">digitalWrite</span>(LED_EXT, LOW);  <span class="fn">delay</span>(<span class="num">150</span>);
-  } <span class="kw">while</span> (<span class="todo">/* TODO 1 : condition d'attente sur BTN_EXT */</span>);
+  } <span class="kw">while</span> (<span class="todo">/* TODO 1 : condition d'attente sur BTN_PULLDOWN */</span>);
 }
 
 <span class="kw">void</span> <span class="fn">setup</span>() {
   <span class="fn">Serial.begin</span>(<span class="num">9600</span>);
-  <span class="fn">pinMode</span>(BTN_CARTE, INPUT_PULLUP); <span class="todo">// TODO 2 : Commenter</span>
-  <span class="fn">pinMode</span>(BTN_EXT,   INPUT);        <span class="todo">// TODO 3 : Commenter</span>
-  <span class="fn">pinMode</span>(LED_EXT,   OUTPUT);
-  <span class="fn">pinMode</span>(LED_INFO,  OUTPUT);
-  <span class="fn">Serial.println</span>(<span class="str">"Appuyez sur le bouton externe pour demarrer..."</span>);
+  <span class="fn">pinMode</span>(BTN_CARTE,      INPUT_PULLUP); <span class="todo">// TODO 2 : Commenter</span>
+  <span class="fn">pinMode</span>(BTN_PULLDOWN,   INPUT);        <span class="todo">// TODO 3 : Commenter</span>
+  <span class="fn">pinMode</span>(BTN_PULLUP_EXT, INPUT);        <span class="todo">// TODO 4 : Pourquoi INPUT et non INPUT_PULLUP ?</span>
+  <span class="fn">pinMode</span>(LED_EXT,        OUTPUT);
+  <span class="fn">pinMode</span>(LED_INFO,       OUTPUT);
+  <span class="fn">Serial.println</span>(<span class="str">"Appuyez sur BP2 (Pull-Down) pour demarrer..."</span>);
   <span class="fn">attenteValidation</span>();
 }
 
 <span class="kw">void</span> <span class="fn">loop</span>() {
-  <span class="kw">bool</span> appuiCarte = (<span class="fn">digitalRead</span>(BTN_CARTE) == LOW);
-  <span class="kw">bool</span> appuiExt   = (<span class="fn">digitalRead</span>(BTN_EXT)   == HIGH);
+  <span class="kw">bool</span> appuiPullDown  = (<span class="fn">digitalRead</span>(BTN_PULLDOWN)   == HIGH);
+  <span class="kw">bool</span> appuiPullUpExt = (<span class="fn">digitalRead</span>(BTN_PULLUP_EXT) == LOW);
 
   <span class="cm">// 1) Boucle while : tant que S3 est maintenu, clignoter vite L13 et compter</span>
   <span class="kw">int</span> compteur = <span class="num">0</span>;
@@ -528,15 +552,17 @@
     <span class="fn">delay</span>(<span class="num">100</span>);
   }
 
-  <span class="cm">// 2) Test if / else if / else sur l'état des boutons</span>
-  <span class="kw">if</span> (appuiExt) {
+  <span class="cm">// 2) Test if / else if / else sur les deux boutons externes</span>
+  <span class="kw">if</span> (appuiPullDown) {
     <span class="fn">digitalWrite</span>(LED_EXT, HIGH);
+  } <span class="kw">else if</span> (appuiPullUpExt) {
+    <span class="fn">digitalWrite</span>(LED_INFO, HIGH);
   } <span class="kw">else</span> {
-    <span class="todo">// TODO 4 : Éteindre LED_EXT et LED_INFO</span>
+    <span class="todo">// TODO 5 : Éteindre LED_EXT et LED_INFO</span>
   }
 }</code></pre>
 
-    <label class="check-row"><input type="checkbox" data-id="s1_e3a"> <span><strong>Docs Classroom (Q5) :</strong> Compléter un tableau comparatif <code>INPUT_PULLUP</code> vs <code>Pull-Down</code> (état repos, état appuyé, composants nécessaires).</span></label>
+    <label class="check-row"><input type="checkbox" data-id="s1_e3a"> <span><strong>Docs Classroom (Q5) :</strong> Compléter un tableau comparatif des 3 montages : <code>INPUT_PULLUP</code> interne, <code>Pull-Up</code> externe et <code>Pull-Down</code> externe (mode <code>pinMode</code>, état repos, état appuyé, composants externes).</span></label>
     <label class="check-row"><input type="checkbox" data-id="s1_e3b"> <span><strong>Docs Classroom (Q6) :</strong> Expliquer la différence entre <code>while</code> et <code>do ... while</code> à partir de la fonction <code>attenteValidation()</code>.</span></label>
   </section>
 
