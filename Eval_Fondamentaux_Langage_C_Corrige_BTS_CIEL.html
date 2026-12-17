@@ -412,7 +412,8 @@ Mesure 3 : P = 15.0 W
         </div>
       </div>
       <div class="bareme-note">
-        <strong>Barème (3 pts) :</strong> 1 pt par ligne juste (dont 0,5 pt sur la 3<sup>e</sup> ligne pour la limitation à <code>15.0 W</code>).
+        <strong>Questions 3.3 :</strong> a) Déclarer le <strong>prototype</strong> de la fonction avant <code>main</code> (informe le compilateur du nom, des paramètres et du type de retour). b) <strong>Limiter (écrêter)</strong> la puissance maximale retournée à <code>15.0 W</code>.<br />
+        <strong>Barème (3 pts) :</strong> Tableau de trace + 3 lignes console : 2 pts (0,5 pt par ligne + 0,5 pt trace) + 1 pt pour les questions 3.3 (0,5 pt chacune).
       </div>
     </section>
 
@@ -554,7 +555,8 @@ float celsiusVersFahrenheit(<span class="sol">float</span> c) {
     return <span class="sol">c * 9.0f / 5.0f + 32.0f</span>;
 }</code></pre>
       <div class="bareme-note">
-        <strong>Barème (4 pts) :</strong> Prototype complet avec <code>;</code> : 1 pt (accepter <code>float celsiusVersFahrenheit(float);</code>, -0,25 pt si <code>;</code> oublié) &bull; <code>c = c + 10</code> ou <code>c += 10</code> : 0,5 pt &bull; Appel <code>celsiusVersFahrenheit(c)</code> : 0,5 pt &bull; Condition <code>f &gt;= 86.0f</code> : 0,5 pt &bull; Type <code>float</code> : 0,5 pt &bull; Formule <code>c * 9.0f / 5.0f + 32.0f</code> (ou <code>c * 1.8f + 32.0f</code>) : 1 pt (0,5 pt si division entière <code>9 / 5</code>).
+        <strong>Sortie 6.2 :</strong> <code>0 C = 32.0 F [OK]</code> &bull; <code>10 C = 50.0 F [OK]</code> &bull; <code>20 C = 68.0 F [OK]</code> &bull; <code>30 C = 86.0 F [CHAUD]</code> &bull; <code>40 C = 104.0 F [CHAUD]</code>.<br />
+        <strong>Barème (4 pts) :</strong> Prototype avec <code>;</code> : 0,75 pt &bull; <code>c = c + 10</code> / <code>c += 10</code> : 0,5 pt &bull; Appel <code>celsiusVersFahrenheit(c)</code> : 0,5 pt &bull; Condition <code>f &gt;= 86.0f</code> : 0,25 pt &bull; Type <code>float</code> : 0,25 pt &bull; Formule flottante <code>c * 9.0f / 5.0f + 32.0f</code> : 0,75 pt &bull; Vérification 6.2 (5 lignes) : 1 pt.
       </div>
     </section>
 

@@ -22,18 +22,18 @@
 
     body {
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.38;
+      line-height: 1.46;
       color: var(--text-main);
       background-color: var(--bg-page);
       max-width: 920px;
       margin: 0 auto;
-      padding: 14px 18px 40px 18px;
-      font-size: 9.2pt;
+      padding: 16px 20px 50px 20px;
+      font-size: 9.8pt;
     }
 
     @page {
       size: A4 portrait;
-      margin: 0.55cm 0.75cm;
+      margin: 0.95cm 1.05cm;
     }
 
     @media print {
@@ -42,14 +42,14 @@
         padding: 0;
         background: #ffffff;
         color: #000000;
-        font-size: 8.2pt;
-        line-height: 1.25;
+        font-size: 9.4pt;
+        line-height: 1.42;
       }
       .no-print { display: none !important; }
       .exam-sheet { box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
       .page-break { page-break-before: always; break-before: page; }
       .avoid-break { page-break-inside: avoid; break-inside: avoid; }
-      header.exam-header, .section-bar, .pts-badge, .console-box, pre, .student-meta {
+      header.exam-header, .section-bar, .pts-badge, .console-box, pre, .student-meta, table th, .grading-grid {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -96,7 +96,7 @@
     .exam-sheet {
       background: var(--bg-card);
       border-radius: 10px;
-      padding: 16px 20px;
+      padding: 18px 22px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
@@ -104,26 +104,26 @@
     header.exam-header {
       background: linear-gradient(135deg, var(--primary) 0%, #12567a 60%, var(--secondary-dark) 100%);
       color: #ffffff;
-      border-radius: 7px 7px 0 0;
-      padding: 7px 12px;
+      border-radius: 8px 8px 0 0;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     header.exam-header h1 {
-      margin: 0 0 1px 0;
-      font-size: 12.2pt;
+      margin: 0 0 3px 0;
+      font-size: 14pt;
       letter-spacing: 0.2px;
       color: #ffffff;
     }
     header.exam-header p {
       margin: 0;
-      font-size: 8pt;
+      font-size: 8.8pt;
       color: #e0f2fe;
     }
     header.exam-header code {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       color: #ffffff;
       padding: 0 4px;
       border-radius: 3px;
@@ -132,9 +132,9 @@
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #ffffff;
-      padding: 3px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 7.8pt;
+      font-size: 8.3pt;
       font-weight: 800;
       white-space: nowrap;
       letter-spacing: 0.4px;
@@ -144,8 +144,8 @@
     .student-box {
       border: 1px solid var(--border);
       border-top: none;
-      border-radius: 0 0 7px 7px;
-      margin-bottom: 6px;
+      border-radius: 0 0 8px 8px;
+      margin-bottom: 12px;
       overflow: hidden;
     }
     .student-grid {
@@ -154,33 +154,33 @@
       border-bottom: 1px solid var(--border);
     }
     .student-cell {
-      padding: 4px 8px;
+      padding: 6px 10px;
       border-right: 1px solid var(--border);
-      min-height: 33px;
+      min-height: 46px;
     }
     .student-cell:last-child { border-right: none; text-align: center; }
     .cell-label {
-      font-size: 6.8pt;
+      font-size: 7.3pt;
       font-weight: 800;
       color: var(--primary);
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      margin-bottom: 1px;
+      margin-bottom: 3px;
     }
     .note-line {
-      font-size: 11pt;
+      font-size: 12.5pt;
       font-weight: 800;
       color: var(--primary);
-      margin-top: 0;
+      margin-top: 2px;
     }
     .student-meta {
       background: #f8fafc;
-      padding: 4px 9px;
-      font-size: 7.7pt;
+      padding: 6px 11px;
+      font-size: 8.4pt;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 1px 12px;
+      gap: 3px 14px;
     }
     .consigne-note {
       width: 100%;
@@ -192,9 +192,9 @@
     .section-bar {
       background: #e0f2fe;
       border-left: 5px solid var(--primary);
-      border-radius: 5px;
-      padding: 4px 9px;
-      margin: 5px 0 3px 0;
+      border-radius: 6px;
+      padding: 7px 12px;
+      margin: 10px 0 6px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -207,21 +207,21 @@
     }
     .section-bar h2 {
       margin: 0;
-      font-size: 9.6pt;
+      font-size: 10.6pt;
       color: var(--primary);
     }
     .section-bar.part2 h2 {
       color: var(--secondary-dark);
     }
     .section-pts {
-      font-size: 8pt;
+      font-size: 8.6pt;
       font-weight: 800;
       color: var(--primary);
       white-space: nowrap;
     }
     .part-intro {
-      margin: 0 0 5px 0;
-      font-size: 7.8pt;
+      margin: 0 0 9px 0;
+      font-size: 8.6pt;
       color: var(--text-muted);
       font-style: italic;
     }
@@ -229,49 +229,46 @@
     /* Exercices */
     .exo {
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 9px;
-      margin-bottom: 6px;
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
       background: #ffffff;
-    }
-    .exo:last-of-type {
-      margin-bottom: 5px;
     }
     .exo-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 3px;
-      padding-bottom: 2px;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
       border-bottom: 1px solid #e2e8f0;
     }
     .exo-header h3 {
       margin: 0;
-      font-size: 9pt;
+      font-size: 10pt;
       color: var(--primary);
     }
     .pts-badge {
       background: #f1f5f9;
       border: 1px solid var(--border);
       color: var(--primary);
-      font-size: 7.5pt;
+      font-size: 8pt;
       font-weight: 800;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .exo p {
-      margin: 2px 0 3px 0;
-      font-size: 8.1pt;
+      margin: 3px 0 6px 0;
+      font-size: 9pt;
     }
     .exo ul {
-      margin: 2px 0 3px 0;
-      padding-left: 16px;
-      font-size: 8pt;
+      margin: 3px 0 6px 0;
+      padding-left: 18px;
+      font-size: 8.9pt;
     }
     .exo li {
-      margin-bottom: 1px;
+      margin-bottom: 2px;
     }
 
     /* Blocs de code imprimables (sans ligatures) */
@@ -283,25 +280,25 @@
     code {
       font-size: 0.92em;
       background: #f1f5f9;
-      padding: 0 3px;
+      padding: 1px 4px;
       border-radius: 3px;
     }
     pre {
-      margin: 2px 0 3px 0;
-      padding: 5px 8px;
+      margin: 4px 0 6px 0;
+      padding: 8px 11px;
       background: var(--code-bg);
       color: #0f172a;
       border: 1px solid var(--code-border);
       border-left: 4px solid var(--secondary);
-      border-radius: 5px;
-      font-size: 7.8pt;
-      line-height: 1.28;
+      border-radius: 6px;
+      font-size: 8.8pt;
+      line-height: 1.48;
       overflow-x: auto;
     }
     pre.fill-code {
-      line-height: 1.44;
-      font-size: 8pt;
-      padding: 6px 9px;
+      line-height: 1.66;
+      font-size: 8.9pt;
+      padding: 9px 12px;
     }
     pre code {
       background: none;
@@ -312,24 +309,24 @@
     /* Trous à compléter dans le code */
     .blank {
       display: inline-block;
-      border-bottom: 1.4px solid #0b3c5d;
+      border-bottom: 1.5px solid #0b3c5d;
       background: #ffffff;
-      min-width: 66px;
-      height: 1.08em;
+      min-width: 72px;
+      height: 1.15em;
       vertical-align: -2px;
       margin: 0 2px;
     }
-    .blank.xs { min-width: 36px; }
-    .blank.sm { min-width: 56px; }
-    .blank.md { min-width: 100px; }
-    .blank.lg { min-width: 155px; }
-    .blank.xl { min-width: 245px; }
+    .blank.xs { min-width: 40px; }
+    .blank.sm { min-width: 62px; }
+    .blank.md { min-width: 108px; }
+    .blank.lg { min-width: 165px; }
+    .blank.xl { min-width: 265px; }
 
-    /* Grille code + console pour Partie 1 */
+    /* Grille code + console */
     .exo-grid {
       display: grid;
-      grid-template-columns: 1.32fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
       align-items: stretch;
     }
     @media (max-width: 680px) {
@@ -338,50 +335,140 @@
 
     /* Zone console de réponse */
     .console-box {
-      border: 1.4px dashed #64748b;
-      border-radius: 5px;
+      border: 1.5px dashed #64748b;
+      border-radius: 6px;
       background: #fcfcfd;
-      padding: 6px 9px;
+      padding: 7px 10px;
       display: flex;
       flex-direction: column;
-      margin: 3px 0 4px 0;
+      margin: 4px 0 6px 0;
     }
     .console-title {
-      font-size: 7.3pt;
+      font-size: 7.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+    .write-line {
+      border-bottom: 1px dotted #94a3b8;
+      height: 24px;
+      width: 100%;
+    }
+    .write-line.tall {
+      height: 26px;
+    }
+    .justif-box {
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px 9px 10px;
+      background: #ffffff;
+    }
+    .justif-label {
+      font-size: 8.6pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Tableaux de trace et de notation */
+    table.trace-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px 0;
+      font-size: 8.7pt;
+    }
+    table.trace-table th, table.trace-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    table.trace-table th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    table.trace-table td {
+      height: 28px;
+    }
+
+    .sub-title {
+      font-size: 8.8pt;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0 4px 0;
+    }
+
+    .draft-box {
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: #fcfcfd;
+      margin-top: 10px;
+    }
+    .draft-title {
+      font-size: 7.8pt;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--text-muted);
       letter-spacing: 0.4px;
       margin-bottom: 4px;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 2px;
     }
-    .write-line {
-      border-bottom: 1px dotted #94a3b8;
-      height: 18px;
-      width: 100%;
-    }
-    .justif-box {
-      margin-top: 3px;
+
+    /* Grille de notation bas de page 4 */
+    .grading-box {
+      margin-top: 10px;
       border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 3px 8px 5px 8px;
-      background: #ffffff;
+      border-radius: 7px;
+      overflow: hidden;
     }
-    .justif-label {
-      font-size: 8pt;
-      font-weight: 700;
+    .grading-title {
+      background: #f1f5f9;
       color: var(--primary);
-      margin-bottom: 1px;
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 5px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.grading-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.4pt;
+    }
+    table.grading-grid th, table.grading-grid td {
+      border-right: 1px solid var(--border);
+      padding: 5px 6px;
+      text-align: center;
+    }
+    table.grading-grid th:last-child, table.grading-grid td:last-child {
+      border-right: none;
+      background: #e0f2fe;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    table.grading-grid th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    table.grading-grid td {
+      height: 28px;
     }
 
     footer {
-      margin-top: 6px;
+      margin-top: 10px;
       text-align: center;
-      font-size: 7.6pt;
+      font-size: 7.8pt;
       color: var(--text-muted);
       border-top: 1px solid #e2e8f0;
-      padding-top: 5px;
+      padding-top: 6px;
     }
   </style>
 </head>
@@ -393,11 +480,13 @@
       <a href="synthese_fondamentaux_langage_c.html" class="nav-btn">Fiche Synthèse C</a>
       <a href="Eval_Fondamentaux_Langage_C_Corrige_BTS_CIEL.html" class="nav-btn">Voir le corrigé</a>
     </div>
-    <button class="nav-btn btn-print" onclick="window.print()">Imprimer le sujet (2 pages A4)</button>
+    <button class="nav-btn btn-print" onclick="window.print()">Imprimer le sujet (4 pages A4)</button>
   </div>
 
   <div class="exam-sheet">
-    <!-- EN-TÊTE -->
+    <!-- ========================================================= -->
+    <!-- PAGE 1 : EN-TÊTE + CARTOUCHE + PARTIE 1 (EX 1 & EX 2) -->
+    <!-- ========================================================= -->
     <header class="exam-header">
       <div>
         <h1>Évaluation — Les Fondamentaux du Langage C</h1>
@@ -406,7 +495,6 @@
       <div class="badge-sujet">SUJET ÉLÈVE</div>
     </header>
 
-    <!-- CARTOUCHE ÉLÈVE -->
     <div class="student-box">
       <div class="student-grid">
         <div class="student-cell">
@@ -431,9 +519,6 @@
       </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- PAGE 1 — PARTIE 1 : PRÉVOIR L'AFFICHAGE -->
-    <!-- ========================================================= -->
     <div class="section-bar">
       <h2>PARTIE 1 — Prévoir l’affichage d’un programme (Exécution à la main)</h2>
       <span class="section-pts">9 points (~25 min)</span>
@@ -448,6 +533,7 @@
       </div>
       <div class="exo-grid">
 <pre><code>#include &lt;stdio.h&gt;
+
 int main(void) {
     int a = 7;
     int b = 2;
@@ -455,19 +541,21 @@ int main(void) {
     int r = a % b;
     float x = a / b;
     float y = 7.0f / 2.0f;
+
     printf("q = %d, r = %d\n", q, r);
     printf("x = %.1f et y = %.2f\n", x, y);
     return 0;
 }</code></pre>
         <div class="console-box">
           <div class="console-title">Sortie console attendue</div>
-          <div class="write-line"></div>
-          <div class="write-line"></div>
-          <div class="write-line"></div>
+          <div class="write-line tall"></div>
+          <div class="write-line tall"></div>
+          <div class="write-line tall"></div>
         </div>
       </div>
       <div class="justif-box">
         <div class="justif-label">Justification : pourquoi les variables <code>x</code> et <code>y</code> n’ont-elles pas la même valeur ?</div>
+        <div class="write-line"></div>
         <div class="write-line"></div>
         <div class="write-line"></div>
       </div>
@@ -481,6 +569,7 @@ int main(void) {
       </div>
       <div class="exo-grid">
 <pre><code>#include &lt;stdio.h&gt;
+
 int main(void) {
     for (int i = 1; i &lt;= 5; i++) {
         if (i &lt; 3) {
@@ -501,19 +590,24 @@ int main(void) {
           <div class="write-line"></div>
           <div class="write-line"></div>
           <div class="write-line"></div>
+          <div class="write-line"></div>
         </div>
       </div>
     </section>
 
-    <!-- EXERCICE 3 -->
-    <section class="exo avoid-break">
+    <!-- ========================================================= -->
+    <!-- PAGE 2 : PARTIE 1 SUITE (EX 3 DÉTAILLÉ + TRACE + ANALYSE) -->
+    <!-- ========================================================= -->
+    <section class="exo avoid-break page-break">
       <div class="exo-header">
         <h3>Exercice 3 — Fonction appelée dans une boucle <code>for</code></h3>
         <span class="pts-badge">3 points</span>
       </div>
-      <div class="exo-grid">
+      <p>On étudie le programme ci-dessous qui calcule la puissance électrique dissipée par une charge alimentée sous <code>12.0</code> V.</p>
 <pre><code>#include &lt;stdio.h&gt;
+
 float calculerPuissance(float u, float i);
+
 int main(void) {
     float u = 12.0f;
     for (int k = 1; k &lt;= 3; k++) {
@@ -523,23 +617,55 @@ int main(void) {
     }
     return 0;
 }
+
 float calculerPuissance(float u, float i) {
     float p = u * i;
-    if (p &gt; 15.0f) { return 15.0f; }
-    else { return p; }
+    if (p &gt; 15.0f) {
+        return 15.0f;
+    } else {
+        return p;
+    }
 }</code></pre>
-        <div class="console-box">
-          <div class="console-title">Sortie console attendue</div>
-          <div class="write-line"></div>
-          <div class="write-line"></div>
-          <div class="write-line"></div>
-          <div class="write-line"></div>
-        </div>
+
+      <div class="sub-title">3.1 — Complétez le tableau de suivi de la boucle <code>for</code> :</div>
+      <table class="trace-table">
+        <thead>
+          <tr>
+            <th>Itération (<code>k</code>)</th>
+            <th><code>courant = k * 0.5f</code> (A)</th>
+            <th><code>p = u * i</code> (W)</th>
+            <th>Valeur retournée par <code>calculerPuissance</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>k = 1</code></td><td></td><td></td><td></td></tr>
+          <tr><td><code>k = 2</code></td><td></td><td></td><td></td></tr>
+          <tr><td><code>k = 3</code></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-title">3.2 — Donnez l’affichage exact produit dans la console :</div>
+      <div class="console-box">
+        <div class="console-title">Sortie console attendue</div>
+        <div class="write-line tall"></div>
+        <div class="write-line tall"></div>
+        <div class="write-line tall"></div>
+        <div class="write-line tall"></div>
+      </div>
+
+      <div class="justif-box">
+        <div class="justif-label">3.3 — Questions rapides de compréhension :</div>
+        <p style="margin: 3px 0 2px 0; font-size: 8.5pt;"><strong>a)</strong> Quel est le rôle de la ligne <code>float calculerPuissance(float u, float i);</code> placée avant <code>main</code> ?</p>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <p style="margin: 6px 0 2px 0; font-size: 8.5pt;"><strong>b)</strong> Quel est le rôle du test <code>if (p &gt; 15.0f)</code> dans la fonction <code>calculerPuissance</code> ?</p>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- PAGE 2 — PARTIE 2 : CODES À COMPLÉTER -->
+    <!-- PAGE 3 : PARTIE 2 — EXERCICE 4 & EXERCICE 5 -->
     <!-- ========================================================= -->
     <div class="section-bar part2 page-break">
       <h2>PARTIE 2 — Compléter des programmes en langage C</h2>
@@ -553,12 +679,20 @@ float calculerPuissance(float u, float i) {
         <h3>Exercice 4 — Surveillance d’une batterie Li-Ion</h3>
         <span class="pts-badge">3,5 points</span>
       </div>
-      <p>Le programme demande la tension d’une batterie (en Volts), puis affiche : <strong>OK</strong> si tension &ge; <code>3.7</code> V ; <strong>Faible</strong> si <code>3.2</code> V &le; tension &lt; <code>3.7</code> V ; <strong>Critique</strong> si tension &lt; <code>3.2</code> V.</p>
+      <p>Le programme demande à l’utilisateur de saisir la tension d’une batterie (en Volts), puis affiche son état :</p>
+      <ul>
+        <li><strong>OK</strong> si la tension est supérieure ou égale à <code>3.7</code> V ;</li>
+        <li><strong>Faible</strong> si la tension est comprise entre <code>3.2</code> V inclus et <code>3.7</code> V exclu ;</li>
+        <li><strong>Critique</strong> si la tension est strictement inférieure à <code>3.2</code> V.</li>
+      </ul>
 <pre class="fill-code"><code>#include &lt;stdio.h&gt;
+
 int main(void) {
     <span class="blank sm"></span> tension = 0.0f;
+
     printf("Tension batterie (V) : ");
     scanf("<span class="blank xs"></span>", <span class="blank md"></span>);
+
     if (<span class="blank lg"></span>) {
         printf("Batterie OK (%.2f V)\n", tension);
     } <span class="blank sm"></span> (<span class="blank lg"></span>) {
@@ -576,18 +710,22 @@ int main(void) {
         <h3>Exercice 5 — Moyenne de 5 mesures de température</h3>
         <span class="pts-badge">3,5 points</span>
       </div>
-      <p>Le programme saisit <strong>5 températures</strong> réelles, calcule leur moyenne, l’affiche avec <strong>1 chiffre après la virgule</strong>, puis affiche <code>"Alerte surchauffe"</code> si la moyenne dépasse strictement <code>30.0</code> °C, sinon <code>"Temperature normale"</code>.</p>
+      <p>Le programme saisit <strong>5 températures</strong> (nombres réels), calcule leur moyenne, l’affiche avec <strong>1 chiffre après la virgule</strong>, puis affiche <code>"Alerte surchauffe"</code> si la moyenne dépasse strictement <code>30.0</code> °C, sinon <code>"Temperature normale"</code>.</p>
 <pre class="fill-code"><code>#include &lt;stdio.h&gt;
+
 int main(void) {
     float temp = 0.0f;
     float somme = <span class="blank sm"></span>;
+
     for (int i = <span class="blank xs"></span>; i &lt;= <span class="blank xs"></span>; <span class="blank sm"></span>) {
         printf("Mesure %d : ", i);
         scanf("%f", <span class="blank md"></span>);
         somme = <span class="blank md"></span>;
     }
+
     float moyenne = somme / <span class="blank sm"></span>;
     printf("Moyenne = <span class="blank sm"></span> C\n", moyenne);
+
     if (<span class="blank lg"></span>) {
         printf("Alerte surchauffe\n");
     } else {
@@ -597,33 +735,85 @@ int main(void) {
 }</code></pre>
     </section>
 
-    <!-- EXERCICE 6 -->
-    <section class="exo avoid-break">
+    <!-- ========================================================= -->
+    <!-- PAGE 4 : PARTIE 2 SUITE (EX 6 + VÉRIFICATION + BARÈME) -->
+    <!-- ========================================================= -->
+    <section class="exo avoid-break page-break">
       <div class="exo-header">
         <h3>Exercice 6 — Fonction de conversion Celsius &rarr; Fahrenheit</h3>
         <span class="pts-badge">4 points</span>
       </div>
-      <p>Formule : <strong>F = C &times; (9 / 5) + 32</strong>. Déclarez le <strong>prototype</strong> de <code>celsiusVersFahrenheit</code>, parcourez <code>c</code> de <code>0</code> à <code>40</code> °C par pas de <code>10</code> en affichant <code>[CHAUD]</code> si <code>f &ge; 86.0</code> sinon <code>[OK]</code>, puis implémentez la fonction en évitant la division entière.</p>
+      <p>On rappelle la formule de conversion : <strong>F = C &times; (9 / 5) + 32</strong>. Complétez le programme afin de :</p>
+      <ul>
+        <li>déclarer le <strong>prototype</strong> de la fonction <code>celsiusVersFahrenheit</code> avant <code>main</code> ;</li>
+        <li>parcourir les températures de <code>0</code> à <code>40</code> °C par pas de <code>10</code> (<code>0, 10, 20, 30, 40</code>), appeler la fonction et afficher <code>[CHAUD]</code> si <code>f &ge; 86.0</code>, sinon <code>[OK]</code> ;</li>
+        <li>implémenter la fonction en évitant le piège de la division entière.</li>
+      </ul>
 <pre class="fill-code"><code>#include &lt;stdio.h&gt;
+
 // 1. Prototype de la fonction
 <span class="blank xl"></span>
+
 int main(void) {
     for (int c = 0; c &lt;= 40; <span class="blank md"></span>) {
         float f = <span class="blank lg"></span>;
         printf("%d C = %.1f F ", c, f);
-        if (<span class="blank lg"></span>) { printf("[CHAUD]\n"); }
-        else { printf("[OK]\n"); }
+
+        if (<span class="blank lg"></span>) {
+            printf("[CHAUD]\n");
+        } else {
+            printf("[OK]\n");
+        }
     }
     return 0;
 }
+
 // 2. Implémentation de la fonction
 float celsiusVersFahrenheit(<span class="blank sm"></span> c) {
     return <span class="blank xl"></span>;
 }</code></pre>
+
+      <div class="sub-title">6.2 — Vérification : donnez les 5 lignes affichées à l’écran une fois le programme complété :</div>
+      <div class="console-box">
+        <div class="console-title">Sortie console attendue (c = 0, 10, 20, 30, 40)</div>
+        <div class="write-line tall"></div>
+        <div class="write-line tall"></div>
+        <div class="write-line tall"></div>
+        <div class="write-line tall"></div>
+        <div class="write-line tall"></div>
+      </div>
+
+      <div class="grading-box">
+        <div class="grading-title">Grille récapitulative (réservée à l’enseignant)</div>
+        <table class="grading-grid">
+          <thead>
+            <tr>
+              <th>Ex. 1</th>
+              <th>Ex. 2</th>
+              <th>Ex. 3</th>
+              <th>Ex. 4</th>
+              <th>Ex. 5</th>
+              <th>Ex. 6</th>
+              <th>TOTAL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>/ 3</td>
+              <td>/ 3</td>
+              <td>/ 3</td>
+              <td>/ 3,5</td>
+              <td>/ 3,5</td>
+              <td>/ 4</td>
+              <td>/ 20</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <footer>
-      BTS CIEL 1<sup>re</sup> Année &bull; Évaluation Langage C (1h00) &bull; Fondamentaux : variables, conditions, boucles et fonctions &bull; Tournez la page / Fin du sujet
+      BTS CIEL 1<sup>re</sup> Année &bull; Évaluation Langage C (1h00) &bull; Fondamentaux : variables, conditions, boucles et fonctions &bull; Fin du sujet
     </footer>
   </div>
 
