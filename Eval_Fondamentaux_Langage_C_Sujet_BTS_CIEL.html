@@ -33,7 +33,7 @@
 
     @page {
       size: A4 portrait;
-      margin: 0.95cm 1.05cm;
+      margin: 0.7cm 0.9cm;
     }
 
     @media print {
@@ -42,8 +42,8 @@
         padding: 0;
         background: #ffffff;
         color: #000000;
-        font-size: 9.4pt;
-        line-height: 1.42;
+        font-size: 9pt;
+        line-height: 1.38;
       }
       .no-print { display: none !important; }
       .exam-sheet { box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
@@ -105,21 +105,21 @@
       background: linear-gradient(135deg, var(--primary) 0%, #12567a 60%, var(--secondary-dark) 100%);
       color: #ffffff;
       border-radius: 8px 8px 0 0;
-      padding: 12px 16px;
+      padding: 9px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
     header.exam-header h1 {
-      margin: 0 0 3px 0;
-      font-size: 14pt;
+      margin: 0 0 2px 0;
+      font-size: 13.2pt;
       letter-spacing: 0.2px;
       color: #ffffff;
     }
     header.exam-header p {
       margin: 0;
-      font-size: 8.8pt;
+      font-size: 8.4pt;
       color: #e0f2fe;
     }
     header.exam-header code {
@@ -132,9 +132,9 @@
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #ffffff;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 8.3pt;
+      font-size: 8.1pt;
       font-weight: 800;
       white-space: nowrap;
       letter-spacing: 0.4px;
@@ -145,7 +145,7 @@
       border: 1px solid var(--border);
       border-top: none;
       border-radius: 0 0 8px 8px;
-      margin-bottom: 12px;
+      margin-bottom: 9px;
       overflow: hidden;
     }
     .student-grid {
@@ -154,33 +154,33 @@
       border-bottom: 1px solid var(--border);
     }
     .student-cell {
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-right: 1px solid var(--border);
-      min-height: 46px;
+      min-height: 39px;
     }
     .student-cell:last-child { border-right: none; text-align: center; }
     .cell-label {
-      font-size: 7.3pt;
+      font-size: 7.1pt;
       font-weight: 800;
       color: var(--primary);
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .note-line {
-      font-size: 12.5pt;
+      font-size: 12pt;
       font-weight: 800;
       color: var(--primary);
-      margin-top: 2px;
+      margin-top: 1px;
     }
     .student-meta {
       background: #f8fafc;
-      padding: 6px 11px;
-      font-size: 8.4pt;
+      padding: 5px 10px;
+      font-size: 8.2pt;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 3px 14px;
+      gap: 2px 14px;
     }
     .consigne-note {
       width: 100%;
@@ -193,8 +193,8 @@
       background: #e0f2fe;
       border-left: 5px solid var(--primary);
       border-radius: 6px;
-      padding: 7px 12px;
-      margin: 10px 0 6px 0;
+      padding: 6px 11px;
+      margin: 7px 0 5px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -207,21 +207,21 @@
     }
     .section-bar h2 {
       margin: 0;
-      font-size: 10.6pt;
+      font-size: 10.2pt;
       color: var(--primary);
     }
     .section-bar.part2 h2 {
       color: var(--secondary-dark);
     }
     .section-pts {
-      font-size: 8.6pt;
+      font-size: 8.4pt;
       font-weight: 800;
       color: var(--primary);
       white-space: nowrap;
     }
     .part-intro {
-      margin: 0 0 9px 0;
-      font-size: 8.6pt;
+      margin: 0 0 7px 0;
+      font-size: 8.3pt;
       color: var(--text-muted);
       font-style: italic;
     }
@@ -230,8 +230,8 @@
     .exo {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 13px;
-      margin-bottom: 12px;
+      padding: 8px 12px;
+      margin-bottom: 9px;
       background: #ffffff;
     }
     .exo-header {
@@ -284,21 +284,21 @@
       border-radius: 3px;
     }
     pre {
-      margin: 4px 0 6px 0;
-      padding: 8px 11px;
+      margin: 3px 0 5px 0;
+      padding: 7px 10px;
       background: var(--code-bg);
       color: #0f172a;
       border: 1px solid var(--code-border);
       border-left: 4px solid var(--secondary);
       border-radius: 6px;
-      font-size: 8.8pt;
-      line-height: 1.48;
+      font-size: 8.5pt;
+      line-height: 1.4;
       overflow-x: auto;
     }
     pre.fill-code {
-      line-height: 1.66;
-      font-size: 8.9pt;
-      padding: 9px 12px;
+      line-height: 1.54;
+      font-size: 8.6pt;
+      padding: 7px 11px;
     }
     pre code {
       background: none;
@@ -355,11 +355,11 @@
     }
     .write-line {
       border-bottom: 1px dotted #94a3b8;
-      height: 24px;
+      height: 21px;
       width: 100%;
     }
     .write-line.tall {
-      height: 26px;
+      height: 24px;
     }
     .justif-box {
       margin-top: 6px;
@@ -533,7 +533,6 @@
       </div>
       <div class="exo-grid">
 <pre><code>#include &lt;stdio.h&gt;
-
 int main(void) {
     int a = 7;
     int b = 2;
@@ -541,7 +540,6 @@ int main(void) {
     int r = a % b;
     float x = a / b;
     float y = 7.0f / 2.0f;
-
     printf("q = %d, r = %d\n", q, r);
     printf("x = %.1f et y = %.2f\n", x, y);
     return 0;
@@ -557,7 +555,6 @@ int main(void) {
         <div class="justif-label">Justification : pourquoi les variables <code>x</code> et <code>y</code> n’ont-elles pas la même valeur ?</div>
         <div class="write-line"></div>
         <div class="write-line"></div>
-        <div class="write-line"></div>
       </div>
     </section>
 
@@ -569,7 +566,6 @@ int main(void) {
       </div>
       <div class="exo-grid">
 <pre><code>#include &lt;stdio.h&gt;
-
 int main(void) {
     for (int i = 1; i &lt;= 5; i++) {
         if (i &lt; 3) {
@@ -584,7 +580,6 @@ int main(void) {
 }</code></pre>
         <div class="console-box">
           <div class="console-title">Sortie console attendue</div>
-          <div class="write-line"></div>
           <div class="write-line"></div>
           <div class="write-line"></div>
           <div class="write-line"></div>
@@ -679,17 +674,10 @@ float calculerPuissance(float u, float i) {
         <h3>Exercice 4 — Surveillance d’une batterie Li-Ion</h3>
         <span class="pts-badge">3,5 points</span>
       </div>
-      <p>Le programme demande à l’utilisateur de saisir la tension d’une batterie (en Volts), puis affiche son état :</p>
-      <ul>
-        <li><strong>OK</strong> si la tension est supérieure ou égale à <code>3.7</code> V ;</li>
-        <li><strong>Faible</strong> si la tension est comprise entre <code>3.2</code> V inclus et <code>3.7</code> V exclu ;</li>
-        <li><strong>Critique</strong> si la tension est strictement inférieure à <code>3.2</code> V.</li>
-      </ul>
+      <p>Le programme demande la tension d’une batterie (en Volts), puis affiche son état : <strong>OK</strong> si tension &ge; <code>3.7</code> V ; <strong>Faible</strong> si <code>3.2</code> V &le; tension &lt; <code>3.7</code> V ; <strong>Critique</strong> si tension &lt; <code>3.2</code> V.</p>
 <pre class="fill-code"><code>#include &lt;stdio.h&gt;
-
 int main(void) {
     <span class="blank sm"></span> tension = 0.0f;
-
     printf("Tension batterie (V) : ");
     scanf("<span class="blank xs"></span>", <span class="blank md"></span>);
 
@@ -712,7 +700,6 @@ int main(void) {
       </div>
       <p>Le programme saisit <strong>5 températures</strong> (nombres réels), calcule leur moyenne, l’affiche avec <strong>1 chiffre après la virgule</strong>, puis affiche <code>"Alerte surchauffe"</code> si la moyenne dépasse strictement <code>30.0</code> °C, sinon <code>"Temperature normale"</code>.</p>
 <pre class="fill-code"><code>#include &lt;stdio.h&gt;
-
 int main(void) {
     float temp = 0.0f;
     float somme = <span class="blank sm"></span>;
@@ -722,7 +709,6 @@ int main(void) {
         scanf("%f", <span class="blank md"></span>);
         somme = <span class="blank md"></span>;
     }
-
     float moyenne = somme / <span class="blank sm"></span>;
     printf("Moyenne = <span class="blank sm"></span> C\n", moyenne);
 
