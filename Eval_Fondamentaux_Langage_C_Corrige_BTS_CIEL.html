@@ -25,18 +25,18 @@
 
     body {
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.46;
+      line-height: 1.38;
       color: var(--text-main);
       background-color: var(--bg-page);
       max-width: 920px;
       margin: 0 auto;
-      padding: 16px 20px 50px 20px;
-      font-size: 9.6pt;
+      padding: 14px 18px 40px 18px;
+      font-size: 9pt;
     }
 
     @page {
       size: A4 portrait;
-      margin: 1.0cm 1.1cm;
+      margin: 0.6cm 0.8cm;
     }
 
     @media print {
@@ -45,8 +45,8 @@
         padding: 0;
         background: #ffffff;
         color: #000000;
-        font-size: 8.8pt;
-        line-height: 1.36;
+        font-size: 8.3pt;
+        line-height: 1.28;
       }
       .no-print { display: none !important; }
       .exam-sheet { box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
@@ -99,7 +99,7 @@
     .exam-sheet {
       background: var(--bg-card);
       border-radius: 10px;
-      padding: 18px 22px;
+      padding: 16px 20px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
@@ -107,30 +107,30 @@
     header.exam-header {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--accent) 100%);
       color: #ffffff;
-      border-radius: 9px;
-      padding: 14px 18px;
-      margin-bottom: 14px;
+      border-radius: 8px;
+      padding: 10px 15px;
+      margin-bottom: 9px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     header.exam-header h1 {
-      margin: 0 0 3px 0;
-      font-size: 14.2pt;
+      margin: 0 0 2px 0;
+      font-size: 13pt;
       color: #ffffff;
     }
     header.exam-header p {
       margin: 0;
-      font-size: 9pt;
+      font-size: 8.3pt;
       color: #d1fae5;
     }
     .badge-corrige {
       background: #fef08a;
       color: #713f12;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 8.5pt;
+      font-size: 8pt;
       font-weight: 800;
       white-space: nowrap;
       letter-spacing: 0.4px;
@@ -140,21 +140,24 @@
     .section-bar {
       background: #ecfdf5;
       border-left: 5px solid var(--primary);
-      border-radius: 6px;
-      padding: 8px 12px;
-      margin: 14px 0 10px 0;
+      border-radius: 5px;
+      padding: 5px 10px;
+      margin: 8px 0 7px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
+    .section-bar.page-break {
+      margin-top: 0;
+    }
     .section-bar h2 {
       margin: 0;
-      font-size: 10.8pt;
+      font-size: 10pt;
       color: var(--primary-dark);
     }
     .section-pts {
-      font-size: 8.8pt;
+      font-size: 8.2pt;
       font-weight: 800;
       color: var(--primary-dark);
       white-space: nowrap;
@@ -163,9 +166,9 @@
     /* Cartes exercices */
     .exo {
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 11px 14px;
-      margin-bottom: 12px;
+      border-radius: 7px;
+      padding: 7px 11px;
+      margin-bottom: 8px;
       background: #ffffff;
     }
     .exo-header {
@@ -173,44 +176,48 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
-      padding-bottom: 5px;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
       border-bottom: 1px solid #e2e8f0;
     }
     .exo-header h3 {
       margin: 0;
-      font-size: 10pt;
+      font-size: 9.3pt;
       color: var(--navy);
     }
     .pts-badge {
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
       color: var(--primary-dark);
-      font-size: 8.2pt;
+      font-size: 7.8pt;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 1px 7px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
+    /* Code sans ligatures */
+    code, pre, .console-sol {
+      font-family: Consolas, 'Courier New', monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
     code {
-      font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
-      font-size: 0.9em;
+      font-size: 0.92em;
       background: #f1f5f9;
-      padding: 1px 4px;
+      padding: 0 3px;
       border-radius: 3px;
     }
     pre {
-      margin: 6px 0 8px 0;
-      padding: 9px 12px;
+      margin: 2px 0 4px 0;
+      padding: 5px 9px;
       background: var(--code-bg);
       color: #0f172a;
       border: 1px solid #94a3b8;
       border-left: 4px solid var(--primary);
-      border-radius: 6px;
-      font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
-      font-size: 8.6pt;
-      line-height: 1.5;
+      border-radius: 5px;
+      font-size: 7.8pt;
+      line-height: 1.28;
       overflow-x: auto;
     }
     pre code {
@@ -224,16 +231,16 @@
       background: var(--sol-bg);
       color: var(--sol-text);
       font-weight: 700;
-      padding: 1px 4px;
+      padding: 0 4px;
       border-radius: 3px;
-      border-bottom: 1.5px solid var(--sol-border);
+      border-bottom: 1.4px solid var(--sol-border);
     }
 
     .exo-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 12px;
-      align-items: start;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      align-items: stretch;
     }
     @media (max-width: 680px) {
       .exo-grid { grid-template-columns: 1fr; }
@@ -242,44 +249,44 @@
     .console-sol {
       background: #0f172a;
       color: #e2e8f0;
-      border-radius: 6px;
-      padding: 9px 12px;
-      margin: 6px 0 8px 0;
-      font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
-      font-size: 8.6pt;
-      line-height: 1.5;
+      border-radius: 5px;
+      padding: 6px 10px;
+      margin: 2px 0;
+      font-size: 8.2pt;
+      line-height: 1.38;
       border-left: 4px solid #22c55e;
     }
     .console-sol .console-title {
       font-family: 'Segoe UI', sans-serif;
-      font-size: 7.4pt;
+      font-size: 7pt;
       font-weight: 800;
       text-transform: uppercase;
       color: #86efac;
       letter-spacing: 0.4px;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
 
     .bareme-note {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-left: 4px solid #0284c7;
-      border-radius: 6px;
-      padding: 7px 10px;
-      margin-top: 6px;
-      font-size: 8.6pt;
+      border-radius: 5px;
+      padding: 5px 8px;
+      margin-top: 4px;
+      font-size: 8pt;
+      line-height: 1.32;
     }
     .bareme-note strong { color: var(--navy); }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 8.7pt;
+      margin-top: 4px;
+      font-size: 8pt;
     }
     th, td {
       border: 1px solid var(--border);
-      padding: 6px 8px;
+      padding: 4px 7px;
       text-align: left;
     }
     th {
@@ -289,7 +296,7 @@
     }
     td.num, th.num {
       text-align: center;
-      width: 90px;
+      width: 78px;
     }
     tr.total-row td {
       font-weight: 800;
@@ -298,12 +305,12 @@
     }
 
     footer {
-      margin-top: 14px;
+      margin-top: 6px;
       text-align: center;
-      font-size: 8pt;
+      font-size: 7.6pt;
       color: var(--text-muted);
       border-top: 1px solid #e2e8f0;
-      padding-top: 8px;
+      padding-top: 5px;
     }
   </style>
 </head>
@@ -315,7 +322,7 @@
       <a href="synthese_fondamentaux_langage_c.html" class="nav-btn">Fiche Synthèse C</a>
       <a href="Eval_Fondamentaux_Langage_C_Sujet_BTS_CIEL.html" class="nav-btn">Voir le sujet élève</a>
     </div>
-    <button class="nav-btn btn-print" onclick="window.print()">Imprimer le corrigé (A4)</button>
+    <button class="nav-btn btn-print" onclick="window.print()">Imprimer le corrigé (2 pages A4)</button>
   </div>
 
   <div class="exam-sheet">
@@ -328,7 +335,7 @@
     </header>
 
     <!-- ========================================================= -->
-    <!-- PARTIE 1 -->
+    <!-- PAGE 1 : PARTIE 1 + RÉCAPITULATIF BARÈME -->
     <!-- ========================================================= -->
     <div class="section-bar">
       <h2>PARTIE 1 — Prévoir l’affichage d’un programme</h2>
@@ -347,13 +354,12 @@
 q = 3, r = 1<br />
 x = 3.0 et y = 3.50
         </div>
-        <div class="bareme-note" style="margin-top: 6px;">
-          <strong>Justification attendue :</strong><br />
-          <code>a</code> et <code>b</code> étant de type <code>int</code>, l’expression <code>a / b</code> effectue une <strong>division entière</strong> (<code>7 / 2 = 3</code>), qui est ensuite stockée dans le <code>float x</code> (<code>3.0</code>). En revanche, <code>7.0f / 2.0f</code> effectue une <strong>division flottante</strong> (<code>3.5</code>).
+        <div class="bareme-note" style="margin-top: 2px;">
+          <strong>Justification :</strong> <code>a</code> et <code>b</code> étant de type <code>int</code>, <code>a / b</code> effectue une <strong>division entière</strong> (<code>7 / 2 = 3</code>) convertie ensuite en <code>float</code> (<code>3.0</code>). À l’inverse, <code>7.0f / 2.0f</code> effectue une <strong>division flottante</strong> (<code>3.5</code>).
         </div>
       </div>
       <div class="bareme-note">
-        <strong>Barème (3 pts) :</strong> 0,5 pt par valeur correcte (<code>q = 3</code>, <code>r = 1</code>, <code>x = 3.0</code>, <code>y = 3.50</code> — pénaliser de 0,25 pt si le nombre de décimales <code>%.1f</code> / <code>%.2f</code> n’est pas respecté) + 1 pt pour l’explication de la division entière.
+        <strong>Barème (3 pts) :</strong> 0,5 pt par valeur juste (<code>q = 3</code>, <code>r = 1</code>, <code>x = 3.0</code>, <code>y = 3.50</code> ; -0,25 pt si le nombre de décimales <code>%.1f</code> / <code>%.2f</code> n’est pas respecté) + 1 pt pour la justification de la division entière.
       </div>
     </section>
 
@@ -372,7 +378,7 @@ Seuil : 3<br />
 Haute : 8<br />
 Haute : 10
         </div>
-        <div class="bareme-note" style="margin-top: 6px;">
+        <div class="bareme-note" style="margin-top: 2px;">
           <strong>Trace rapide :</strong><br />
           &bull; <code>i = 1, 2</code> &rarr; branche <code>i &lt; 3</code><br />
           &bull; <code>i = 3</code> &rarr; branche <code>i == 3</code><br />
@@ -381,7 +387,7 @@ Haute : 10
         </div>
       </div>
       <div class="bareme-note">
-        <strong>Barème (3 pts) :</strong> 0,5 pt par ligne juste (2,5 pts) + 0,5 pt pour le respect exact des bornes de la boucle (arrêt à <code>i = 5</code> inclus, pas de 6<sup>e</sup> ligne).
+        <strong>Barème (3 pts) :</strong> 0,5 pt par ligne juste (2,5 pts) + 0,5 pt pour le respect exact des bornes (arrêt à <code>i = 5</code> inclus, pas de 6<sup>e</sup> ligne).
       </div>
     </section>
 
@@ -398,130 +404,19 @@ Mesure 1 : P = 6.0 W<br />
 Mesure 2 : P = 12.0 W<br />
 Mesure 3 : P = 15.0 W
         </div>
-        <div class="bareme-note" style="margin-top: 6px;">
+        <div class="bareme-note" style="margin-top: 2px;">
           <strong>Trace rapide :</strong><br />
-          &bull; <code>k = 1</code> : <code>courant = 0.5</code>, <code>p = 12 &times; 0.5 = 6.0</code> &le; 15 &rarr; <code>6.0</code><br />
-          &bull; <code>k = 2</code> : <code>courant = 1.0</code>, <code>p = 12 &times; 1.0 = 12.0</code> &le; 15 &rarr; <code>12.0</code><br />
-          &bull; <code>k = 3</code> : <code>courant = 1.5</code>, <code>p = 12 &times; 1.5 = 18.0</code> &gt; 15 &rarr; écrêtage à <code>15.0</code>
+          &bull; <code>k = 1</code> : <code>courant = 0.5</code>, <code>p = 6.0</code> &le; 15 &rarr; <code>6.0</code><br />
+          &bull; <code>k = 2</code> : <code>courant = 1.0</code>, <code>p = 12.0</code> &le; 15 &rarr; <code>12.0</code><br />
+          &bull; <code>k = 3</code> : <code>courant = 1.5</code>, <code>p = 18.0</code> &gt; 15 &rarr; écrêtage <code>15.0</code>
         </div>
       </div>
       <div class="bareme-note">
-        <strong>Barème (3 pts) :</strong> 1 pt par ligne juste (dont 0,5 pt spécifique sur la 3<sup>e</sup> ligne pour la prise en compte de la limitation à <code>15.0 W</code>).
+        <strong>Barème (3 pts) :</strong> 1 pt par ligne juste (dont 0,5 pt sur la 3<sup>e</sup> ligne pour la limitation à <code>15.0 W</code>).
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- PARTIE 2 -->
-    <!-- ========================================================= -->
-    <div class="section-bar page-break">
-      <h2>PARTIE 2 — Programmes complétés</h2>
-      <span class="section-pts">11 points</span>
-    </div>
-
-    <!-- EX 4 -->
-    <section class="exo avoid-break">
-      <div class="exo-header">
-        <h3>Exercice 4 — Surveillance d’une batterie Li-Ion</h3>
-        <span class="pts-badge">3,5 points</span>
-      </div>
-<pre><code>#include &lt;stdio.h&gt;
-
-int main(void) {
-    <span class="sol">float</span> tension = 0.0f;
-
-    printf("Tension batterie (V) : ");
-    scanf("<span class="sol">%f</span>", <span class="sol">&amp;tension</span>);
-
-    if (<span class="sol">tension &gt;= 3.7f</span>) {
-        printf("Batterie OK (%.2f V)\n", tension);
-    } <span class="sol">else if</span> (<span class="sol">tension &gt;= 3.2f</span>) {
-        printf("Batterie Faible (%.2f V)\n", tension);
-    } <span class="sol">else</span> {
-        printf("Batterie Critique (%.2f V)\n", tension);
-    }
-
-    return 0;
-}</code></pre>
-      <div class="bareme-note">
-        <strong>Barème (3,5 pts — 0,5 pt par trou) :</strong> accepter <code>3.7</code> / <code>3.2</code> sans le suffixe <code>f</code>, ainsi que <code>tension &gt;= 3.2f &amp;&amp; tension &lt; 3.7f</code> pour le <code>else if</code>. Enlever 0,5 pt si <code>&amp;</code> est oublié dans <code>scanf</code>.
-      </div>
-    </section>
-
-    <!-- EX 5 -->
-    <section class="exo avoid-break">
-      <div class="exo-header">
-        <h3>Exercice 5 — Moyenne de 5 mesures de température</h3>
-        <span class="pts-badge">3,5 points</span>
-      </div>
-<pre><code>#include &lt;stdio.h&gt;
-
-int main(void) {
-    float temp = 0.0f;
-    float somme = <span class="sol">0.0f</span>;
-
-    for (int i = <span class="sol">1</span>; i &lt;= <span class="sol">5</span>; <span class="sol">i++</span>) {
-        printf("Mesure %d : ", i);
-        scanf("%f", <span class="sol">&amp;temp</span>);
-        somme = <span class="sol">somme + temp</span>;
-    }
-
-    float moyenne = somme / <span class="sol">5.0f</span>;
-    printf("Moyenne = <span class="sol">%.1f</span> C\n", moyenne);
-
-    if (<span class="sol">moyenne &gt; 30.0f</span>) {
-        printf("Alerte surchauffe\n");
-    } else {
-        printf("Temperature normale\n");
-    }
-
-    return 0;
-}</code></pre>
-      <div class="bareme-note">
-        <strong>Barème (3,5 pts) :</strong> <code>0.0f</code> (ou <code>0</code>) : 0,25 pt &bull; en-tête <code>for</code> (<code>1</code>, <code>5</code>, <code>i++</code> ou <code>i = i + 1</code>) : 0,75 pt &bull; <code>&amp;temp</code> : 0,5 pt &bull; <code>somme + temp</code> : 0,5 pt &bull; division par <code>5.0f</code> (ou <code>5</code>, ici <code>somme</code> est déjà <code>float</code>) : 0,5 pt &bull; format <code>%.1f</code> : 0,5 pt &bull; condition <code>moyenne &gt; 30.0f</code> (strictement) : 0,5 pt.
-      </div>
-    </section>
-
-    <!-- EX 6 -->
-    <section class="exo avoid-break">
-      <div class="exo-header">
-        <h3>Exercice 6 — Fonction de conversion Celsius &rarr; Fahrenheit</h3>
-        <span class="pts-badge">4 points</span>
-      </div>
-<pre><code>#include &lt;stdio.h&gt;
-
-// 1. Prototype de la fonction
-<span class="sol">float celsiusVersFahrenheit(float c);</span>
-
-int main(void) {
-    for (int c = 0; c &lt;= 40; <span class="sol">c = c + 10</span>) {
-        float f = <span class="sol">celsiusVersFahrenheit(c)</span>;
-        printf("%d C = %.1f F ", c, f);
-
-        if (<span class="sol">f &gt;= 86.0f</span>) {
-            printf("[CHAUD]\n");
-        } else {
-            printf("[OK]\n");
-        }
-    }
-    return 0;
-}
-
-// 2. Implémentation de la fonction
-float celsiusVersFahrenheit(<span class="sol">float</span> c) {
-    return <span class="sol">c * 9.0f / 5.0f + 32.0f</span>;
-}</code></pre>
-      <div class="bareme-note">
-        <strong>Barème (4 pts) :</strong>
-        Prototype complet avec <code>;</code> : 1 pt (accepter sans le nom de paramètre <code>float celsiusVersFahrenheit(float);</code>, -0,25 pt si <code>;</code> oublié) &bull;
-        Incrémentation <code>c = c + 10</code> ou <code>c += 10</code> : 0,5 pt &bull;
-        Appel <code>celsiusVersFahrenheit(c)</code> (ou <code>(float)c</code>) : 0,5 pt &bull;
-        Condition <code>f &gt;= 86.0f</code> : 0,5 pt &bull;
-        Type du paramètre <code>float</code> : 0,5 pt &bull;
-        Formule <code>c * 9.0f / 5.0f + 32.0f</code> (ou <code>c * 1.8f + 32.0f</code>) : 1 pt (0,5 pt seulement si l’élève écrit <code>9 / 5</code> en division entière).
-      </div>
-    </section>
-
-    <!-- TABLEAU RÉCAPITULATIF -->
+    <!-- TABLEAU RÉCAPITULATIF EN BAS DE PAGE 1 -->
     <section class="exo avoid-break">
       <div class="exo-header">
         <h3>Récapitulatif du barème et des compétences évaluées</h3>
@@ -572,6 +467,95 @@ float celsiusVersFahrenheit(<span class="sol">float</span> c) {
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2 : PARTIE 2 COMPLÈTE -->
+    <!-- ========================================================= -->
+    <div class="section-bar page-break">
+      <h2>PARTIE 2 — Programmes complétés</h2>
+      <span class="section-pts">11 points</span>
+    </div>
+
+    <!-- EX 4 -->
+    <section class="exo avoid-break">
+      <div class="exo-header">
+        <h3>Exercice 4 — Surveillance d’une batterie Li-Ion</h3>
+        <span class="pts-badge">3,5 points</span>
+      </div>
+<pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    <span class="sol">float</span> tension = 0.0f;
+    printf("Tension batterie (V) : ");
+    scanf("<span class="sol">%f</span>", <span class="sol">&amp;tension</span>);
+    if (<span class="sol">tension &gt;= 3.7f</span>) {
+        printf("Batterie OK (%.2f V)\n", tension);
+    } <span class="sol">else if</span> (<span class="sol">tension &gt;= 3.2f</span>) {
+        printf("Batterie Faible (%.2f V)\n", tension);
+    } <span class="sol">else</span> {
+        printf("Batterie Critique (%.2f V)\n", tension);
+    }
+    return 0;
+}</code></pre>
+      <div class="bareme-note">
+        <strong>Barème (3,5 pts — 0,5 pt par trou) :</strong> accepter <code>3.7</code> / <code>3.2</code> sans suffixe <code>f</code>, ainsi que <code>tension &gt;= 3.2f &amp;&amp; tension &lt; 3.7f</code>. Enlever 0,5 pt si <code>&amp;</code> est oublié dans <code>scanf</code>.
+      </div>
+    </section>
+
+    <!-- EX 5 -->
+    <section class="exo avoid-break">
+      <div class="exo-header">
+        <h3>Exercice 5 — Moyenne de 5 mesures de température</h3>
+        <span class="pts-badge">3,5 points</span>
+      </div>
+<pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    float temp = 0.0f;
+    float somme = <span class="sol">0.0f</span>;
+    for (int i = <span class="sol">1</span>; i &lt;= <span class="sol">5</span>; <span class="sol">i++</span>) {
+        printf("Mesure %d : ", i);
+        scanf("%f", <span class="sol">&amp;temp</span>);
+        somme = <span class="sol">somme + temp</span>;
+    }
+    float moyenne = somme / <span class="sol">5.0f</span>;
+    printf("Moyenne = <span class="sol">%.1f</span> C\n", moyenne);
+    if (<span class="sol">moyenne &gt; 30.0f</span>) {
+        printf("Alerte surchauffe\n");
+    } else {
+        printf("Temperature normale\n");
+    }
+    return 0;
+}</code></pre>
+      <div class="bareme-note">
+        <strong>Barème (3,5 pts) :</strong> <code>0.0f</code> (ou <code>0</code>) : 0,25 pt &bull; en-tête <code>for</code> (<code>1</code>, <code>5</code>, <code>i++</code> ou <code>i = i + 1</code>) : 0,75 pt &bull; <code>&amp;temp</code> : 0,5 pt &bull; <code>somme + temp</code> : 0,5 pt &bull; <code>5.0f</code> (ou <code>5</code>) : 0,5 pt &bull; <code>%.1f</code> : 0,5 pt &bull; <code>moyenne &gt; 30.0f</code> : 0,5 pt.
+      </div>
+    </section>
+
+    <!-- EX 6 -->
+    <section class="exo avoid-break">
+      <div class="exo-header">
+        <h3>Exercice 6 — Fonction de conversion Celsius &rarr; Fahrenheit</h3>
+        <span class="pts-badge">4 points</span>
+      </div>
+<pre><code>#include &lt;stdio.h&gt;
+// 1. Prototype de la fonction
+<span class="sol">float celsiusVersFahrenheit(float c);</span>
+int main(void) {
+    for (int c = 0; c &lt;= 40; <span class="sol">c = c + 10</span>) {
+        float f = <span class="sol">celsiusVersFahrenheit(c)</span>;
+        printf("%d C = %.1f F ", c, f);
+        if (<span class="sol">f &gt;= 86.0f</span>) { printf("[CHAUD]\n"); }
+        else { printf("[OK]\n"); }
+    }
+    return 0;
+}
+// 2. Implémentation de la fonction
+float celsiusVersFahrenheit(<span class="sol">float</span> c) {
+    return <span class="sol">c * 9.0f / 5.0f + 32.0f</span>;
+}</code></pre>
+      <div class="bareme-note">
+        <strong>Barème (4 pts) :</strong> Prototype complet avec <code>;</code> : 1 pt (accepter <code>float celsiusVersFahrenheit(float);</code>, -0,25 pt si <code>;</code> oublié) &bull; <code>c = c + 10</code> ou <code>c += 10</code> : 0,5 pt &bull; Appel <code>celsiusVersFahrenheit(c)</code> : 0,5 pt &bull; Condition <code>f &gt;= 86.0f</code> : 0,5 pt &bull; Type <code>float</code> : 0,5 pt &bull; Formule <code>c * 9.0f / 5.0f + 32.0f</code> (ou <code>c * 1.8f + 32.0f</code>) : 1 pt (0,5 pt si division entière <code>9 / 5</code>).
+      </div>
     </section>
 
     <footer>
