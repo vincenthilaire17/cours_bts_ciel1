@@ -438,13 +438,10 @@
         <text x="41" y="110" font-size="9" fill="#78350f">R_pu</text>
         <line x1="71" y1="121" x2="71" y2="142" stroke="#1e293b" stroke-width="2"/>
         <circle cx="71" cy="142" r="3" fill="#1e293b"/>
-        <line x1="71" y1="142" x2="152" y2="142" stroke="#1e293b" stroke-width="2"/>
+        <line x1="71" y1="142" x2="205" y2="142" stroke="#1e293b" stroke-width="2"/>
         <rect x="110" y="132" width="26" height="18" rx="3" fill="#6d28d9"/>
         <text x="123" y="145" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">D2</text>
-        <!-- R9 + S3 -->
-        <rect x="152" y="135" width="28" height="14" fill="#e2e8f0" stroke="#475569"/>
-        <text x="166" y="130" font-size="8.5" fill="#334155" text-anchor="middle">R9 1kΩ</text>
-        <line x1="180" y1="142" x2="205" y2="142" stroke="#1e293b" stroke-width="2"/>
+        <!-- S3 -->
         <line x1="205" y1="142" x2="205" y2="122" stroke="#1e293b" stroke-width="2"/>
         <line x1="205" y1="122" x2="220" y2="106" stroke="#0f172a" stroke-width="2.5"/>
         <circle cx="205" cy="122" r="2.8" fill="#0f172a"/>
@@ -513,7 +510,21 @@
 
     <p><strong>Montage breadboard :</strong> Câbler un 1<sup>er</sup> bouton externe <code>BP1</code> en <strong>Pull-Up externe (10 kΩ au +5V)</strong> sur <code>D6</code>, un 2<sup>e</sup> bouton externe <code>BP2</code> en <strong>Pull-Down externe (10 kΩ au GND)</strong> sur <code>D4</code>, et une LED externe (avec sa résistance de 220 Ω ou 330 Ω) sur <code>D5</code>.</p>
 
-    <p><strong>Programme (Cloud Sketch <code>TP_MakerUNO_S1_Boutons</code>) :</strong> Compléter et commenter le code partiel ci-dessous pour tester les 3 boutons avec <code>if / else if / else</code>, <code>while</code> et <code>do ... while</code>.</p>
+    <p><strong>A. Test simple des 3 montages (lecture &amp; affichage série) :</strong> Tester d'abord le montage 1 (<code>S3</code> sur <code>D2</code>) avec le programme simple ci-dessous, puis <strong>modifier uniquement le numéro de broche (<code>PIN_BOUTON</code>) et le mode dans <code>pinMode()</code></strong> pour tester successivement les 2 autres montages (<code>BP1</code> sur <code>D6</code> puis <code>BP2</code> sur <code>D4</code>) et observer les valeurs dans le <em>Moniteur Série</em>.</p>
+<pre><code><span class="kw">const int</span> PIN_BOUTON = <span class="num">2</span>;  <span class="cm">// Montage 1 : S3 sur D2 (modifier en 6 pour BP1, puis 4 pour BP2)</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">Serial.begin</span>(<span class="num">9600</span>);
+  <span class="fn">pinMode</span>(PIN_BOUTON, INPUT_PULLUP); <span class="cm">// Montage 1 : INPUT_PULLUP (modifier en INPUT pour BP1 et BP2)</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">int</span> etatBouton = <span class="fn">digitalRead</span>(PIN_BOUTON); <span class="cm">// Lit l'état du bouton (0 = LOW, 1 = HIGH)</span>
+  <span class="fn">Serial.println</span>(etatBouton);               <span class="cm">// Affiche la variable dans le Moniteur Série</span>
+  <span class="fn">delay</span>(<span class="num">200</span>);                               <span class="cm">// Pause de 200 ms pour la lisibilité</span>
+}</code></pre>
+
+    <p><strong>B. Programme complet (Cloud Sketch <code>TP_MakerUNO_S1_Boutons</code>) :</strong> Compléter et commenter le code partiel ci-dessous pour utiliser les 3 boutons ensemble avec <code>if / else if / else</code>, <code>while</code> et <code>do ... while</code>.</p>
 <pre><code><span class="kw">const int</span> BTN_CARTE      = <span class="num">2</span>;  <span class="cm">// S3 embarqué (INPUT_PULLUP interne)</span>
 <span class="kw">const int</span> BTN_PULLDOWN   = <span class="num">4</span>;  <span class="cm">// BP2 breadboard (Pull-Down externe 10 kΩ)</span>
 <span class="kw">const int</span> BTN_PULLUP_EXT = <span class="num">6</span>;  <span class="cm">// BP1 breadboard (Pull-Up externe 10 kΩ)</span>
